@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Phone, MessageCircle, MapPin, UserCheck, Shield } from 'lucide-react';
+import { Sparkles, Phone, MessageCircle, MapPin } from 'lucide-react';
 import { LEADERS } from '../data/trustData';
 
 export function DhammadhikariSection() {
@@ -12,7 +12,7 @@ export function DhammadhikariSection() {
             <Sparkles size={14} />
             <span>धम्म सेवा में समर्पित पदाधिकारी</span>
           </div>
-          <h2 className="section-title">प्रमुख धर्माधिकारी एवं उपासक गण</h2>
+          <h2 className="section-title">प्रमुख धम्माचार्य एवं उपासक गण</h2>
           <div className="title-ornament">
             <span className="dharma-wheel">☸</span>
           </div>
@@ -72,38 +72,6 @@ export function DhammadhikariSection() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Join as Dhammadhikari Banner */}
-        <div className="join-dhammadhikari-banner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
-            <div style={{
-              width: '60px',
-              height: '60px',
-              borderRadius: 'var(--radius-full)',
-              background: 'linear-gradient(135deg, var(--color-gold), var(--color-primary))',
-              color: '#FFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: 'var(--shadow-gold)'
-            }}>
-              <Shield size={30} />
-            </div>
-            <div>
-              <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--color-primary)', marginBottom: '0.3rem' }}>
-                आप भी राष्ट्रीय बौद्ध जन जागरण ट्रस्ट में धर्माधिकारी बन सकते हैं!
-              </h4>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
-                अपने गांव या ब्लॉक स्तर पर समाज सेवा व धर्म जागरण की जिम्मेदारी संभालने हेतु ऑनलाइन आवेदन करें।
-              </p>
-            </div>
-          </div>
-
-          <a href="#forms" className="btn btn-primary btn-lg">
-            <UserCheck size={18} />
-            <span>धर्माधिकारी फॉर्म खोलें</span>
-          </a>
         </div>
       </div>
     </section>

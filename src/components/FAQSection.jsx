@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { HelpCircle, ChevronDown, Sparkles, MessageCircle } from 'lucide-react';
-import { REAL_FAQS, TRUST_INFO } from '../data/trustData';
+import { HelpCircle, ChevronDown } from 'lucide-react';
+import { REAL_FAQS } from '../data/trustData';
 
 export function FAQSection() {
   const [openIdx, setOpenIdx] = useState(0);
@@ -23,7 +23,7 @@ export function FAQSection() {
             <span className="dharma-wheel">☸</span>
           </div>
           <p className="section-subtitle">
-            धर्माधिकारी पद, विवाह संस्कार, दीक्षा प्रक्रिया, सारनाथ केंद्र एवं ट्रस्ट संचालन से संबंधित आपके सभी प्रश्नों के प्रामाणिक उत्तर।
+            धम्माचार्य पद, विवाह संस्कार, दीक्षा प्रक्रिया, सारनाथ केंद्र एवं ट्रस्ट संचालन से संबंधित आपके सभी प्रश्नों के प्रामाणिक उत्तर।
           </p>
         </div>
 
@@ -59,23 +59,6 @@ export function FAQSection() {
               </div>
             );
           })}
-        </div>
-
-        {/* Bottom Help Banner */}
-        <div className="faq-support-banner">
-          <div className="support-banner-text">
-            <h4>क्या आपका कोई अन्य प्रश्न है?</h4>
-            <p>हमारी केंद्रीय सेवा समिति सारनाथ आपके हर प्रश्न का समाधान करने हेतु तत्पर है।</p>
-          </div>
-          <a 
-            href={`https://wa.me/${TRUST_INFO.whatsapp.replace(/[^0-9]/g, '')}?text=Namo%20Buddhay%20ji,%20I%20have%20a%20question%20about%20RBJJT`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-gold btn-sm"
-          >
-            <MessageCircle size={16} />
-            <span>व्हाट्सएप पर पूछें</span>
-          </a>
         </div>
       </div>
     </section>

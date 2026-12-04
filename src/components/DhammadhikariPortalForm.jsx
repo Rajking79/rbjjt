@@ -7,6 +7,7 @@ import {
 import confetti from 'canvas-confetti';
 import { OfficialDhammadhikariFormPDF } from './OfficialDhammadhikariFormPDF';
 import './OfficialDhammadhikariFormPDF.css';
+import { INDIAN_STATES, EDUCATION_LEVELS, TRUST_INFO } from '../data/trustData';
 
 export function DhammadhikariPortalForm({ onRecordAdded }) {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -17,6 +18,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
   const [formData, setFormData] = useState({
     regNo: `RBJJT/2026/${Math.floor(1000 + Math.random() * 9000)}`,
     fullName: '',
+    relationType: 'पुत्र / पुत्री',
     fatherHusbandType: 'आदरणीय', // 'आदरणीय' | 'स्मृतिशेष'
     fatherHusbandName: '',
     currentAddress: '',
@@ -44,7 +46,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
     serviceYears: '',
     serviceMonths: '',
     serviceField: 'ग्राम धम्म प्रचार एवं बाल संस्कार',
-    proposedRole: 'ग्राम धर्माधिकारी (Village In-charge)',
+    proposedRole: 'ग्राम धम्माचार्य (Village In-charge)',
     donationAmount: '₹ 1000/-',
     dhammadhikariName: '',
     idNumber: '',
@@ -168,7 +170,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
       serviceYears: '',
       serviceMonths: '',
       serviceField: 'ग्राम धम्म प्रचार एवं बाल संस्कार',
-      proposedRole: 'ग्राम धर्माधिकारी (Village In-charge)',
+      proposedRole: 'ग्राम धम्माचार्य (Village In-charge)',
       donationAmount: '₹ 1000/-',
       dhammadhikariName: '',
       idNumber: '',
@@ -221,11 +223,11 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
     const record = {
       id: formData.regNo,
       type: 'dhammadhikari',
-      typeName: 'धर्माधिकारी आवेदन',
+      typeName: 'धम्माचार्य आवेदन',
       name: formData.fullName,
       phone: formData.mobile,
       district: formData.district,
-      state: 'उत्तर प्रदेश',
+      state: formData.state || 'उत्तर प्रदेश',
       status: 'स्वीकृत (Approved)',
       date: submissionPayload.formDate,
       details: `पद: ${formData.proposedRole}, ब्लॉक: ${formData.block}, दान: ₹1000`,
@@ -247,8 +249,8 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
   };
 
   const upiQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
-    'upi://pay?pa=9451442126@sbi&pn=RASHTRIYA BUDDHA JAN JAGRAN TRUST&am=1000&cu=INR&tn=Dhammadhikari Sahyog Dan'
-  )}&color=000000&bgcolor=FFFFFF`;
+    `upi://pay?pa=9451442126@sbi&pn=${TRUST_INFO.bankDetails.accountHolder}&am=1000&cu=INR&tn=Dhammachari Sahyog Dan`
+  )}&color=5C3A21&bgcolor=FFFFFF`;
 
   // IF SUBMITTED: RENDER THE 3-PAGE OFFICIAL PDF DOCUMENT!
   if (isSubmitted) {
@@ -275,7 +277,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
               राष्ट्रीय बौद्ध जन जागरण ट्रस्ट • Reg. No. 069/16 | केंद्रीय कार्यालय: सारनाथ, वाराणसी (उ.प्र.)
             </span>
             <h3 className="ribbon-title">
-              धर्माधिकारी ऑनलाइन आवेदन एवं नियुक्ति ई-प्रपत्र
+              धम्माचार्य ऑनलाइन आवेदन एवं नियुक्ति ई-प्रपत्र
             </h3>
             <span className="ribbon-subtitle">
               समता, शील एवं प्रबुद्ध भारत निर्माण महाभियान • आधिकारिक ऑनलाइन सेवा पोर्टल
@@ -294,7 +296,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
       <div className="govt-portal-notice-box">
         <div className="govt-notice-header">
           <ShieldCheck size={18} color="#1E3A8A" />
-          <span>धर्माधिकारी ई-आवेदन नागरिक दिशा-निर्देश (Official Portal Guidelines)</span>
+          <span>धम्माचार्य ई-आवेदन नागरिक दिशा-निर्देश (Official Portal Guidelines)</span>
         </div>
         <div className="govt-notice-grid">
           <div className="govt-notice-item">
@@ -380,13 +382,15 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
 
           <div className="form-group">
             <label className="form-label">उच्चतम शैक्षणिक योग्यता</label>
-            <input 
-              type="text" 
-              className="form-input" 
-              placeholder="उदा. हाईस्कूल / इंटर / स्नातक / परास्नातक"
+            <select 
+              className="form-select" 
               value={formData.qualification}
               onChange={(e) => handleFieldChange('qualification', e.target.value)}
-            />
+            >
+              {EDUCATION_LEVELS.map((lvl) => (
+                <option key={lvl} value={lvl}>{lvl}</option>
+              ))}
+            </select>
           </div>
 
           <div className="form-group">
@@ -601,12 +605,15 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
 
           <div className="form-group">
             <label className="form-label">राज्य (State)</label>
-            <input 
-              type="text" 
-              className="form-input" 
+            <select 
+              className="form-select" 
               value={formData.state}
               onChange={(e) => handleFieldChange('state', e.target.value)}
-            />
+            >
+              {INDIAN_STATES.map((st) => (
+                <option key={st} value={st}>{st}</option>
+              ))}
+            </select>
           </div>
         </div>
       </div>
@@ -694,13 +701,16 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
                     />
                   </td>
                   <td>
-                    <input 
-                      type="text" 
+                    <select 
                       className="portal-cell-input" 
-                      placeholder="शिक्षा (उदा. स्नातक)"
                       value={child.education}
                       onChange={(e) => handleChildChange(idx, 'education', e.target.value)}
-                    />
+                    >
+                      <option value="">शिक्षा चुनें</option>
+                      {EDUCATION_LEVELS.map((lvl) => (
+                        <option key={lvl} value={lvl}>{lvl}</option>
+                      ))}
+                    </select>
                   </td>
                   <td>
                     <div className="portal-marital-radio-wrap">
@@ -775,44 +785,52 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
         </div>
 
         <div className="role-guideline-box">
-          प्रत्येक धर्माधिकारी धम्म के विकास हेतु प्रदेश, मण्डल, जिला, ब्लॉक, क्षेत्रीय व ग्रामीण तथा उपयुक्त पदों को अपनी योग्यता व सामर्थ्य के अनुसार चुनाव करके ही भरें।
+          प्रत्येक धम्माचार्य धम्म के विकास हेतु प्रदेश, मण्डल, जिला, ब्लॉक, क्षेत्रीय व ग्रामीण तथा उपयुक्त पदों को अपनी योग्यता व सामर्थ्य के अनुसार चुनाव करके ही भरें।
         </div>
 
         <div className="form-grid-3">
           <div className="form-group">
             <label className="form-label">समाज सेवा अनुभव (वर्ष)</label>
-            <input 
-              type="number" 
-              min="0"
-              className="form-input" 
-              placeholder="वर्ष (उदा. 2)"
+            <select 
+              className="form-select" 
               value={formData.serviceYears}
               onChange={(e) => handleFieldChange('serviceYears', e.target.value)}
-            />
+            >
+              <option value="">वर्ष चुनें</option>
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20].map((y) => (
+                <option key={y} value={String(y)}>{y === 20 ? '20+ वर्ष' : `${y} वर्ष`}</option>
+              ))}
+            </select>
           </div>
 
           <div className="form-group">
             <label className="form-label">समाज सेवा अनुभव (माह)</label>
-            <input 
-              type="number" 
-              min="0"
-              max="11"
-              className="form-input" 
-              placeholder="माह (उदा. 6)"
+            <select 
+              className="form-select" 
               value={formData.serviceMonths}
               onChange={(e) => handleFieldChange('serviceMonths', e.target.value)}
-            />
+            >
+              <option value="">माह चुनें</option>
+              {Array.from({ length: 12 }, (_, m) => (
+                <option key={m} value={String(m)}>{m} माह</option>
+              ))}
+            </select>
           </div>
 
           <div className="form-group">
             <label className="form-label">किस क्षेत्र / संस्था से</label>
-            <input 
-              type="text" 
-              className="form-input" 
-              placeholder="उदा. ग्राम धम्म प्रचार एवं बाल संस्कार"
+            <select 
+              className="form-select" 
               value={formData.serviceField}
               onChange={(e) => handleFieldChange('serviceField', e.target.value)}
-            />
+            >
+              <option value="ग्राम धम्म प्रचार एवं बाल संस्कार">ग्राम धम्म प्रचार एवं बाल संस्कार</option>
+              <option value="पाठ्य-पुस्तक सहयोग व बाल शिक्षा मार्गदर्शन">पाठ्य-पुस्तक सहयोग व बाल शिक्षा मार्गदर्शन</option>
+              <option value="ध्यान, योग एवं नशामुक्ति जागरूकता">ध्यान, योग एवं नशामुक्ति जागरूकता</option>
+              <option value="दहेज-मुक्त आवाह-विवाह संस्कार">दहेज-मुक्त आवाह-विवाह संस्कार</option>
+              <option value="महिला सम्मान एवं सामाजिक सहयोग सेवा">महिला सम्मान एवं सामाजिक सहयोग सेवा</option>
+              <option value="अन्य सामाजिक सेवा">अन्य सामाजिक सेवा</option>
+            </select>
           </div>
         </div>
 
@@ -824,7 +842,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
               value={formData.proposedRole}
               onChange={(e) => handleFieldChange('proposedRole', e.target.value)}
             >
-              <option value="ग्राम धर्माधिकारी (Village In-charge)">ग्राम धर्माधिकारी (Village In-charge)</option>
+              <option value="ग्राम धम्माचार्य (Village In-charge)">ग्राम धम्माचार्य (Village In-charge)</option>
               <option value="5 ग्राम सभा केंद्र प्रमुख (Cluster Head)">5 ग्राम सभा केंद्र प्रमुख (Cluster Head)</option>
               <option value="ब्लॉक धर्म परिचायक (Block Coordinator)">ब्लॉक धर्म परिचायक (Block Coordinator)</option>
               <option value="जिला धम्म प्रचारक (District Representative)">जिला धम्म प्रचारक (District Representative)</option>
@@ -834,7 +852,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
           </div>
 
           <div className="form-group">
-            <label className="form-label">धर्माधिकारी का नाम (अनुमोदक अथवा स्वयं)</label>
+            <label className="form-label">धम्माचार्य का नाम (अनुमोदक अथवा स्वयं)</label>
             <input 
               type="text" 
               className="form-input" 
@@ -884,39 +902,39 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
           <span className="portal-step-num">5</span>
           <div>
             <h4 className="portal-step-title">प्रतिज्ञा (शपथ) पत्र (Pledge Acceptance)</h4>
-            <span className="portal-step-sub">नोट- किसी भी धर्माधिकारी को प्रशिक्षण लेने से पहले यह प्रतिज्ञा पत्र भरना अनिवार्य है।</span>
+            <span className="portal-step-sub">नोट- किसी भी धम्माचार्य को प्रशिक्षण लेने से पहले यह प्रतिज्ञा पत्र भरना अनिवार्य है।</span>
           </div>
         </div>
 
         <div className="pledge-interactive-box">
-          <h5 style={{ fontFamily: 'var(--font-heading)', color: '#7A1414', fontSize: '1.05rem', margin: '0 0 0.5rem 0' }}>
+          <h5 style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-primary)', fontSize: '1.08rem', margin: '0 0 0.5rem 0' }}>
             प्रतिज्ञा:-
           </h5>
 
           <ul className="pledge-quote-list">
             <li>
               <strong>(1)</strong>
-              <span>मैं शाकाहारी एवं सदाचारी जीवन व्यतीत करूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।</span>
+              <span>मैं शाकाहारी एवं सदाचारी जीवन व्यतीत करूँगा / करूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।</span>
             </li>
             <li>
               <strong>(2)</strong>
-              <span>मैं किसी भी प्रकार की नशीली वस्तुओं एवं मादक पदार्थों का सेवन नहीं करूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।</span>
+              <span>मैं किसी भी प्रकार की नशीली वस्तुओं एवं मादक पदार्थों का सेवन नहीं करूँगा / करूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।</span>
             </li>
             <li>
               <strong>(3)</strong>
-              <span>मैं झूठ बोलना, ठगना, झगड़ा या चुगली करना, निन्दा निरर्थक बातें करना, कठोर कड़वी अपशब्द बातें करना इन सबसे विरत रहते हुए, मधुर मैत्री युक्त वाणी का प्रयोग करूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।</span>
+              <span>मैं झूठ बोलना, ठगना, झगड़ा या चुगली करना, निन्दा निरर्थक बातें करना, कठोर कड़वी अपशब्द बातें करना इन सबसे विरत रहते हुए, मधुर मैत्री युक्त वाणी का प्रयोग करूँगा / करूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।</span>
             </li>
             <li>
               <strong>(4)</strong>
-              <span>मैं मन वचन एवं कर्म से मिथ्याचार एवं कामाचार से विरत रहते हुए अपने मधुर व्यवहार से मानव मात्र का विश्वास पात्र बनूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।</span>
+              <span>मैं मन वचन एवं कर्म से मिथ्याचार एवं कामाचार से विरत रहते हुए अपने मधुर व्यवहार से मानव मात्र का विश्वास पात्र बनूँगा / बनूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।</span>
             </li>
             <li>
               <strong>(5)</strong>
-              <span>मैं किसी का सामान बिना पूछे नहीं उठाऊँगा तथा अपने सम्यक् आजीविका से परिवार का भरण-पोषण करते हुए अपने मान मर्यादा का ध्यान रखते हुए लोगों के अन्दर धर्म जागे, मंगल कामना करता रहूँगा मैं ऐसी प्रतिज्ञा करता हूँ।</span>
+              <span>मैं किसी का सामान बिना पूछे नहीं उठाऊँगा / उठाऊँगी तथा अपने सम्यक् आजीविका से परिवार का भरण-पोषण करते हुए अपने मान मर्यादा का ध्यान रखते हुए लोगों के अन्दर धर्म जागे, मंगल कामना करता रहूँगा / करती रहूँगी मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।</span>
             </li>
             <li>
               <strong>(6)</strong>
-              <span>मैं मिशन (ट्रस्ट) के नियमों का पालन मन, वचन एवं कर्म से करता रहूँगा मैं ऐसी प्रतिज्ञा करता हूँ।</span>
+              <span>मैं मिशन (ट्रस्ट) के नियमों का पालन मन, वचन एवं कर्म से करता रहूँगा / करती रहूँगी मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।</span>
             </li>
           </ul>
 
@@ -931,7 +949,16 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
                 value={formData.fullName} 
                 onChange={(e) => handleFieldChange('fullName', e.target.value)} 
               /> 
-              पुत्र 
+              <select 
+                className="decl-inline-select"
+                value={formData.relationType}
+                onChange={(e) => handleFieldChange('relationType', e.target.value)}
+              >
+                <option value="पुत्र / पुत्री">पुत्र / पुत्री</option>
+                <option value="पुत्र">पुत्र</option>
+                <option value="पुत्री">पुत्री</option>
+                <option value="पत्नी">पत्नी</option>
+              </select>
               <select 
                 className="decl-inline-select"
                 value={formData.fatherHusbandType}
@@ -979,7 +1006,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
                 value={formData.district} 
                 onChange={(e) => handleFieldChange('district', e.target.value)} 
               /> 
-              का निवासी हूँ, मैं लिखित रूप से घोषणा करता हूँ कि इस प्रतिज्ञा पत्र में लिखित सभी सीलों का पालन मन, वचन एवं कर्म से भली-भाँति पालन करता रहूँगा। मैं लिखित रूप से ऐसा घोषणा करता हूँ।
+              का निवासी हूँ, मैं लिखित रूप से घोषणा करता हूँ / करती हूँ कि इस प्रतिज्ञा पत्र में लिखित सभी सीलों का पालन मन, वचन एवं कर्म से भली-भाँति पालन करता रहूँगा / करती रहूँगी। मैं लिखित रूप से ऐसा घोषणा करता हूँ / करती हूँ।
             </div>
 
             {/* Role, Date and Mobile row inside pledge card (Exact Replica of Image 2) */}
@@ -1040,7 +1067,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
               onChange={(e) => handleFieldChange('pledgeAccepted', e.target.checked)}
             />
             <span>
-              <strong>सत्यनिष्ठा प्रतिज्ञा पत्र स्वीकृति:</strong> मैंने उपरोक्त सभी 6 प्रतिज्ञाओं को भली-भाँति पढ़ लिया है और मैं इनका मन, वचन व कर्म से पालन करने की शपथ लेता/लेती हूँ। <span className="required">*</span>
+              <strong>सत्यनिष्ठा प्रतिज्ञा पत्र स्वीकृति:</strong> मैंने उपरोक्त सभी 6 प्रतिज्ञाओं को भली-भाँति पढ़ लिया है और मैं इनका मन, वचन व कर्म से पालन करने की शपथ लेता हूँ / लेती हूँ तथा यह घोषणा करता हूँ / करती हूँ। <span className="required">*</span>
             </span>
           </label>
           {errors.pledgeAccepted && <span className="field-error-msg">{errors.pledgeAccepted}</span>}
@@ -1074,7 +1101,7 @@ export function DhammadhikariPortalForm({ onRecordAdded }) {
 
               <div>
                 <span style={{ color: 'var(--color-text-muted)', fontSize: '0.82rem' }}>Account Holder Name:</span>
-                <strong style={{ display: 'block', color: '#059669' }}>RASHTRIYA BUDDHA JAN JAGRAN TRUST</strong>
+                <strong style={{ display: 'block', color: 'var(--color-success)' }}>{TRUST_INFO.bankDetails.accountHolder}</strong>
               </div>
 
               <div>

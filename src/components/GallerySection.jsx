@@ -1,54 +1,54 @@
 import React, { useState } from 'react';
 import { 
-  Sparkles, X, Play, Video, Image as ImageIcon, BookOpen, 
-  Quote, Volume2, ArrowRight, CheckCircle2, Calendar, BookMarked, Sun
+  Sparkles, Video, BookOpen, Calendar, BookMarked, Sun
 } from 'lucide-react';
-import { GALLERY_ITEMS, DHAMMA_VIDEOS, DHAMMA_DISCOURSES, BUDDHA_LITERATURE, UPOSATH_DAYS } from '../data/trustData';
+import { DHAMMA_VIDEOS, DHAMMA_DISCOURSES, BUDDHA_LITERATURE, UPOSATH_DAYS } from '../data/trustData';
 
 export function GallerySection() {
-  const [activeMainTab, setActiveMainTab] = useState('all'); // 'all' | 'videos' | 'discourses' | 'photos'
-  const [photoCategory, setPhotoCategory] = useState('सभी (All)');
-  const [lightboxItem, setLightboxItem] = useState(null);
-
-  const photoCategories = ['सभी (All)', 'सारनाथ', 'संस्कार', 'दीक्षा', 'विहार', 'शिक्षा', 'स्वास्थ्य', 'सुरक्षा'];
-
-  const filteredPhotos = photoCategory === 'सभी (All)' 
-    ? GALLERY_ITEMS 
-    : GALLERY_ITEMS.filter(item => item.category === photoCategory);
+  const [activeMainTab, setActiveMainTab] = useState('discourses'); // 'discourses' | 'uposath' | 'videos'
 
   return (
     <section id="gallery" className="section">
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
-          <div className="badge-tag animate-bounce-subtle">
+          <div className="badge-tag">
             <Sparkles size={14} />
-            <span>चित्र, पावन वीडियो, धम्मदेशना व पावन साहित्य</span>
+            <span>धम्मदेशना, पावन साहित्य, उपोसथ व वीडियो</span>
           </div>
-          <h2 className="section-title">ट्रस्ट गतिविधि गैलरी व धम्मदेशना</h2>
+          <h2 className="section-title">धम्मदेशना, साहित्य एवं साधना केंद्र</h2>
           <div className="title-ornament">
             <span className="dharma-wheel">☸</span>
           </div>
           <p className="section-subtitle">
-            विभिन्न क्षेत्रों में आयोजित दीक्षा समारोह, संस्कार विवाह, सारनाथ तीर्थ, तथागत बुद्ध पावन धम्मदेशना, उपोसथ साधना और विपश्यना ध्यान की पावन प्रेरणा
+            तथागत बुद्ध की पावन धम्मदेशना, त्रिपिटक साहित्य, मासिक उपोसथ शील कैलेंडर एवं ध्यान साधना वीडियो।
           </p>
         </div>
 
-        {/* 4 Main Navigation Tabs */}
+        {/* 3 Clean Non-Overlapping Tabs */}
         <div style={{
           display: 'flex',
           justifyContent: 'center',
           gap: '0.75rem',
           flexWrap: 'wrap',
-          marginBottom: '2.5rem'
+          marginBottom: '2.25rem'
         }}>
           <button
-            onClick={() => setActiveMainTab('all')}
-            className={`btn ${activeMainTab === 'all' ? 'btn-gold' : 'btn-outline'}`}
+            onClick={() => setActiveMainTab('discourses')}
+            className={`btn ${activeMainTab === 'discourses' ? 'btn-gold' : 'btn-outline'}`}
             style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
           >
-            <Sparkles size={18} />
-            <span>🌟 सब कुछ देखें (All)</span>
+            <BookOpen size={18} />
+            <span>धम्मदेशना व साहित्य (Discourses)</span>
+          </button>
+
+          <button
+            onClick={() => setActiveMainTab('uposath')}
+            className={`btn ${activeMainTab === 'uposath' ? 'btn-gold' : 'btn-outline'}`}
+            style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
+          >
+            <Calendar size={18} />
+            <span>उपोसथ साधना कैलेंडर (Uposath)</span>
           </button>
 
           <button
@@ -57,40 +57,13 @@ export function GallerySection() {
             style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
           >
             <Video size={18} />
-            <span>🎥 पावन वीडियो (Videos)</span>
-          </button>
-
-          <button
-            onClick={() => setActiveMainTab('discourses')}
-            className={`btn ${activeMainTab === 'discourses' ? 'btn-gold' : 'btn-outline'}`}
-            style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
-          >
-            <BookOpen size={18} />
-            <span>📜 धम्मदेशना व साहित्य (Discourses)</span>
-          </button>
-
-          <button
-            onClick={() => setActiveMainTab('photos')}
-            className={`btn ${activeMainTab === 'photos' ? 'btn-gold' : 'btn-outline'}`}
-            style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
-          >
-            <ImageIcon size={18} />
-            <span>📸 फोटो गैलरी (Photos)</span>
+            <span>पावन वीडियो (Videos)</span>
           </button>
         </div>
 
-        {/* SECTION 1: Video Gallery */}
-        {(activeMainTab === 'all' || activeMainTab === 'videos') && (
-          <div className="animate-fade-in" style={{ marginBottom: activeMainTab === 'all' ? '3rem' : '0' }}>
-            {activeMainTab === 'all' && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                <Video size={20} color="var(--color-gold)" />
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--color-primary)', margin: 0 }}>
-                  पावन वीडियो दर्शन व ध्यान साधना (Official Videos)
-                </h3>
-              </div>
-            )}
-
+        {/* TAB 1: Video Gallery */}
+        {activeMainTab === 'videos' && (
+          <div className="animate-fade-in">
             <div className="gallery-videos-grid">
               {DHAMMA_VIDEOS.map((vid) => (
                 <div 
@@ -129,11 +102,11 @@ export function GallerySection() {
                       </span>
                     </div>
 
-                    <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.2rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
+                    <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.26rem', color: 'var(--color-primary)', marginBottom: '0.55rem' }}>
                       {vid.title}
                     </h4>
 
-                    <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.65, margin: 0 }}>
+                    <p style={{ fontSize: '0.98rem', color: 'var(--color-text-main)', lineHeight: 1.72, margin: 0 }}>
                       {vid.desc}
                     </p>
                   </div>
@@ -143,18 +116,9 @@ export function GallerySection() {
           </div>
         )}
 
-        {/* SECTION 2: Dhammadesana & Sacred Discourses */}
-        {(activeMainTab === 'all' || activeMainTab === 'discourses') && (
-          <div className="animate-fade-in" style={{ marginBottom: activeMainTab === 'all' ? '3.5rem' : '0' }}>
-            {activeMainTab === 'all' && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                <BookOpen size={20} color="var(--color-gold)" />
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--color-primary)', margin: 0 }}>
-                  तथागत बुद्ध पावन धम्मदेशना व अमृतपद (Sacred Discourses)
-                </h3>
-              </div>
-            )}
-
+        {/* TAB 2: Dhammadesana & Sacred Discourses */}
+        {activeMainTab === 'discourses' && (
+          <div className="animate-fade-in">
             {/* Sutta Gathas */}
             <div className="gallery-discourses-grid">
               {DHAMMA_DISCOURSES.map((disc) => (
@@ -174,44 +138,44 @@ export function GallerySection() {
                     <span style={{
                       background: 'linear-gradient(135deg, var(--color-primary), var(--color-gold))',
                       color: '#FFF',
-                      fontSize: '0.75rem',
+                      fontSize: '0.78rem',
                       fontWeight: 700,
                       padding: '3px 10px',
                       borderRadius: '12px'
                     }}>
                       ☸ {disc.theme}
                     </span>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
+                    <span style={{ fontSize: '0.84rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
                       {disc.source}
                     </span>
                   </div>
 
-                  <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.2rem', color: 'var(--color-primary)', marginBottom: '0.75rem' }}>
+                  <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.28rem', color: 'var(--color-primary)', marginBottom: '0.85rem' }}>
                     {disc.sutta}
                   </h4>
 
                   {/* Pali Gatha */}
                   <div style={{
-                    background: 'linear-gradient(135deg, rgba(122, 20, 20, 0.06), rgba(217, 119, 6, 0.1))',
-                    borderLeft: '3px solid var(--color-gold)',
+                    background: 'linear-gradient(135deg, rgba(109, 66, 38, 0.05), rgba(212, 117, 26, 0.09))',
+                    borderLeft: '3.5px solid var(--color-gold)',
                     borderRadius: '0 var(--radius-md) var(--radius-md) 0',
-                    padding: '0.75rem 1rem',
-                    marginBottom: '1rem',
+                    padding: '0.95rem 1.15rem',
+                    marginBottom: '1.1rem',
                     color: 'var(--color-primary)',
-                    fontWeight: 700,
-                    fontSize: '0.98rem',
-                    fontStyle: 'italic',
-                    lineHeight: 1.55
+                    fontWeight: 600,
+                    fontSize: '1.12rem',
+                    fontStyle: 'normal',
+                    lineHeight: 1.75
                   }}>
                     {disc.pali}
                   </div>
 
                   {/* Hindi Meaning */}
                   <div>
-                    <strong style={{ fontSize: '0.82rem', color: 'var(--color-gold-dark)', display: 'block', marginBottom: '0.25rem' }}>
+                    <strong style={{ fontSize: '0.9rem', color: 'var(--color-gold-dark)', display: 'block', marginBottom: '0.35rem' }}>
                       📖 पावन हिंदी भावार्थ:
                     </strong>
-                    <p style={{ color: 'var(--color-text-main)', fontSize: '0.94rem', lineHeight: 1.68, margin: 0 }}>
+                    <p style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.82, margin: 0 }}>
                       {disc.meaning}
                     </p>
                   </div>
@@ -220,17 +184,17 @@ export function GallerySection() {
             </div>
 
             {/* Buddha Kaun Hain Literature Feature */}
-            <div className="gallery-literature-card">
+            <div className="gallery-literature-card" style={{ marginBottom: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
                 <BookMarked size={22} color="var(--color-gold)" />
                 <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-gold-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   {BUDDHA_LITERATURE.badge}
                 </span>
               </div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.45rem', color: 'var(--color-primary)', marginBottom: '0.5rem' }}>
+              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.52rem', color: 'var(--color-primary)', marginBottom: '0.6rem' }}>
                 {BUDDHA_LITERATURE.title}
               </h3>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.96rem', lineHeight: 1.7, marginBottom: '1.5rem', maxWidth: '850px' }}>
+              <p style={{ color: 'var(--color-text-main)', fontSize: '1.06rem', lineHeight: 1.8, marginBottom: '1.5rem', maxWidth: '880px' }}>
                 {BUDDHA_LITERATURE.desc}
               </p>
 
@@ -240,7 +204,7 @@ export function GallerySection() {
                     background: 'var(--color-surface)',
                     border: '1px solid var(--color-border)',
                     borderRadius: 'var(--radius-lg)',
-                    padding: '1.25rem',
+                    padding: '1.35rem',
                     boxShadow: 'var(--shadow-sm)'
                   }}>
                     <span style={{
@@ -248,36 +212,40 @@ export function GallerySection() {
                       background: 'var(--color-gold-soft)',
                       color: 'var(--color-gold-dark)',
                       fontWeight: 700,
-                      fontSize: '0.78rem',
-                      padding: '2px 8px',
+                      fontSize: '0.82rem',
+                      padding: '3px 10px',
                       borderRadius: '8px',
-                      marginBottom: '0.5rem'
+                      marginBottom: '0.55rem'
                     }}>
                       {item.vol}
                     </span>
-                    <h5 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem', color: 'var(--color-primary)', marginBottom: '0.4rem' }}>
+                    <h5 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.14rem', color: 'var(--color-primary)', marginBottom: '0.45rem' }}>
                       {item.title}
                     </h5>
-                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>
+                    <p style={{ color: 'var(--color-text-main)', fontSize: '0.96rem', lineHeight: 1.72, margin: 0 }}>
                       {item.desc}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
+          </div>
+        )}
 
-            {/* Uposath Calendar Feature */}
+        {/* TAB 3: Uposath Calendar Feature */}
+        {activeMainTab === 'uposath' && (
+          <div className="animate-fade-in">
             <div className="gallery-uposath-card">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
                 <Calendar size={22} color="var(--color-gold)" />
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-gold-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--color-gold-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   मासिक उपोसथ दिवस एवं अष्टांग शील साधना
                 </span>
               </div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--color-primary)', marginBottom: '0.4rem' }}>
+              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.48rem', color: 'var(--color-primary)', marginBottom: '0.45rem' }}>
                 उपोसथ साधना कैलेंडर (RBJJT Sarnath)
               </h3>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.94rem', lineHeight: 1.65, marginBottom: '1.5rem' }}>
+              <p style={{ color: 'var(--color-text-main)', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>
                 तथागत बुद्ध के धम्म मार्ग पर चलने वाले प्रत्येक उपासक व उपासिका के लिए माह के चार पावन दिन उपोसथ शील धारण करना परम कल्याणकारी माना गया है:
               </p>
 
@@ -287,19 +255,19 @@ export function GallerySection() {
                     background: 'var(--color-bg)',
                     border: '1px solid var(--color-border)',
                     borderRadius: 'var(--radius-lg)',
-                    padding: '1.25rem',
+                    padding: '1.35rem',
                     position: 'relative'
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
                       <Sun size={16} color="var(--color-gold)" />
-                      <h5 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.05rem', color: 'var(--color-primary)', margin: 0 }}>
+                      <h5 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.12rem', color: 'var(--color-primary)', margin: 0 }}>
                         {uposath.phase}
                       </h5>
                     </div>
-                    <span style={{ fontSize: '0.78rem', color: 'var(--color-gold-dark)', fontWeight: 600, display: 'block', marginBottom: '0.5rem' }}>
+                    <span style={{ fontSize: '0.85rem', color: 'var(--color-gold-dark)', fontWeight: 600, display: 'block', marginBottom: '0.55rem' }}>
                       {uposath.tithi} • {uposath.rule}
                     </span>
-                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>
+                    <p style={{ color: 'var(--color-text-main)', fontSize: '0.96rem', lineHeight: 1.7, margin: 0 }}>
                       {uposath.benefit}
                     </p>
                   </div>
@@ -308,116 +276,7 @@ export function GallerySection() {
             </div>
           </div>
         )}
-
-
-        {/* SECTION 3: Photo Gallery */}
-        {(activeMainTab === 'all' || activeMainTab === 'photos') && (
-          <div className="animate-fade-in">
-            {activeMainTab === 'all' && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                <ImageIcon size={20} color="var(--color-gold)" />
-                <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.4rem', color: 'var(--color-primary)', margin: 0 }}>
-                  सेवा गतिविधि चित्र दीर्घा (Photo Gallery)
-                </h3>
-              </div>
-            )}
-
-            {/* Gallery Category Filter Buttons */}
-            <div className="gallery-filters" style={{ marginBottom: '1.75rem' }}>
-              {photoCategories.map((cat) => (
-                <button
-                  key={cat}
-                  className={`filter-btn ${photoCategory === cat ? 'active' : ''}`}
-                  onClick={() => setPhotoCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Photo Grid */}
-            <div className="gallery-grid">
-              {filteredPhotos.map((item) => (
-                <div 
-                  key={item.id} 
-                  className="gallery-card"
-                  onClick={() => setLightboxItem(item)}
-                >
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    loading="lazy"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "https://rbjjt.com/wp-content/uploads/2026/01/1619887156_mulagandha_kuti_vihar.jpg.webp";
-                    }}
-                  />
-                  <div className="gallery-overlay">
-                    <span style={{ 
-                      display: 'inline-block',
-                      background: 'rgba(217, 119, 6, 0.9)', 
-                      color: '#FFF', 
-                      fontSize: '0.72rem', 
-                      padding: '2px 8px', 
-                      borderRadius: '12px',
-                      width: 'fit-content',
-                      marginBottom: '0.3rem',
-                      fontWeight: 700
-                    }}>
-                      {item.category}
-                    </span>
-                    <h5>{item.title}</h5>
-                    <p>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
-
-      {/* Lightbox Modal for Photos */}
-      {lightboxItem && (
-        <div className="modal-backdrop" onClick={() => setLightboxItem(null)}>
-          <div className="modal-content" style={{ maxWidth: '820px', padding: 0, overflow: 'hidden' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ position: 'relative' }}>
-              <img 
-                src={lightboxItem.image} 
-                alt={lightboxItem.title} 
-                style={{ width: '100%', maxHeight: '560px', objectFit: 'contain', backgroundColor: '#000' }}
-              />
-              <button 
-                onClick={() => setLightboxItem(null)}
-                className="modal-close-btn"
-                style={{ position: 'absolute', top: '15px', right: '15px', background: 'rgba(0,0,0,0.6)', color: '#FFF' }}
-                aria-label="Close"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <div style={{ padding: '1.25rem 1.5rem' }}>
-              <span style={{ 
-                display: 'inline-block',
-                background: 'var(--color-gold)', 
-                color: '#FFF', 
-                fontSize: '0.75rem', 
-                padding: '2px 8px', 
-                borderRadius: '12px',
-                fontWeight: 700,
-                marginBottom: '0.4rem'
-              }}>
-                {lightboxItem.category}
-              </span>
-              <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--color-primary)', marginBottom: '0.4rem' }}>
-                {lightboxItem.title}
-              </h4>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', margin: 0 }}>
-                {lightboxItem.desc}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

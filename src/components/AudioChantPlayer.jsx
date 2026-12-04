@@ -71,7 +71,7 @@ export function AudioChantPlayer() {
       <button 
         onClick={toggleChant} 
         style={{
-          background: isPlaying ? 'linear-gradient(135deg, #7A1414, #D97706)' : 'rgba(36, 26, 21, 0.92)',
+          background: isPlaying ? 'linear-gradient(135deg, #6D4226, #D4751A)' : 'rgba(62, 40, 27, 0.92)',
           color: '#FFF',
           border: '1.5px solid var(--color-gold)',
           borderRadius: 'var(--radius-full)',

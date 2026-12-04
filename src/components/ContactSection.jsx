@@ -198,13 +198,20 @@ export function ContactSection() {
 
                   <div className="form-group">
                     <label className="form-label">विषय (Subject)</label>
-                    <input 
-                      type="text" 
-                      className="form-input" 
-                      placeholder="उदा. धम्म दीक्षा / विवाह संस्कार / शाखा स्थापना"
+                    <select 
+                      className="form-select" 
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    />
+                    >
+                      <option value="">-- विषय चुनें --</option>
+                      <option value="धम्माचार्य आवेदन मार्गदर्शन">धम्माचार्य आवेदन मार्गदर्शन</option>
+                      <option value="धम्म दीक्षा जानकारी">धम्म दीक्षा जानकारी</option>
+                      <option value="दहेज-मुक्त आवाह-विवाह संस्कार">दहेज-मुक्त आवाह-विवाह संस्कार</option>
+                      <option value="विपश्यना ध्यान व स्वास्थ्य शिविर">विपश्यना ध्यान व स्वास्थ्य शिविर</option>
+                      <option value="सहयोग / दान रसीद सहायता">सहयोग / दान रसीद सहायता</option>
+                      <option value="शाखा / बुद्ध विहार स्थापना">शाखा / बुद्ध विहार स्थापना</option>
+                      <option value="अन्य विषय">अन्य विषय</option>
+                    </select>
                   </div>
 
                   <div className="form-group">

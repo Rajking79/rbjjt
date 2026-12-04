@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Sun, Moon, Menu, X, Heart, Shield, Phone, Mail, 
-  MapPin, FileText, Database, Compass
+  Sun, Moon, Menu, X, Heart
 } from 'lucide-react';
 import { TRUST_INFO } from '../data/trustData';
 import logoHD from '../assets/rbjjt-logo-hd.jpg';
@@ -9,9 +8,9 @@ import logoHD from '../assets/rbjjt-logo-hd.jpg';
 export function Header({ 
   theme, 
   setTheme, 
-  onOpenDonateModal, 
-  onOpenAdminModal,
-  submittedCount = 0 
+  currentPage = 'home',
+  onNavigate,
+  onOpenDonateModal
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -23,73 +22,28 @@ export function Header({
   };
 
   const navLinks = [
-    { name: "मुख्य पृष्ठ", href: "#home" },
-    { name: "हमारे बारे में", href: "#about" },
-    { name: "5 स्तंभ", href: "#pillars" },
-    { name: "सारनाथ", href: "#sarnath" },
-    { name: "बुद्ध वंदना", href: "#vandana" },
-    { name: "धर्माधिकारी", href: "#dhammadhikari" },
-    { name: "ऑनलाइन फॉर्म", href: "#forms" },
-    { name: "कार्यक्रम", href: "#events" },
-    { name: "डाउनलोड", href: "#downloads" },
-    { name: "संपर्क", href: "#contact" },
+    { name: "मुख्य पृष्ठ", href: "#home", page: "home" },
+    { name: "5 स्तंभ", href: "#pillars", page: "pillars" },
+    { name: "दैनिक वंदना", href: "#vandana", page: "vandana" },
+    { name: "धम्माचार्य व कार्यक्रम", href: "#dhammadhikari", page: "dhammadhikari" },
+    { name: "ऑनलाइन फॉर्म", href: "#forms", page: "forms" },
+    { name: "संपर्क व सहायता", href: "#contact", page: "contact" },
   ];
 
   const scrollToSection = (e, href) => {
     if (href.startsWith('#')) {
       e.preventDefault();
       setMobileMenuOpen(false);
-      const target = document.querySelector(href);
-      if (target) {
-        const navHeight = 80;
-        const targetTop = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-        window.scrollTo({
-          top: targetTop,
-          behavior: 'smooth'
-        });
-        window.history.pushState(null, '', href);
+      if (onNavigate) {
+        onNavigate(href);
+      } else {
+        window.location.hash = href;
       }
     }
   };
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <div className="top-bar-left">
-            <span className="top-bar-item">
-              <Shield size={14} color="#FBBF24" />
-              <strong>{TRUST_INFO.regNo}</strong>
-            </span>
-            <span className="top-bar-item">
-              <MapPin size={14} color="#FBBF24" />
-              <span>सारनाथ, वाराणसी (उ.प्र.)</span>
-            </span>
-          </div>
-
-          <div className="top-bar-right">
-            <a href={`tel:${TRUST_INFO.phone}`} className="top-bar-item">
-              <Phone size={14} color="#FBBF24" />
-              <span>{TRUST_INFO.phone}</span>
-            </a>
-            <a href={`mailto:${TRUST_INFO.email}`} className="top-bar-item">
-              <Mail size={14} color="#FBBF24" />
-              <span>{TRUST_INFO.email}</span>
-            </a>
-            <button 
-              onClick={onOpenAdminModal}
-              className="top-bar-item" 
-              style={{ color: '#FDE68A', cursor: 'pointer', background: 'rgba(255,255,255,0.12)', padding: '2px 8px', borderRadius: '4px' }}
-              title="पोर्टल रिकॉर्ड्स व CRM"
-            >
-              <Database size={13} />
-              <span>पोर्टल रिकॉर्ड्स {submittedCount > 0 && `(${submittedCount})`}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
       {/* Main Sticky Navbar */}
       <header className="navbar-sticky">
         <div className="container nav-container">
@@ -116,7 +70,7 @@ export function Header({
                   <a 
                     href={link.href} 
                     onClick={(e) => scrollToSection(e, link.href)}
-                    className="nav-link"
+                    className={`nav-link ${currentPage === link.page ? 'active' : ''}`}
                   >
                     {link.name}
                   </a>
@@ -215,15 +169,6 @@ export function Header({
           >
             <Heart size={18} fill="#FFF" />
             <span>सहयोग / दान करें</span>
-          </button>
-
-          <button 
-            onClick={() => { setMobileMenuOpen(false); onOpenAdminModal(); }} 
-            className="btn btn-outline" 
-            style={{ width: '100%' }}
-          >
-            <Database size={17} />
-            <span>रिकॉर्ड्स व CRM Hub</span>
           </button>
         </div>
       </aside>

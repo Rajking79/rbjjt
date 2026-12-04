@@ -33,11 +33,11 @@ export function EventsCalendarSection() {
               <div className="event-info-column">
                 <div className="event-meta-row">
                   <span className="event-meta-item">
-                    <Calendar size={14} color="#D97706" />
+                    <Calendar size={14} color="var(--color-gold)" />
                     <strong>{event.date}</strong>
                   </span>
                   <span className="event-meta-item">
-                    <MapPin size={14} color="#7A1414" />
+                    <MapPin size={14} color="var(--color-primary)" />
                     <span>{event.location}</span>
                   </span>
                 </div>

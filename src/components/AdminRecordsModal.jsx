@@ -114,7 +114,7 @@ export function AdminRecordsModal({ isOpen, onClose, onConfigSaved }) {
       serviceYears: '2',
       serviceMonths: '4',
       serviceField: 'ग्राम धम्म प्रचार',
-      proposedRole: rec.details?.includes('पद:') ? rec.details.split('पद:')[1]?.split(',')[0]?.trim() : 'ग्राम धर्माधिकारी',
+      proposedRole: rec.details?.includes('पद:') ? rec.details.split('पद:')[1]?.split(',')[0]?.trim() : 'ग्राम धम्माचार्य',
       donationAmount: '1000',
       dhammadhikariName: rec.name,
       idNumber: '1234 5678 9012',
@@ -281,7 +281,7 @@ export function AdminRecordsModal({ isOpen, onClose, onConfigSaved }) {
                   onChange={(e) => setFilterType(e.target.value)}
                 >
                   <option value="all">सभी फॉर्म्स (All Forms)</option>
-                  <option value="dhammadhikari">1. धर्माधिकारी आवेदन</option>
+                  <option value="dhammadhikari">1. धम्माचार्य आवेदन</option>
                   <option value="matrimonial">2. विवाह बायोडाटा</option>
                   <option value="diksha">3. दीक्षा आवेदन</option>
                   <option value="marriageCert">4. विवाह प्रमाण-पत्र</option>

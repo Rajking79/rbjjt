@@ -5,7 +5,7 @@ import {
   Activity, ShieldCheck, QrCode, Check, Copy, ChevronRight 
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { TRUST_INFO } from '../data/trustData';
+import { TRUST_INFO, INDIAN_STATES } from '../data/trustData';
 import logoHD from '../assets/rbjjt-logo-hd.jpg';
 import { OfficialDhammadhikariFormPDF } from './OfficialDhammadhikariFormPDF';
 import { DhammadhikariPortalForm } from './DhammadhikariPortalForm';
@@ -50,7 +50,7 @@ export function FormsSection({ onRecordAdded }) {
     serviceYears: '1',
     serviceMonths: '6',
     serviceField: 'ग्राम धम्म प्रचार एवं बाल संस्कार',
-    proposedRole: 'ग्राम धर्माधिकारी (Village In-charge)',
+    proposedRole: 'ग्राम धम्माचार्य (Village In-charge)',
     donationAmount: '1000',
     dhammadhikariName: '',
     idNumber: '',
@@ -209,7 +209,7 @@ export function FormsSection({ onRecordAdded }) {
       serviceYears: '1',
       serviceMonths: '6',
       serviceField: 'ग्राम धम्म प्रचार एवं बाल संस्कार',
-      proposedRole: 'ग्राम धर्माधिकारी (Village In-charge)',
+      proposedRole: 'ग्राम धम्माचार्य (Village In-charge)',
       donationAmount: '1000',
       dhammadhikariName: '',
       idNumber: '',
@@ -281,7 +281,7 @@ export function FormsSection({ onRecordAdded }) {
     const record = {
       id: regId,
       type: 'dhammadhikari',
-      typeName: 'धर्माधिकारी आवेदन',
+      typeName: 'धम्माचार्य आवेदन',
       name: dhammaForm.fullName,
       phone: dhammaForm.mobile,
       district: dhammaForm.district,
@@ -494,7 +494,7 @@ export function FormsSection({ onRecordAdded }) {
             <span className="dharma-wheel">☸</span>
           </div>
           <p className="section-subtitle">
-            धर्माधिकारी पद, दहेज-मुक्त आवाह-विवाह, धम्म दीक्षा, विवाह प्रमाण-पत्र एवं विपश्यना स्वास्थ्य शिविर हेतु आधिकारिक फॉर्म भरें।
+            धम्माचार्य पद, दहेज-मुक्त आवाह-विवाह, धम्म दीक्षा, विवाह प्रमाण-पत्र एवं विपश्यना स्वास्थ्य शिविर हेतु आधिकारिक फॉर्म भरें।
           </p>
         </div>
 
@@ -507,7 +507,7 @@ export function FormsSection({ onRecordAdded }) {
               onClick={() => { setActiveTab('dhammadhikari'); setSubmissionSuccess(null); }}
             >
               <UserCheck size={17} />
-              <span>1. धर्माधिकारी आवेदन</span>
+              <span>1. धम्माचार्य आवेदन</span>
             </button>
             <button 
               className={`form-tab-btn ${activeTab === 'matrimonial' ? 'active' : ''}`}
@@ -827,12 +827,15 @@ export function FormsSection({ onRecordAdded }) {
                           </div>
                           <div className="form-group">
                             <label className="form-label">राज्य (State)</label>
-                            <input 
-                              type="text" 
-                              className="form-input" 
+                            <select 
+                              className="form-select" 
                               value={dikshaForm.state}
                               onChange={(e) => setDikshaForm({ ...dikshaForm, state: e.target.value })}
-                            />
+                            >
+                              {INDIAN_STATES.map((st) => (
+                                <option key={st} value={st}>{st}</option>
+                              ))}
+                            </select>
                           </div>
                         </div>
                       </div>
@@ -862,6 +865,21 @@ export function FormsSection({ onRecordAdded }) {
                         </div>
 
                         <div className="form-group">
+                          <label className="form-label">दीक्षा लेने वाले सदस्य संख्या</label>
+                          <select 
+                            className="form-select"
+                            value={dikshaForm.familyMembersCount}
+                            onChange={(e) => setDikshaForm({ ...dikshaForm, familyMembersCount: e.target.value })}
+                          >
+                            <option value="1">1 (स्वयं)</option>
+                            <option value="2">2 सदस्य</option>
+                            <option value="3">3 सदस्य</option>
+                            <option value="4">4 सदस्य</option>
+                            <option value="5+">5 या अधिक (सपरिवार)</option>
+                          </select>
+                        </div>
+
+                        <div className="form-group">
                           <label className="form-label">दीक्षा स्थल प्राथमिकता</label>
                           <select 
                             className="form-select"
@@ -874,7 +892,9 @@ export function FormsSection({ onRecordAdded }) {
                             <option>अपने गृह स्थान पर</option>
                           </select>
                         </div>
+                      </div>
 
+                      <div className="form-grid-2" style={{ marginTop: '0.5rem' }}>
                         <div className="form-group">
                           <label className="form-label">अपेक्षित दीक्षा तिथि</label>
                           <input 
@@ -895,8 +915,8 @@ export function FormsSection({ onRecordAdded }) {
                             onChange={(e) => setDikshaForm({ ...dikshaForm, panchsheelPledge: e.target.checked })}
                             style={{ width: '18px', height: '18px', accentColor: 'var(--color-primary)' }}
                           />
-                          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                            मैं तथागत बुद्ध के त्रिशरण, पंचशील एवं बोधिसत्व बाबासाहब डॉ. भीमराव अंबेडकर जी की 22 प्रतिज्ञाओं को जीवन भर स्वीकार व पालन करने का सत्य संकल्प लेता/लेती हूँ।
+                          <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                            मैं तथागत बुद्ध के त्रिशरण, पंचशील एवं बोधिसत्व बाबासाहब डॉ. भीमराव अंबेडकर जी की 22 प्रतिज्ञाओं को जीवन भर स्वीकार व पालन करने का सत्य संकल्प लेता हूँ / लेती हूँ एवं प्रतिज्ञा करता हूँ / करती हूँ।
                           </span>
                         </label>
                       </div>
@@ -1099,23 +1119,31 @@ export function FormsSection({ onRecordAdded }) {
 
                         <div className="form-group">
                           <label className="form-label">विवाह स्थल / विहार</label>
-                          <input 
-                            type="text" 
-                            className="form-input" 
-                            placeholder="बौद्ध विहार अथवा गृह स्थान का नाम..."
+                          <select 
+                            className="form-select" 
                             value={certForm.marriagePlace}
                             onChange={(e) => setCertForm({ ...certForm, marriagePlace: e.target.value })}
-                          />
+                          >
+                            <option value="बौद्ध विहार / गृह स्थान">बौद्ध विहार / गृह स्थान</option>
+                            <option value="RBJJT केंद्रीय परिसर, सारनाथ">RBJJT केंद्रीय परिसर, सारनाथ</option>
+                            <option value="सार्वजनिक बौद्ध विहार">सार्वजनिक बौद्ध विहार</option>
+                            <option value="सामुदायिक विवाह मंडप">सामुदायिक विवाह मंडप</option>
+                            <option value="अन्य स्थल">अन्य स्थल</option>
+                          </select>
                         </div>
 
                         <div className="form-group">
-                          <label className="form-label">संस्कार कराने वाले भिक्खु संघ</label>
-                          <input 
-                            type="text" 
-                            className="form-input" 
+                          <label className="form-label">संस्कार कराने वाले भिक्खु संघ / धम्माचार्य</label>
+                          <select 
+                            className="form-select" 
                             value={certForm.presidingBhikkhu}
                             onChange={(e) => setCertForm({ ...certForm, presidingBhikkhu: e.target.value })}
-                          />
+                          >
+                            <option value="पूज्य भिक्खु संघ">पूज्य भिक्खु संघ</option>
+                            <option value="पूज्यनीय भिक्खु बुद्ध ज्योति जी">पूज्यनीय भिक्खु बुद्ध ज्योति जी</option>
+                            <option value="स्थानीय धम्माचार्य एवं भिक्खु संघ">स्थानीय धम्माचार्य एवं भिक्खु संघ</option>
+                            <option value="अन्य">अन्य</option>
+                          </select>
                         </div>
                       </div>
 
@@ -1144,7 +1172,7 @@ export function FormsSection({ onRecordAdded }) {
                       </div>
 
                       {/* Photo Upload */}
-                      <div style={{ marginTop: '1rem', padding: '1rem', background: '#F9FAFB', border: '1.5px dashed var(--color-border)', borderRadius: '8px' }}>
+                      <div style={{ marginTop: '1rem', padding: '1rem', background: '#FAF6EE', border: '1.5px dashed var(--color-border)', borderRadius: '8px' }}>
                         <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <Camera size={16} color="var(--color-primary)" />
                           <span>वर-वधू युगल फोटो अपलोड करें (Couple Photo)</span>
@@ -1156,6 +1184,21 @@ export function FormsSection({ onRecordAdded }) {
                           style={{ padding: '0.45rem', marginTop: '0.35rem' }}
                           onChange={(e) => handlePhotoUpload(e, 'cert')}
                         />
+                      </div>
+
+                      {/* Marriage Certificate Declaration Checkbox */}
+                      <div style={{ marginTop: '1rem', padding: '1rem', background: '#FFFDF5', border: '1.5px solid var(--color-gold)', borderRadius: '8px' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', cursor: 'pointer' }}>
+                          <input 
+                            type="checkbox" 
+                            checked={certForm.marriagePledge}
+                            onChange={(e) => setCertForm({ ...certForm, marriagePledge: e.target.checked })}
+                            style={{ width: '18px', height: '18px', accentColor: 'var(--color-primary)' }}
+                          />
+                          <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                            मैं प्रमाणित करता हूँ / करती हूँ कि वर एवं वधू से संबंधित उपरोक्त सभी विवरण सत्य हैं तथा यह विवाह पूर्णतः दहेज-मुक्त बौद्ध संस्कार के अंतर्गत संपन्न हुआ है।
+                          </span>
+                        </label>
                       </div>
                     </div>
 
@@ -1330,7 +1373,7 @@ export function FormsSection({ onRecordAdded }) {
                         </div>
                       </div>
 
-                      <div className="form-grid-2">
+                      <div className="form-grid-3">
                         <div className="form-group">
                           <label className="form-label">पूर्व ध्यान / विपश्यना अनुभव</label>
                           <select 
@@ -1344,11 +1387,24 @@ export function FormsSection({ onRecordAdded }) {
                         </div>
 
                         <div className="form-group">
+                          <label className="form-label">राज्य (State)</label>
+                          <select 
+                            className="form-select"
+                            value={healthForm.state}
+                            onChange={(e) => setHealthForm({ ...healthForm, state: e.target.value })}
+                          >
+                            {INDIAN_STATES.map((st) => (
+                              <option key={st} value={st}>{st}</option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="form-group">
                           <label className="form-label">स्थायी निवास पता व जिला</label>
                           <input 
                             type="text" 
                             className="form-input" 
-                            placeholder="ग्राम/शहर, जिला, राज्य..."
+                            placeholder="ग्राम/शहर, जिला..."
                             value={healthForm.address}
                             onChange={(e) => setHealthForm({ ...healthForm, address: e.target.value })}
                           />
@@ -1356,7 +1412,7 @@ export function FormsSection({ onRecordAdded }) {
                       </div>
 
                       {/* Code of Conduct Checkbox */}
-                      <div style={{ marginTop: '1rem', padding: '1rem', background: '#F8FAFC', border: '1.5px solid #CBD5E1', borderRadius: '8px' }}>
+                      <div style={{ marginTop: '1rem', padding: '1rem', background: '#FFFDF5', border: '1.5px solid var(--color-gold)', borderRadius: '8px' }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', cursor: 'pointer' }}>
                           <input 
                             type="checkbox" 
@@ -1364,8 +1420,8 @@ export function FormsSection({ onRecordAdded }) {
                             onChange={(e) => setHealthForm({ ...healthForm, healthPledge: e.target.checked })}
                             style={{ width: '18px', height: '18px', accentColor: 'var(--color-primary)' }}
                           />
-                          <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-                            मैं शिविर की पूरी अवधि में नियमों, आर्य मौन एवं आचार्य जी के निर्देशों का निष्ठापूर्वक पालन करने की सहमति देता/देती हूँ।
+                          <span style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--color-primary)' }}>
+                            मैं शिविर की पूरी अवधि में नियमों, आर्य मौन एवं आचार्य जी के निर्देशों का निष्ठापूर्वक पालन करने की सहमति देता हूँ / देती हूँ तथा प्रतिज्ञा करता हूँ / करती हूँ।
                           </span>
                         </label>
                       </div>

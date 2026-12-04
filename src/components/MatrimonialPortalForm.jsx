@@ -8,6 +8,7 @@ import confetti from 'canvas-confetti';
 import { OfficialMatrimonialFormPDF } from './OfficialMatrimonialFormPDF';
 import './OfficialMatrimonialFormPDF.css';
 import './OfficialDhammadhikariFormPDF.css';
+import { EDUCATION_LEVELS, TRUST_INFO } from '../data/trustData';
 
 export function MatrimonialPortalForm({ onRecordAdded }) {
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -407,37 +408,46 @@ export function MatrimonialPortalForm({ onRecordAdded }) {
             {/* Parents Education */}
             <div className="form-group">
               <label className="form-label">4. माता एवं पिता की शिक्षा</label>
-              <input 
-                type="text" 
-                className="form-input" 
-                placeholder="उदा. पिता-स्नातक, माता-इंटरमीडिएट"
+              <select 
+                className="form-select" 
                 value={formData.parentsEducation}
                 onChange={(e) => handleFieldChange('parentsEducation', e.target.value)}
-              />
+              >
+                <option value="स्नातक / माध्यमिक">स्नातक / माध्यमिक</option>
+                {EDUCATION_LEVELS.map((lvl) => (
+                  <option key={lvl} value={lvl}>{lvl}</option>
+                ))}
+              </select>
             </div>
 
             {/* Parents Contribution */}
             <div className="form-group">
               <label className="form-label">5. माता या पिता की सामाजिक योगदान</label>
-              <input 
-                type="text" 
-                className="form-input" 
-                placeholder="उदा. सामाजिक समरसता व धम्म प्रचार में योगदान"
+              <select 
+                className="form-select" 
                 value={formData.parentsContribution}
                 onChange={(e) => handleFieldChange('parentsContribution', e.target.value)}
-              />
+              >
+                <option value="बौद्ध धम्म एवं सामाजिक चेतना में समर्पित">बौद्ध धम्म एवं सामाजिक चेतना में समर्पित</option>
+                <option value="शिक्षा एवं बाल संस्कार प्रचार">शिक्षा एवं बाल संस्कार प्रचार</option>
+                <option value="दहेज-मुक्त विवाह एवं समरसता अभियान">दहेज-मुक्त विवाह एवं समरसता अभियान</option>
+                <option value="विपश्यना ध्यान एवं ग्राम सेवा">विपश्यना ध्यान एवं ग्राम सेवा</option>
+                <option value="अन्य सामाजिक कार्य">अन्य सामाजिक कार्य</option>
+              </select>
             </div>
 
             {/* Candidate Education */}
             <div className="form-group">
               <label className="form-label">6. वर एवं कन्या की शिक्षा (प्रमाण-पत्र के साथ)</label>
-              <input 
-                type="text" 
-                className="form-input" 
-                placeholder="उदा. B.Tech / M.A. / B.Sc. / B.Ed."
+              <select 
+                className="form-select" 
                 value={formData.candidateEducation}
                 onChange={(e) => handleFieldChange('candidateEducation', e.target.value)}
-              />
+              >
+                {EDUCATION_LEVELS.map((lvl) => (
+                  <option key={lvl} value={lvl}>{lvl}</option>
+                ))}
+              </select>
             </div>
 
             {/* Age & DOB */}
@@ -577,13 +587,16 @@ export function MatrimonialPortalForm({ onRecordAdded }) {
                     />
                   </td>
                   <td>
-                    <input 
-                      type="text" 
+                    <select 
                       className="portal-cell-input" 
-                      placeholder="शिक्षा (उदा. स्नातक)"
                       value={sib.education}
                       onChange={(e) => handleSiblingChange(idx, 'education', e.target.value)}
-                    />
+                    >
+                      <option value="">शिक्षा चुनें</option>
+                      {EDUCATION_LEVELS.map((lvl) => (
+                        <option key={lvl} value={lvl}>{lvl}</option>
+                      ))}
+                    </select>
                   </td>
                   <td>
                     <input 
@@ -679,33 +692,41 @@ export function MatrimonialPortalForm({ onRecordAdded }) {
                 value={formData.weight}
                 onChange={(e) => handleFieldChange('weight', e.target.value)}
               />
-              <input 
-                type="number" 
-                className="form-input" 
-                placeholder="फीट (ft)"
+              <select 
+                className="form-select" 
                 value={formData.heightFeet}
                 onChange={(e) => handleFieldChange('heightFeet', e.target.value)}
-              />
-              <input 
-                type="number" 
-                className="form-input" 
-                placeholder="इंच (in)"
+              >
+                {['4', '5', '6', '7'].map((ft) => (
+                  <option key={ft} value={ft}>{ft} फीट</option>
+                ))}
+              </select>
+              <select 
+                className="form-select" 
                 value={formData.heightInches}
                 onChange={(e) => handleFieldChange('heightInches', e.target.value)}
-              />
+              >
+                {Array.from({ length: 12 }, (_, inch) => (
+                  <option key={inch} value={String(inch)}>{inch} इंच</option>
+                ))}
+              </select>
             </div>
           </div>
 
           {/* Disability / Weakness */}
           <div className="form-group" style={{ gridColumn: '1 / -1' }}>
             <label className="form-label">10. शरीर में किसी प्रकार की कमी या अपंगता हो तो उसे अवश्य दर्शायें</label>
-            <input 
-              type="text" 
-              className="form-input" 
-              placeholder="यदि कोई शारीरिक समस्या या दृष्टि दोष हो तो लिखें, अन्यथा 'कोई नहीं' लिखें..."
+            <select 
+              className="form-select" 
               value={formData.disability}
               onChange={(e) => handleFieldChange('disability', e.target.value)}
-            />
+            >
+              <option value="कोई नहीं (पूर्णतः स्वस्थ)">कोई नहीं (पूर्णतः स्वस्थ)</option>
+              <option value="दृष्टि संबंधी आंशिक समस्या">दृष्टि संबंधी आंशिक समस्या</option>
+              <option value="श्रवण संबंधी आंशिक समस्या">श्रवण संबंधी आंशिक समस्या</option>
+              <option value="अस्थि / चालन दिव्यांगता">अस्थि / चालन दिव्यांगता</option>
+              <option value="अन्य (सामान्य उपचार योग्य)">अन्य (सामान्य उपचार योग्य)</option>
+            </select>
           </div>
 
           {/* Body Build Radios */}
@@ -874,7 +895,7 @@ export function MatrimonialPortalForm({ onRecordAdded }) {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
                 <span style={{ color: 'var(--color-text-muted)', minWidth: '100px' }}>Account Name:</span>
-                <strong style={{ color: 'var(--color-primary)' }}>RASHTRIYA BUDDHA JAN JAGRAN TRUST</strong>
+                <strong style={{ color: 'var(--color-primary)' }}>{TRUST_INFO.bankDetails.accountHolder}</strong>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
@@ -938,8 +959,8 @@ export function MatrimonialPortalForm({ onRecordAdded }) {
             <div style={{ background: '#FFFFFF', padding: '6px', borderRadius: '6px', border: '1.5px solid var(--color-gold)' }}>
               <img 
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(
-                  'upi://pay?pa=9451442126@sbi&pn=RASHTRIYA BUDDHA JAN JAGRAN TRUST&am=500&cu=INR&tn=Matrimonial Registration'
-                )}&color=000000&bgcolor=FFFFFF`}
+                  `upi://pay?pa=9451442126@sbi&pn=${TRUST_INFO.bankDetails.accountHolder}&am=500&cu=INR&tn=Matrimonial Registration`
+                )}&color=5C3A21&bgcolor=FFFFFF`}
                 alt="SBI UPI QR Code" 
                 style={{ width: '130px', height: '130px', display: 'block' }}
               />
@@ -1075,7 +1096,7 @@ export function MatrimonialPortalForm({ onRecordAdded }) {
               style={{ width: '18px', height: '18px', accentColor: 'var(--color-primary)' }}
             />
             <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-primary)' }}>
-              मैं प्रमाणित करता/करती हूँ कि ऊपर दी गई सभी जानकारियां सत्य हैं एवं मैं ट्रस्ट के सभी नियमों का पूर्ण पालन करूंगा/करूंगी।
+              मैं प्रमाणित करता हूँ / करती हूँ कि ऊपर दी गई सभी जानकारियां सत्य हैं एवं मैं ट्रस्ट के सभी नियमों का पूर्ण पालन करूँगा / करूँगी।
             </span>
           </label>
           {errors.termsAccepted && <span className="field-error-msg">{errors.termsAccepted}</span>}

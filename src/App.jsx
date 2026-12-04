@@ -1,33 +1,93 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Home as HomeIcon, ChevronRight } from 'lucide-react';
 import { Header } from './components/Header';
-import { MarqueeBanner } from './components/MarqueeBanner';
 import { Hero } from './components/Hero';
 import { FounderSection } from './components/FounderSection';
 import { AboutSection } from './components/AboutSection';
-import { SarnathHeritageSection } from './components/SarnathHeritageSection';
 import { DailyVandanaSection } from './components/DailyVandanaSection';
 import { DhammadhikariSection } from './components/DhammadhikariSection';
 import { FormsSection } from './components/FormsSection';
 import { DonationSection } from './components/DonationSection';
 import { EventsCalendarSection } from './components/EventsCalendarSection';
-import { GallerySection } from './components/GallerySection';
 import { DownloadsSection } from './components/DownloadsSection';
 import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DonationModal } from './components/DonationModal';
-import { AdminRecordsModal } from './components/AdminRecordsModal';
 import { AudioChantPlayer } from './components/AudioChantPlayer';
-import { VideoModal } from './components/VideoModal';
 import { ScrollToTop } from './components/ScrollToTop';
 import { INITIAL_RECORDS } from './data/trustData';
 
+const HASH_TO_PAGE = {
+  '': { page: 'home', section: null, label: 'मुख्य पृष्ठ' },
+  '#home': { page: 'home', section: null, label: 'मुख्य पृष्ठ' },
+  '#founder': { page: 'home', section: 'founder', label: 'मुख्य पृष्ठ' },
+  '#pillars': { page: 'pillars', section: null, label: '5 मुख्य स्तंभ व कार्य योजना' },
+  '#about': { page: 'pillars', section: null, label: '5 मुख्य स्तंभ व कार्य योजना' },
+  '#roadmap': { page: 'pillars', section: null, label: '5 मुख्य स्तंभ व कार्य योजना' },
+  '#vandana': { page: 'vandana', section: null, label: 'दैनिक बुद्ध वंदना' },
+  '#gallery': { page: 'vandana', section: null, label: 'दैनिक बुद्ध वंदना' },
+  '#dhammadhikari': { page: 'dhammadhikari', section: null, label: 'धम्माचार्य एवं कार्यक्रम' },
+  '#events': { page: 'dhammadhikari', section: 'events', label: 'धम्माचार्य एवं कार्यक्रम' },
+  '#forms': { page: 'forms', section: null, label: 'ऑनलाइन आवेदन फॉर्म्स' },
+  '#donate': { page: 'donate', section: null, label: 'सहयोग एवं दान' },
+  '#contact': { page: 'contact', section: null, label: 'संपर्क, डाउनलोड एवं FAQs' },
+  '#downloads': { page: 'contact', section: 'downloads', label: 'संपर्क, डाउनलोड एवं FAQs' },
+  '#faqs': { page: 'contact', section: 'faqs', label: 'संपर्क, डाउनलोड एवं FAQs' }
+};
+
+function resolveRoute(hash) {
+  const cleanHash = (hash || '').toLowerCase();
+  return HASH_TO_PAGE[cleanHash] || HASH_TO_PAGE['#home'];
+}
+
 export function App() {
   const [theme, setTheme] = useState('light');
+  const [route, setRoute] = useState(() => resolveRoute(window.location.hash));
   const [isDonateModalOpen, setIsDonateModalOpen] = useState(false);
-  const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-  const [recordCount, setRecordCount] = useState(INITIAL_RECORDS.length);
+  const [, setRecordCount] = useState(INITIAL_RECORDS.length);
+
+  // Sync route with browser hash & scroll appropriately
+  useEffect(() => {
+    const handleHashChange = () => {
+      const next = resolveRoute(window.location.hash);
+      setRoute(next);
+
+      setTimeout(() => {
+        if (next.section) {
+          const target = document.getElementById(next.section);
+          if (target) {
+            const top = target.getBoundingClientRect().top + window.pageYOffset - 85;
+            window.scrollTo({ top, behavior: 'smooth' });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }, 40);
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const navigateTo = useCallback((href) => {
+    const targetHash = href.startsWith('#') ? href : `#${href}`;
+    const next = resolveRoute(targetHash);
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    } else {
+      setRoute(next);
+      if (next.section) {
+        const el = document.getElementById(next.section);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.pageYOffset - 85;
+          window.scrollTo({ top, behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
 
   // Initialize theme and records
   useEffect(() => {
@@ -57,84 +117,90 @@ export function App() {
       <Header 
         theme={theme}
         setTheme={setTheme}
-        onOpenDonateModal={() => setIsDonateModalOpen(true)}
-        onOpenAdminModal={() => setIsAdminModalOpen(true)}
-        submittedCount={recordCount}
+        currentPage={route.page}
+        onNavigate={navigateTo}
+        onOpenDonateModal={() => navigateTo('#donate')}
       />
 
-      {/* Live Continuous Marquee Ticker */}
-      <MarqueeBanner />
-
       <main>
-        {/* 1. Hero Section */}
-        <Hero 
-          onOpenDonateModal={() => setIsDonateModalOpen(true)} 
-          onOpenVideoModal={() => setIsVideoModalOpen(true)}
-        />
+        {/* Sub-page Breadcrumb Navigation */}
+        {route.page !== 'home' && (
+          <div className="subpage-breadcrumb-bar">
+            <div className="container subpage-breadcrumb-inner">
+              <button
+                type="button"
+                onClick={() => navigateTo('#home')}
+                className="breadcrumb-home-btn"
+              >
+                <HomeIcon size={15} />
+                <span>मुख्य पृष्ठ</span>
+              </button>
+              <ChevronRight size={15} className="breadcrumb-sep" />
+              <span className="breadcrumb-current">{route.label}</span>
+            </div>
+          </div>
+        )}
 
-        {/* 2. Founder Section */}
-        <FounderSection 
-          onOpenDonateModal={() => setIsDonateModalOpen(true)} 
-        />
+        {/* PAGE 1: HOME (Short, Calm 1-2 Screen Overview: Hero + Founder) */}
+        {route.page === 'home' && (
+          <>
+            <Hero />
+            <FounderSection />
+          </>
+        )}
 
-        {/* 3. 5 Core Pillars & Legal Credentials Combined (Compact Cards) */}
-        <AboutSection 
-          onOpenDonateModal={() => setIsDonateModalOpen(true)} 
-        />
+        {/* PAGE 2: 5 PILLARS & 5-TIER ROADMAP */}
+        {route.page === 'pillars' && (
+          <AboutSection 
+            onOpenDonateModal={() => setIsDonateModalOpen(true)} 
+          />
+        )}
 
-        {/* 4. Sacred Rishipattan Sarnath Heritage & Center */}
-        <SarnathHeritageSection />
+        {/* PAGE 3: DAILY VANDANA ONLY */}
+        {route.page === 'vandana' && (
+          <DailyVandanaSection />
+        )}
 
-        {/* 4.1 Daily Buddha Vandana & Pali Chants */}
-        <DailyVandanaSection />
+        {/* PAGE 5: DHAMMACHARYA & UPCOMING EVENTS */}
+        {route.page === 'dhammadhikari' && (
+          <>
+            <DhammadhikariSection />
+            <EventsCalendarSection />
+          </>
+        )}
 
-        {/* 5. Dhammadhikaris & Upasaks Showcase */}
-        <DhammadhikariSection />
+        {/* PAGE 6: ONLINE APPLICATION FORMS */}
+        {route.page === 'forms' && (
+          <FormsSection 
+            onRecordAdded={handleRecordAdded} 
+          />
+        )}
 
-        {/* 7. Comprehensive Forms Suite */}
-        <FormsSection 
-          onRecordAdded={handleRecordAdded} 
-        />
+        {/* PAGE 7: DONATION & VERIFIED RECEIPT */}
+        {route.page === 'donate' && (
+          <DonationSection />
+        )}
 
-        {/* 8. Dedicated Donation Section */}
-        <DonationSection />
-
-        {/* 8.1 Upcoming Events & Annual Festivals */}
-        <EventsCalendarSection />
-
-        {/* 9. Activity Gallery */}
-        <GallerySection />
-
-        {/* 9.1 Official Downloads Center */}
-        <DownloadsSection />
-
-        {/* 9.2 Frequently Asked Questions (FAQs) */}
-        <FAQSection />
-
-        {/* 10. Contact & Location */}
-        <ContactSection />
+        {/* PAGE 8: CONTACT, DOWNLOADS & FAQS */}
+        {route.page === 'contact' && (
+          <>
+            <ContactSection />
+            <DownloadsSection />
+            <FAQSection />
+          </>
+        )}
       </main>
 
-      {/* Royal Footer */}
+      {/* Footer */}
       <Footer 
-        onOpenDonateModal={() => setIsDonateModalOpen(true)}
-        onOpenAdminModal={() => setIsAdminModalOpen(true)}
+        onNavigate={navigateTo}
+        onOpenDonateModal={() => navigateTo('#donate')}
       />
 
       {/* Pop-up Modals */}
       <DonationModal 
         isOpen={isDonateModalOpen}
         onClose={() => setIsDonateModalOpen(false)}
-      />
-
-      <AdminRecordsModal 
-        isOpen={isAdminModalOpen}
-        onClose={() => setIsAdminModalOpen(false)}
-      />
-
-      <VideoModal
-        isOpen={isVideoModalOpen}
-        onClose={() => setIsVideoModalOpen(false)}
       />
 
       {/* Floating Scroll to Top Button */}

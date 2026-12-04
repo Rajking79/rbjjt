@@ -8,8 +8,7 @@ export function DownloadsSection() {
   const handleDownload = (doc) => {
     // If it's dhammadhikari form, scroll to forms
     if (doc.id === 'dhammadhikari-form' || doc.id === 'marriage-guide') {
-      const el = document.getElementById('forms');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      window.location.hash = '#forms';
       return;
     }
 
@@ -51,7 +50,7 @@ export function DownloadsSection() {
             <div key={doc.id} className="download-card">
               <div className="download-card-top">
                 <div className="download-icon-box">
-                  <FileText size={24} color="#7A1414" />
+                  <FileText size={24} color="var(--color-primary)" />
                 </div>
                 <div className="download-meta-pills">
                   <span className="pill-format">{doc.format}</span>

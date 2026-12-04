@@ -79,10 +79,10 @@ export function TrustCertificatesSection() {
             <div key={idx} className="credential-card text-center">
               <div className="cred-card-top">
                 <div className="cred-icon-box">
-                  <ShieldCheck size={26} color="#7A1414" />
+                  <ShieldCheck size={26} color="var(--color-primary)" />
                 </div>
                 <div className="cred-valid-pill">
-                  <CheckCircle2 size={13} color="#059669" />
+                  <CheckCircle2 size={13} color="var(--color-success)" />
                   <span>{cred.validity}</span>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export function TrustCertificatesSection() {
                 className="btn btn-primary btn-sm"
               >
                 <Sparkles size={14} />
-                <span>धर्माधिकारी बनें (आवेदन)</span>
+                <span>धम्माचार्य बनें (आवेदन)</span>
                 <ChevronRight size={14} />
               </a>
             </div>

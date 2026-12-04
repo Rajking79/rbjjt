@@ -5,6 +5,7 @@ import {
 import logoHD from '../assets/rbjjt-logo-hd.jpg';
 import samratAshokImg from '../assets/samrat-ashok-portrait.png';
 import sealStampImg from '../assets/rbjjt-seal-stamp.png';
+import { TRUST_INFO } from '../data/trustData';
 
 export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
   const [activePageView, setActivePageView] = useState('all'); // 'all' | '1' | '2' | '3'
@@ -21,7 +22,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
   };
 
   const upiQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
-    'upi://pay?pa=9451442126@sbi&pn=RASHTRIYA BUDDHA JAN JAGRAN TRUST&am=1000&cu=INR&tn=Dhammadhikari Sahyog Dan'
+    `upi://pay?pa=9451442126@sbi&pn=${TRUST_INFO.bankDetails.accountHolder}&am=1000&cu=INR&tn=Dhammachari Sahyog Dan`
   )}&color=000000&bgcolor=FFFFFF`;
 
   return (
@@ -93,7 +94,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
       <div className="official-document-sheet">
 
         {/* ========================================================== */}
-        {/* PAGE 1: धर्माधिकारी आवेदन-पत्र (EXACT REPLICA OF IMAGE 1)  */}
+        {/* PAGE 1: धम्माचार्य आवेदन-पत्र (EXACT REPLICA OF IMAGE 1)  */}
         {/* ========================================================== */}
         {(activePageView === 'all' || activePageView === '1') && (
           <div className={`official-page page-1 ${data.familyDetails && data.familyDetails.length > 4 ? 'has-many-children' : ''}`}>
@@ -120,7 +121,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
                   {/* Header Pill & Serial No Row */}
                   <div className="official-title-bar-row">
                     <div className="official-pill-title">
-                      धर्माधिकारी आवेदन-पत्र
+                      धम्माचार्य आवेदन-पत्र
                     </div>
                     <div className="official-serial-no">
                       क्र.: <strong>{data.regNo || 'RBJJT/2026/0015'}</strong>
@@ -284,7 +285,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
                   </div>
 
                   <p className="official-role-guideline">
-                    प्रत्येक धर्माधिकारी धम्म के विकास हेतु प्रदेश, मण्डल, जिला, ब्लॉक, क्षेत्रीय व ग्रामीण तथा उपयुक्त पदों को अपनी योग्यता व सामर्थ्य के अनुसार चुनाव करके ही भरें।
+                    प्रत्येक धम्माचार्य धम्म के विकास हेतु प्रदेश, मण्डल, जिला, ब्लॉक, क्षेत्रीय व ग्रामीण तथा उपयुक्त पदों को अपनी योग्यता व सामर्थ्य के अनुसार चुनाव करके ही भरें।
                   </p>
 
                   <div className="dotted-field-row">
@@ -306,7 +307,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
                 <div className="official-footer-grid">
                   <div className="official-footer-left">
                     <div className="dotted-field-row-compact">
-                      <span className="field-label">धर्माधिकारी का नाम :</span>
+                      <span className="field-label">धम्माचार्य का नाम :</span>
                       <span className="dotted-line-value">{data.dhammadhikariName || data.fullName || '—'}</span>
                     </div>
 
@@ -368,7 +369,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
                 </div>
 
                 <p className="pledge-sub-note">
-                  नोट- किसी भी धर्माधिकारी को प्रशिक्षण लेने से पहले यह प्रतिज्ञा पत्र भरना अनिवार्य है।
+                  नोट- किसी भी धम्माचार्य को प्रशिक्षण लेने से पहले यह प्रतिज्ञा पत्र भरना अनिवार्य है।
                 </p>
 
                 <h3 className="pledge-heading">प्रतिज्ञा:-</h3>
@@ -376,35 +377,35 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
                 {/* 6 Sacred Pledges (Image 2) */}
                 <div className="pledge-list-exact">
                   <p className="pledge-p">
-                    (1) मैं शाकाहारी एवं सदाचारी जीवन व्यतीत करूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।
+                    (1) मैं शाकाहारी एवं सदाचारी जीवन व्यतीत करूँगा / करूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।
                   </p>
                   <p className="pledge-p">
-                    (2) मैं किसी भी प्रकार की नशीली वस्तुओं एवं मादक पदार्थों का सेवन नहीं करूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।
+                    (2) मैं किसी भी प्रकार की नशीली वस्तुओं एवं मादक पदार्थों का सेवन नहीं करूँगा / करूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।
                   </p>
                   <p className="pledge-p">
-                    (3) मैं झूठ बोलना, ठगना, झगड़ा या चुगली करना, निन्दा निरर्थक बातें करना, कठोर कड़वी अपशब्द बातें करना इन सबसे विरत रहते हुए, मधुर मैत्री युक्त वाणी का प्रयोग करूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।
+                    (3) मैं झूठ बोलना, ठगना, झगड़ा या चुगली करना, निन्दा निरर्थक बातें करना, कठोर कड़वी अपशब्द बातें करना इन सबसे विरत रहते हुए, मधुर मैत्री युक्त वाणी का प्रयोग करूँगा / करूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।
                   </p>
                   <p className="pledge-p">
-                    (4) मैं मन वचन एवं कर्म से मिथ्याचार एवं कामाचार से विरत रहते हुए अपने मधुर व्यवहार से मानव मात्र का विश्वास पात्र बनूँगा, मैं ऐसी प्रतिज्ञा करता हूँ।
+                    (4) मैं मन वचन एवं कर्म से मिथ्याचार एवं कामाचार से विरत रहते हुए अपने मधुर व्यवहार से मानव मात्र का विश्वास पात्र बनूँगा / बनूँगी, मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।
                   </p>
                   <p className="pledge-p">
-                    (5) मैं किसी का सामान बिना पूछे नहीं उठाऊँगा तथा अपने सम्यक् आजीविका से परिवार का भरण-पोषण करते हुए अपने मान मर्यादा का ध्यान रखते हुए लोगों के अन्दर धर्म जागे, मंगल कामना करता रहूँगा मैं ऐसी प्रतिज्ञा करता हूँ।
+                    (5) मैं किसी का सामान बिना पूछे नहीं उठाऊँगा / उठाऊँगी तथा अपने सम्यक् आजीविका से परिवार का भरण-पोषण करते हुए अपने मान मर्यादा का ध्यान रखते हुए लोगों के अन्दर धर्म जागे, मंगल कामना करता रहूँगा / करती रहूँगी मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।
                   </p>
                   <p className="pledge-p">
-                    (6) मैं मिशन (ट्रस्ट) के नियमों का पालन मन, वचन एवं कर्म से करता रहूँगा मैं ऐसी प्रतिज्ञा करता हूँ।
+                    (6) मैं मिशन (ट्रस्ट) के नियमों का पालन मन, वचन एवं कर्म से करता रहूँगा / करती रहूँगी मैं ऐसी प्रतिज्ञा करता हूँ / करती हूँ।
                   </p>
                 </div>
 
                 {/* Filled Formal Declaration Paragraph (Exact Scan Replica) */}
                 <div className="pledge-declaration-paragraph">
-                  मैं, <span className="highlight-field">{data.fullName || '...........................................'}</span> पुत्र {data.fatherHusbandName ? (
+                  मैं, <span className="highlight-field">{data.fullName || '...........................................'}</span> {data.relationType || 'पुत्र / पुत्री'} {data.fatherHusbandName ? (
                     <>
                       <span>{data.fatherHusbandType || 'आदरणीय'} </span>
                       <span className="highlight-field">{data.fatherHusbandName}</span>
                     </>
                   ) : (
                     <span>स्मृतिशेष/आदरणीय ...........................................</span>
-                  )} ग्राम <span className="highlight-field">{data.village || data.currentAddress || '...................................'}</span> पोस्ट <span className="highlight-field">{data.post || '...................................'}</span> ब्लाक <span className="highlight-field">{data.block || '...................................'}</span> जिला <span className="highlight-field">{data.district || '...................................'}</span> का निवासी हूँ, मैं लिखित रूप से घोषणा करता हूँ कि इस प्रतिज्ञा पत्र में लिखित सभी सीलों का पालन मन, वचन एवं कर्म से भली-भाँति पालन करता रहूँगा। मैं लिखित रूप से ऐसा घोषणा करता हूँ।
+                  )} ग्राम <span className="highlight-field">{data.village || data.currentAddress || '...................................'}</span> पोस्ट <span className="highlight-field">{data.post || '...................................'}</span> ब्लाक <span className="highlight-field">{data.block || '...................................'}</span> जिला <span className="highlight-field">{data.district || '...................................'}</span> का निवासी हूँ, मैं लिखित रूप से घोषणा करता हूँ / करती हूँ कि इस प्रतिज्ञा पत्र में लिखित सभी सीलों का पालन मन, वचन एवं कर्म से भली-भाँति पालन करता रहूँगा / करती रहूँगी। मैं लिखित रूप से ऐसा घोषणा करता हूँ / करती हूँ।
                 </div>
 
                 {/* Post, Date & Mobile */}
@@ -482,7 +483,7 @@ export function OfficialDhammadhikariFormPDF({ data = {}, onEdit, onNew }) {
 
                     <div className="bank-detail-group">
                       <span className="bank-meta-label">Bank Account Holder Name:</span>
-                      <strong className="bank-meta-val-green">RASHTRIYA BUDDHA JAN JAGRAN TRUST</strong>
+                      <strong className="bank-meta-val-green">{TRUST_INFO.bankDetails.accountHolder}</strong>
                     </div>
 
                     <div className="bank-detail-group">

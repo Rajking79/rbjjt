@@ -149,19 +149,19 @@ export function SarnathHeritageSection() {
   const renderFacilityIcon = (iconName) => {
     switch (iconName) {
       case 'BookOpen':
-        return <BookOpen size={18} color="#D97706" />;
+        return <BookOpen size={18} color="var(--color-gold)" />;
       case 'Flame':
-        return <Flame size={18} color="#D97706" />;
+        return <Flame size={18} color="var(--color-gold)" />;
       case 'Users':
-        return <Users size={18} color="#D97706" />;
+        return <Users size={18} color="var(--color-gold)" />;
       case 'HeartHandshake':
-        return <HeartHandshake size={18} color="#D97706" />;
+        return <HeartHandshake size={18} color="var(--color-gold)" />;
       default:
-        return <Sparkles size={18} color="#D97706" />;
+        return <Sparkles size={18} color="var(--color-gold)" />;
     }
   };
 
-  const renderTipIcon = (iconName, color = '#7A1414') => {
+  const renderTipIcon = (iconName, color = 'var(--color-primary)') => {
     switch (iconName) {
       case 'Train':
         return <Train size={18} color={color} />;
@@ -283,21 +283,21 @@ export function SarnathHeritageSection() {
             </button>
           </div>
 
-          {/* Right Column: Sarnath Visual Frame (Full Height Grand Showcase) */}
+          {/* Right Column: Sarnath Mulagandha Kuti Vihar Showcase (Distinct from Hero Dhamek Stupa) */}
           <div className="sarnath-banner-visual">
             <div className="sarnath-visual-frame">
               <img 
-                src={sarnathDhamekhStupa} 
-                alt="Dhamekh Stupa Sarnath"
+                src={sarnathMulagandha} 
+                alt="मूलगंध कुटी विहार, सारनाथ"
                 className="sarnath-frame-img"
-                style={{ objectPosition: 'center 22%' }}
+                style={{ objectPosition: 'center center' }}
               />
               <div className="sarnath-frame-top-pill">
-                <span>🏛️ सम्राट अशोक कालीन पावन महास्तूप</span>
+                <span>🏛️ पावन मूलगंध कुटी विहार, सारनाथ</span>
               </div>
               <div className="sarnath-frame-caption">
-                <strong>धमेख स्तूप • पवित्र ऋषिपत्तन (सारनाथ)</strong>
-                <span>ऊंचाई: 143 फीट (43.6 मीटर) • भगवान बुद्ध के प्रथम धर्मचक्र प्रवर्तन का शाश्वत पावन प्रतीक</span>
+                <strong>मूलगंध कुटी विहार • पवित्र ऋषिपत्तन (सारनाथ)</strong>
+                <span>तथागत बुद्ध के पावन अस्थि अवशेष एवं जापानी कलाकार कोसेत्सु नोसू द्वारा निर्मित भित्तिचित्र</span>
               </div>
             </div>
 
@@ -485,10 +485,10 @@ export function SarnathHeritageSection() {
                 <div>
                   <div className="rbjjt-hq-eyebrow">
                     <span className="hq-official-tag">आधिकारिक केंद्रीय तीर्थ सेवा केंद्र</span>
-                    <span className="hq-reg-text">रजि. नं. 069/16 • नीति आयोग UP/2026/0398244 • 12A/80G प्रमाणित</span>
+                    <span className="hq-reg-text">नीति आयोग UP/2026/0398244 • 12A/80G प्रमाणित</span>
                   </div>
                   <h4 className="rbjjt-hq-title">
-                    राष्ट्रीय बौद्ध जन जागरण ट्रस्ट (RBJJT) - केंद्रीय तीर्थ सेवा एवं मार्गदर्शन केंद्र, सारनाथ
+                    केंद्रीय तीर्थ सेवा एवं मार्गदर्शन केंद्र, सारनाथ
                   </h4>
                   <p className="rbjjt-hq-desc">
                     {SARNATH_HERITAGE.rbjjtCenter.subtitle}
@@ -503,7 +503,7 @@ export function SarnathHeritageSection() {
             </div>
 
             {/* 4 Interactive Facility Cards */}
-            <div className="rbjjt-hq-facilities-grid">
+            <div className="rbjjt-hq-facilities-grid" style={{ marginBottom: 0 }}>
               {SARNATH_HERITAGE.rbjjtCenter.facilities.map((fac, fIdx) => (
                 <div key={fIdx} className="rbjjt-facility-box">
                   <div className="facility-icon-circle">
@@ -516,50 +516,6 @@ export function SarnathHeritageSection() {
                 </div>
               ))}
             </div>
-
-            {/* Address & Direct Pilgrim Assistance Bar */}
-            <div className="rbjjt-hq-contact-strip">
-              <div className="hq-address-info">
-                <MapPin size={16} color="#7A1414" style={{ flexShrink: 0, marginTop: '2px' }} />
-                <span>
-                  <strong>मुख्यालय पता:</strong> {SARNATH_HERITAGE.rbjjtCenter.address}
-                </span>
-              </div>
-
-              <div className="hq-action-buttons">
-                <a 
-                  href={`tel:${SARNATH_HERITAGE.rbjjtCenter.phone}`} 
-                  className="hq-contact-btn phone-btn"
-                  title="तीर्थ हेल्पलाइन पर सीधे कॉल करें"
-                >
-                  <Phone size={14} />
-                  <span>हेल्पलाइन: {SARNATH_HERITAGE.rbjjtCenter.phone}</span>
-                </a>
-
-                <a 
-                  href={`https://wa.me/${SARNATH_HERITAGE.rbjjtCenter.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('नमो बुद्धाय! मैं सारनाथ बौद्ध तीर्थ यात्रा एवं RBJJT केंद्र दर्शन हेतु जानकारी चाहता हूँ।')}`}
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="hq-contact-btn whatsapp-btn"
-                  title="व्हाट्सएप पर तीर्थ सहायता प्राप्त करें"
-                >
-                  <MessageCircle size={14} />
-                  <span>व्हाट्सएप तीर्थ सहायता</span>
-                </a>
-
-                <a 
-                  href="https://maps.google.com/?q=Rishipattan+Marg,+Sarnath,+Varanasi" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="hq-contact-btn maps-btn"
-                  title="गूगल मैप्स पर रास्ता देखें"
-                >
-                  <Navigation size={14} />
-                  <span>गूगल मैप्स दिशा</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* Section Divider with Dhamma wheel */}
@@ -567,24 +523,26 @@ export function SarnathHeritageSection() {
             <span className="sep-line"></span>
             <span className="sep-badge">
               <Sparkles size={13} color="#D97706" />
-              <span>सारनाथ तीर्थ यात्रा आवश्यक जानकारी (६ मुख्य चरण)</span>
+              <span>सारनाथ तीर्थ यात्रा आवश्यक जानकारी</span>
             </span>
             <span className="sep-line"></span>
           </div>
 
-          {/* 6 Rich Pilgrimage Guide Cards Grid */}
-          <div className="pilgrimage-grid">
-            {SARNATH_HERITAGE.pilgrimageTips.map((tip) => (
-              <div key={tip.id} className="pilgrimage-card" style={{ borderTop: `3px solid ${tip.accent || '#7A1414'}` }}>
+          {/* Pilgrimage Guide Cards Grid (Deduplicated) */}
+          <div className="pilgrimage-grid" style={{ marginBottom: 0 }}>
+            {SARNATH_HERITAGE.pilgrimageTips
+              .filter((tip) => tip.id !== 'hospitality')
+              .map((tip) => (
+              <div key={tip.id} className="pilgrimage-card" style={{ borderTop: `3px solid ${tip.accent || 'var(--color-primary)'}` }}>
                 <div className="pilgrimage-card-top">
-                  <div className="pilgrimage-num-badge" style={{ backgroundColor: tip.accent || '#7A1414' }}>
+                  <div className="pilgrimage-num-badge" style={{ backgroundColor: tip.accent || 'var(--color-primary)' }}>
                     {tip.num}
                   </div>
-                  <span className="pilgrimage-category-pill" style={{ color: tip.accent || '#7A1414', borderColor: tip.accent ? `${tip.accent}33` : undefined }}>
+                  <span className="pilgrimage-category-pill" style={{ color: tip.accent || 'var(--color-primary)', borderColor: tip.accent ? `${tip.accent}33` : undefined }}>
                     {tip.badge}
                   </span>
                   <div className="pilgrimage-icon-circle" style={{ backgroundColor: tip.accent ? `${tip.accent}14` : undefined }}>
-                    {renderTipIcon(tip.icon, tip.accent || '#7A1414')}
+                    {renderTipIcon(tip.icon, tip.accent || 'var(--color-primary)')}
                   </div>
                 </div>
 
@@ -595,30 +553,6 @@ export function SarnathHeritageSection() {
                 <p className="pilgrimage-card-desc">{tip.desc}</p>
               </div>
             ))}
-          </div>
-
-          {/* Sarnath Action Bar */}
-          <div className="pilgrimage-action-bar">
-            <div className="action-bar-left">
-              <ShieldCheck size={22} color="#7A1414" style={{ flexShrink: 0 }} />
-              <div>
-                <strong>सारनाथ आगमन पर RBJJT केंद्र में सादर स्वागत:</strong>
-                <span> बौद्ध तीर्थ यात्रा, ध्यान साधना अथवा धम्म साहित्य सहयोग हेतु हमारे ऋषिपत्तन सारनाथ केंद्र पर पधारें।</span>
-              </div>
-            </div>
-
-            <div className="action-bar-right">
-              <a 
-                href="https://maps.google.com/?q=Sarnath,+Varanasi" 
-                target="_blank" 
-                rel="noreferrer"
-                className="btn btn-primary btn-sm"
-              >
-                <MapPin size={15} />
-                <span>सारनाथ गूगल मैप पर देखें</span>
-                <ExternalLink size={13} />
-              </a>
-            </div>
           </div>
         </div>
 
@@ -671,32 +605,32 @@ export function SarnathHeritageSection() {
                 <div className="lightbox-divider"></div>
 
                 <div className="lightbox-body-text">
-                  <h5 style={{ color: '#7A1414', fontWeight: 800, marginBottom: '0.35rem', fontSize: '1.05rem' }}>
+                  <h5 style={{ color: 'var(--color-primary)', fontWeight: 700, marginBottom: '0.45rem', fontSize: '1.12rem' }}>
                     धार्मिक एवं ऐतिहासिक महत्व:
                   </h5>
-                  <p style={{ lineHeight: 1.7, color: 'var(--color-text-main)', marginBottom: '1rem' }}>
+                  <p style={{ lineHeight: 1.82, color: 'var(--color-text-main)', marginBottom: '1.15rem', fontSize: '1.05rem' }}>
                     {selectedSite.significance}
                   </p>
 
                   {selectedSite.fullHistory && (
                     <>
-                      <h5 style={{ color: '#7A1414', fontWeight: 800, marginBottom: '0.35rem', fontSize: '1.05rem' }}>
+                      <h5 style={{ color: 'var(--color-primary)', fontWeight: 700, marginBottom: '0.45rem', fontSize: '1.12rem' }}>
                         विस्तृत पावन इतिहास एवं संदर्भ:
                       </h5>
-                      <p style={{ lineHeight: 1.7, color: 'var(--color-text-main)', marginBottom: '1.25rem' }}>
+                      <p style={{ lineHeight: 1.82, color: 'var(--color-text-main)', marginBottom: '1.25rem', fontSize: '1.05rem' }}>
                         {selectedSite.fullHistory}
                       </p>
                     </>
                   )}
 
                   {selectedSite.highlights && (
-                    <div style={{ background: 'var(--color-bg-alt)', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem' }}>
-                      <strong style={{ display: 'block', color: 'var(--color-primary)', marginBottom: '0.5rem', fontSize: '0.92rem' }}>
+                    <div style={{ background: 'var(--color-bg-alt)', padding: '1rem 1.15rem', borderRadius: '10px', marginBottom: '1.1rem' }}>
+                      <strong style={{ display: 'block', color: 'var(--color-primary)', marginBottom: '0.6rem', fontSize: '1rem' }}>
                         प्रमुख दर्शनीय स्थल एवं विशेषताएं:
                       </strong>
-                      <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', paddingLeft: 0, margin: 0, listStyle: 'none' }}>
+                      <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingLeft: 0, margin: 0, listStyle: 'none' }}>
                         {selectedSite.highlights.map((hl, i) => (
-                          <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.88rem', color: 'var(--color-text-main)' }}>
+                          <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.96rem', lineHeight: 1.65, color: 'var(--color-text-main)' }}>
                             <CheckCircle2 size={15} color="var(--color-success)" style={{ flexShrink: 0, marginTop: '2px' }} />
                             <span>{hl}</span>
                           </li>

@@ -1,118 +1,102 @@
-import React from 'react';
-import { Sparkles, Quote } from 'lucide-react';
-import { FOUNDER_INFO, TRUST_INFO } from '../data/trustData';
+import React, { useState, useEffect } from 'react';
+import { BodhiBranchCanopy } from './BodhiBranchCanopy';
+import { CornerLotusOrnament } from './CornerLotusOrnament';
+import founderCutout from '../assets/founder-cutout.png';
 
-export function FounderSection({ onOpenDonateModal }) {
+const FOUNDER_QUOTES = [
+  "“मनुष्य अपने कर्मों से ही श्रेष्ठ बनता है, जन्म से नहीं। जब तक समाज के अंतिम व्यक्ति तक शिक्षा, शील और करुणा का प्रकाश नहीं पहुँचेगा, तब तक समतामूलक समाज की कल्पना अधूरी है।”",
+  "“शिक्षा केवल अक्षर ज्ञान नहीं, बल्कि अंधविश्वास, पाखंड और अज्ञानता से मुक्त होकर तर्कसंगत व प्रबुद्ध जीवन जीने की सच्ची चेतना है।”",
+  "“दहेज-मुक्त विवाह, नशामुक्त परिवार और पंचशील का आचरण ही एक स्वस्थ, सुरक्षित और स्वाभिमानी समाज की मजबूत नींव हैं।”",
+  "“तथागत बुद्ध का धम्म किसी एक वर्ग का नहीं, बल्कि प्रत्येक मानव के भीतर शील, समाधि, प्रज्ञा और बंधुत्व जगाने का कल्याणकारी पथ है।”",
+  "“जब हम वंचित और निर्धन बच्चों के हाथ में पुस्तक तथा मन में आत्मविश्वास देते हैं, तभी सच्चे अर्थों में प्रबुद्ध भारत का निर्माण होता है।”",
+  "“मैत्री और करुणा से बड़ा कोई धर्म नहीं है — मन की निर्मलता और निस्वार्थ सेवा से ही सारनाथ की धम्म ज्योति हर घर तक पहुँच सकती है।”"
+];
+
+const MONK_PILLARS_WORDS = [
+  {
+    tag: 'शील एवं सदाचार',
+    text: 'पाखंड, अंधविश्वास और रूढ़ियों से मुक्त होकर शुद्ध आचरण, सत्य तथा अहिंसा के पंचशील मार्ग पर चलना।'
+  },
+  {
+    tag: 'शिक्षा एवं प्रज्ञा',
+    text: 'अज्ञानता के अंधकार को मिटाकर समाज के अंतिम व्यक्ति तक निःशुल्क शिक्षा, विवेक और वैज्ञानिक चेतना पहुँचाना।'
+  },
+  {
+    tag: 'समता एवं करुणा',
+    text: 'जाति-भेद से ऊपर उठकर बंधुत्व, मैत्री और मानव कल्याण हेतु सारनाथ की पावन भूमि से जन-जागरण का संकल्प।'
+  }
+];
+
+// Comfortable 11.5 seconds per quote so every visitor can read unhurriedly
+const QUOTE_INTERVAL_MS = 11500;
+
+export function FounderSection() {
+  const [quoteIndex, setQuoteIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setQuoteIndex((prev) => (prev + 1) % FOUNDER_QUOTES.length);
+    }, QUOTE_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <section id="founder" className="founder-section-serene">
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header founder-header-serene">
-          <div className="badge-tag">
-            <Sparkles size={14} />
-            <span>मार्गदर्शक एवं आध्यात्मिक प्रेरणास्रोत</span>
+    <section id="founder" className="founder-section-serene founder-monk-editorial founder-sanctuary-band">
+      {/* Overhanging Bodhi Tree Branches, Leaves & Lotuses at Top */}
+      <BodhiBranchCanopy />
+
+      {/* Lower Corner Lotus & Leaf Flourishes */}
+      <CornerLotusOrnament position="bottom-left" />
+      <CornerLotusOrnament position="bottom-right" />
+
+      <div className="founder-wide-container">
+        <div className="founder-balanced-grid">
+          {/* Left Top-Corner Column: Circular Portrait + Name Directly Below */}
+          <div className="founder-identity-col">
+            <div className="founder-circle-frame">
+              <img
+                src={founderCutout}
+                alt="पूज्यनीय भिक्खु बुद्ध ज्योति जी"
+                className="founder-circle-img"
+              />
+            </div>
+
+            <div className="founder-identity-text">
+              <span className="founder-identity-role">संस्थापक एवं मुख्य संरक्षक</span>
+              <h2 className="founder-identity-name">पूज्यनीय भिक्खु बुद्ध ज्योति जी</h2>
+              <span className="founder-identity-place">बौद्ध भिक्खु • ऋषिपत्तन, सारनाथ (वाराणसी)</span>
+            </div>
           </div>
-          <h2 className="section-title">पूज्यनीय भिक्खु बुद्ध ज्योति जी</h2>
-          <div className="title-ornament title-ornament-compact">
-            <span className="dharma-wheel">☸</span>
-          </div>
-          <p className="section-subtitle">
-            संस्थापक एवं मुख्य संरक्षक — राष्ट्रीय बौद्ध जन जागरण ट्रस्ट, सारनाथ (वाराणसी)
-          </p>
-        </div>
 
-        {/* Masterpiece Spiritual Showcase Card */}
-        <div className="founder-card-serene">
-          <div className="founder-card-grid">
-            {/* Left Column: Portrait & Key Credentials */}
-            <div className="founder-photo-col">
-              <div className="founder-photo-frame">
-                <img 
-                  src={FOUNDER_INFO.photo} 
-                  alt={FOUNDER_INFO.name} 
-                  className="founder-photo-img"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = "https://rbjjt.com/wp-content/uploads/2026/03/Bhnate-Buddha-jyoti-Ji-Official-Photo-200x300.png";
-                  }}
-                />
-                <div className="founder-photo-strip">
-                  <strong>{FOUNDER_INFO.name} जी</strong>
-                  <span>संस्थापक एवं मुख्य संरक्षक</span>
-                </div>
-              </div>
-
-              {/* 2 Clean Horizontal Credentials */}
-              <div className="founder-cred-stack">
-                <div className="founder-cred-badge">
-                  <span className="cred-emoji">📜</span>
-                  <div className="cred-info">
-                    <span className="cred-lbl">अधिकृत पंजीयन</span>
-                    <strong className="cred-val">069/16 (भारत सरकार)</strong>
-                  </div>
-                </div>
-
-                <div className="founder-cred-badge">
-                  <span className="cred-emoji">☸️</span>
-                  <div className="cred-info">
-                    <span className="cred-lbl">धम्म सेवा व साधना</span>
-                    <strong className="cred-val">20+ वर्ष निरंतर समता मिशन</strong>
-                  </div>
-                </div>
+          {/* Right Wide Column: Trust-Aligned Heading, Unhurried Rotating Quotes & Mission */}
+          <div className="founder-words-col">
+            <div className="founder-words-header">
+              <span className="founder-words-kicker">संस्थापक ध्येय एवं धम्म विचार</span>
+              <div className="founder-quote-slot">
+                <blockquote key={quoteIndex} className="founder-monk-lead-quote founder-quote-fade">
+                  {FOUNDER_QUOTES[quoteIndex]}
+                </blockquote>
               </div>
             </div>
 
-            {/* Right Column: Wisdom, Life Mission & Social Impact */}
-            <div className="founder-details-col">
-              {/* Spiritual Kicker Tagline */}
-              <div className="founder-kicker-tag">
-                <span className="kicker-star">✦</span>
-                <span>हजारों भिक्षुओं के गुरु • लाखों उपासकों के पावन पथप्रदर्शक</span>
-                <span className="kicker-star">✦</span>
-              </div>
+            <p className="founder-words-summary">
+              राष्ट्रीय बौद्ध जन जागरण ट्रस्ट (सारनाथ, वाराणसी) के माध्यम से पूज्यनीय भिक्खु बुद्ध ज्योति जी समाज में शिक्षा, दीक्षा, स्वास्थ्य, संस्कार और सुरक्षा के पंच आधार स्तंभों को सशक्त कर रहे हैं। ट्रस्ट का मुख्य उद्देश्य जरूरतमंद बच्चों को पठन-पाठन सहायता, दहेज-मुक्त आवाह-विवाह, नशामुक्ति जागरूकता और तथागत बुद्ध के समतामूलक धम्म से जोड़कर एक प्रबुद्ध व करुणामय समाज का निर्माण करना है।
+            </p>
 
-              {/* Dignified Sacred Quote Box */}
-              <div className="founder-quote-banner">
-                <Quote size={28} className="founder-quote-glyph" />
-                <blockquote className="founder-quote-body">
-                  “मनुष्य अपने कर्मों से ही श्रेष्ठ बनता है, जन्म से नहीं। जब तक समाज के अंतिम व्यक्ति तक शिक्षा, शील और करुणा का प्रकाश नहीं पहुँचेगा, तब तक समतामूलक समाज की कल्पना अधूरी है।”
-                </blockquote>
-                <cite className="founder-quote-attribution">
-                  — पूज्य भिक्खु बुद्ध ज्योति जी के पावन विचार
-                </cite>
-              </div>
-
-              {/* Mission Narrative Paragraph */}
-              <p className="founder-narrative-text">
-                भगवान बुद्ध की प्रथम उपदेश स्थली सारनाथ (ऋषिपत्तन) के पावन सानिध्य में पूज्य भन्ते जी ने अपना संपूर्ण जीवन समाज के वंचितों, निर्धनों और शोषितों के कल्याणार्थ समर्पित किया है। आपका संकल्प है कि समाज का प्रत्येक नागरिक जातिवाद, पाखंड, अशिक्षा और अंधविश्वास के बंधनों को तोड़कर बाबासाहेब डॉ. अम्बेडकर के प्रबुद्ध भारत के स्वप्न को साकार करे।
-              </p>
-
-              {/* 3 Core Impact Highlights */}
-              <div className="founder-impact-trio">
-                <div className="founder-impact-card">
-                  <div className="impact-card-head">
-                    <span className="impact-icon">📖</span>
-                    <h4>स्वावलंबन व बाल शिक्षा</h4>
-                  </div>
-                  <p>1,200+ निर्धन बच्चों को निःशुल्क पुस्तकें, शिक्षण सामग्री, संस्कार शालाएं व प्रतियोगी परीक्षा मार्गदर्शन।</p>
+            {/* 3 Crisp Decorated Word Columns */}
+            <div className="founder-words-trio">
+              {MONK_PILLARS_WORDS.map((item) => (
+                <div key={item.tag} className="founder-word-pillar">
+                  <span className="founder-word-leaf" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                      <path d="M3 16 C4 8, 10 3, 17 3 C16 10, 11 16, 3 16 Z" fill="#A8BA82" stroke="#4A2E1B" strokeWidth="1.25" />
+                      <path d="M3 16 Q10 10 16 4" stroke="#4A2E1B" strokeWidth="0.9" />
+                    </svg>
+                  </span>
+                  <h4>{item.tag}</h4>
+                  <p>{item.text}</p>
                 </div>
-
-                <div className="founder-impact-card">
-                  <div className="impact-card-head">
-                    <span className="impact-icon">💍</span>
-                    <h4>दहेज-मुक्त सामूहिक आवाह-विवाह</h4>
-                  </div>
-                  <p>280+ निर्धन कन्याओं का त्रिरत्न-पंचशील की साक्षी में बिना किसी दहेज के सादगीपूर्ण व सम्मानजनक विवाह।</p>
-                </div>
-
-                <div className="founder-impact-card">
-                  <div className="impact-card-head">
-                    <span className="impact-icon">🕊️</span>
-                    <h4>नशामुक्ति व प्रबुद्ध जागरण</h4>
-                  </div>
-                  <p>100+ विपश्यना साधना शिविर एवं 500+ ग्रामों में तथागत बुद्ध और बाबासाहेब के विचारों का निरंतर प्रचार।</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>

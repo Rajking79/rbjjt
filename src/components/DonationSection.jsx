@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
 import { 
   Sparkles, Copy, Check, Heart, ShieldCheck, QrCode, 
-  Download, Building, ExternalLink, HelpCircle 
+  Download, Building, ExternalLink, HelpCircle, AlertCircle, CheckCircle2
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { TRUST_INFO } from '../data/trustData';
+import logoHD from '../assets/rbjjt-logo-hd.jpg';
+import { verifyTransactionNumber } from '../utils/transactionVerifier';
 
 export function DonationSection() {
   const [copiedField, setCopiedField] = useState(null);
   const [selectedAmount, setSelectedAmount] = useState('1100');
   const [customAmount, setCustomAmount] = useState('');
   const [donorName, setDonorName] = useState('');
+  const [txnNumber, setTxnNumber] = useState('');
+  const [verifiedTxn, setVerifiedTxn] = useState(null);
+  const [receiptError, setReceiptError] = useState('');
   const [selectedCause, setSelectedCause] = useState('शिक्षा एवं बाल सहायता (Education)');
   const [receiptGenerated, setReceiptGenerated] = useState(false);
 
@@ -24,14 +29,27 @@ export function DonationSection() {
 
   const finalAmount = customAmount || selectedAmount;
   const upiLink = `upi://pay?pa=${TRUST_INFO.bankDetails.upiId}&pn=${encodeURIComponent(TRUST_INFO.bankDetails.accountHolder)}&am=${finalAmount}&cu=INR&tn=${encodeURIComponent(selectedCause)}`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}&color=7A1414&bgcolor=FFFFFF`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}&color=5C3A21&bgcolor=FFFFFF`;
 
   const handleGenerateReceipt = (e) => {
     e.preventDefault();
+    setReceiptError('');
+
     if (!donorName.trim()) {
-      alert("कृपया दानदाता का नाम दर्ज करें");
+      setReceiptError('कृपया दानदाता का पूरा नाम दर्ज करें।');
+      setReceiptGenerated(false);
       return;
     }
+
+    const verification = verifyTransactionNumber(txnNumber);
+    if (!verification.valid) {
+      setReceiptError(verification.error);
+      setVerifiedTxn(null);
+      setReceiptGenerated(false);
+      return;
+    }
+
+    setVerifiedTxn(verification);
     setReceiptGenerated(true);
     try {
       confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
@@ -213,31 +231,60 @@ export function DonationSection() {
               </span>
             </div>
 
-            {/* Online Receipt Generator Form */}
-            <div style={{ width: '100%', textAlign: 'left', background: 'rgba(0,0,0,0.25)', padding: '1.25rem', borderRadius: 'var(--radius-md)' }}>
-              <span style={{ fontSize: '0.85rem', color: 'var(--color-gold-light)', fontWeight: 700, display: 'block', marginBottom: '0.5rem' }}>
-                दान रसीद प्राप्त करें:
+            {/* Online Receipt Generator Form (Transaction Number Required & Verified) */}
+            <form onSubmit={handleGenerateReceipt} style={{ width: '100%', textAlign: 'left', background: 'rgba(0,0,0,0.22)', padding: '1.25rem', borderRadius: 'var(--radius-md)' }}>
+              <span style={{ fontSize: '0.88rem', color: 'var(--color-gold-light)', fontWeight: 700, display: 'block', marginBottom: '0.55rem' }}>
+                ट्रांजेक्शन सत्यापन एवं दान रसीद प्राप्त करें:
               </span>
               <input 
                 type="text" 
-                placeholder="दानदाता का नाम दर्ज करें"
+                placeholder="दानदाता का पूरा नाम *"
                 className="form-input" 
-                style={{ background: '#FFF', color: '#241A15', marginBottom: '0.75rem', fontSize: '0.9rem' }}
+                style={{ background: '#FFF', color: '#241A15', marginBottom: '0.6rem', fontSize: '0.92rem' }}
                 value={donorName}
-                onChange={(e) => setDonorName(e.target.value)}
+                onChange={(e) => { setDonorName(e.target.value); setReceiptGenerated(false); setReceiptError(''); }}
               />
+              <input 
+                type="text" 
+                placeholder="ट्रांजेक्शन / UTR नंबर (12 अंकों का Ref No.) *"
+                className="form-input" 
+                style={{ background: '#FFF', color: '#241A15', marginBottom: '0.6rem', fontSize: '0.92rem', fontFamily: 'monospace' }}
+                value={txnNumber}
+                onChange={(e) => { setTxnNumber(e.target.value); setReceiptGenerated(false); setVerifiedTxn(null); setReceiptError(''); }}
+              />
+
+              {receiptError && (
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.45rem',
+                  background: '#FEF2F2',
+                  border: '1px solid #FCA5A5',
+                  color: '#991B1B',
+                  padding: '0.55rem 0.75rem',
+                  borderRadius: '6px',
+                  fontSize: '0.82rem',
+                  fontWeight: 600,
+                  marginBottom: '0.7rem',
+                  lineHeight: 1.45
+                }}>
+                  <AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <span>{receiptError}</span>
+                </div>
+              )}
+
               <button 
-                onClick={handleGenerateReceipt}
+                type="submit"
                 className="btn btn-gold btn-sm"
                 style={{ width: '100%' }}
               >
-                <Download size={15} />
-                <span>डिजिटल दान रसीद बनाएं</span>
+                <ShieldCheck size={16} />
+                <span>ट्रांजेक्शन वेरीफाई कर रसीद बनाएं</span>
               </button>
-            </div>
+            </form>
 
-            {/* Instant Receipt Popup in Card */}
-            {receiptGenerated && (
+            {/* Instant Verified Receipt Popup in Card */}
+            {receiptGenerated && verifiedTxn && (
               <div style={{
                 marginTop: '1.25rem',
                 background: '#FFF',
@@ -246,24 +293,40 @@ export function DonationSection() {
                 borderRadius: 'var(--radius-md)',
                 width: '100%',
                 textAlign: 'left',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.3)'
+                boxShadow: '0 4px 15px rgba(0,0,0,0.28)',
+                border: '1.5px solid #2E7D5B'
               }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #DDD', paddingBottom: '0.4rem', marginBottom: '0.5rem' }}>
-                  <strong style={{ color: 'var(--color-primary)', fontSize: '0.9rem' }}>RBJJT दान रसीद</strong>
-                  <span style={{ fontSize: '0.8rem', color: '#666' }}>{new Date().toLocaleDateString('hi-IN')}</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #E5E7EB', paddingBottom: '0.55rem', marginBottom: '0.65rem', gap: '0.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <img src={logoHD} alt="RBJJT Logo" style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid var(--color-gold)' }} />
+                    <div>
+                      <strong style={{ color: 'var(--color-primary)', fontSize: '0.9rem', display: 'block', lineHeight: 1.2 }}>राष्ट्रीय बौद्ध जन जागरण ट्रस्ट</strong>
+                      <span style={{ fontSize: '0.72rem', color: '#6B5E52', fontWeight: 700 }}>{TRUST_INFO.regNo} • आधिकारिक दान रसीद</span>
+                    </div>
+                  </div>
+                  <span style={{ fontSize: '0.78rem', color: '#6B5E52', fontWeight: 600 }}>{new Date().toLocaleDateString('hi-IN')}</span>
                 </div>
-                <p style={{ fontSize: '0.85rem', margin: '0.2rem 0' }}><strong>दानदाता:</strong> {donorName}</p>
-                <p style={{ fontSize: '0.85rem', margin: '0.2rem 0' }}><strong>सहयोग राशि:</strong> ₹{finalAmount}</p>
-                <p style={{ fontSize: '0.85rem', margin: '0.2rem 0' }}><strong>प्रकल्प:</strong> {selectedCause}</p>
-                <p style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 700, marginTop: '0.4rem' }}>
+
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: '#EDF7F2', color: '#2E7D5B', padding: '3px 8px', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 700, marginBottom: '0.55rem' }}>
+                  <CheckCircle2 size={14} />
+                  <span>ट्रांजेक्शन सत्यापित ({verifiedTxn.methodLabel})</span>
+                </div>
+
+                <p style={{ fontSize: '0.88rem', margin: '0.25rem 0' }}><strong>दानदाता:</strong> {donorName}</p>
+                <p style={{ fontSize: '0.88rem', margin: '0.25rem 0' }}><strong>खाता धारक:</strong> {TRUST_INFO.bankDetails.accountHolder}</p>
+                <p style={{ fontSize: '0.88rem', margin: '0.25rem 0' }}><strong>ट्रांजेक्शन / UTR नं.:</strong> <code style={{ fontWeight: 700, color: 'var(--color-primary)' }}>{verifiedTxn.normalized}</code></p>
+                <p style={{ fontSize: '0.88rem', margin: '0.25rem 0' }}><strong>सहयोग राशि:</strong> ₹{finalAmount}</p>
+                <p style={{ fontSize: '0.88rem', margin: '0.25rem 0' }}><strong>प्रकल्प:</strong> {selectedCause}</p>
+                <p style={{ fontSize: '0.82rem', color: '#2E7D5B', fontWeight: 700, marginTop: '0.45rem' }}>
                   ✓ आपका बहुत-बहुत साधुवाद! भवतु सब्ब मंगलं।
                 </p>
                 <button 
+                  type="button"
                   onClick={() => window.print()}
                   className="btn btn-primary btn-sm"
-                  style={{ width: '100%', marginTop: '0.6rem', fontSize: '0.8rem', padding: '0.4rem' }}
+                  style={{ width: '100%', marginTop: '0.65rem', fontSize: '0.85rem', padding: '0.5rem' }}
                 >
-                  <Download size={13} />
+                  <Download size={14} />
                   <span>रसीद प्रिंट / डाउनलोड करें</span>
                 </button>
               </div>

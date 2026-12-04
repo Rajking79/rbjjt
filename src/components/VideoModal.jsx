@@ -16,7 +16,7 @@ export function VideoModal({ isOpen, onClose }) {
           justifyContent: 'space-between',
           alignItems: 'center',
           padding: '1rem 1.5rem',
-          background: 'linear-gradient(90deg, #5C0E0E, #7A1414)',
+          background: 'linear-gradient(90deg, #4E2D18, #6D4226)',
           color: '#FFF'
         }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

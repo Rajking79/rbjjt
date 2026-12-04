@@ -3,6 +3,7 @@ import { Printer, Download, Edit3, PlusCircle, CheckCircle2, Shield, Heart } fro
 import logoHD from '../assets/rbjjt-logo-hd.jpg';
 import samratAshokImg from '../assets/samrat-ashok-portrait.png';
 import './OfficialDhammadhikariFormPDF.css';
+import { TRUST_INFO } from '../data/trustData';
 
 export function OfficialMatrimonialFormPDF({ data = {}, onEdit, onNew }) {
   const printRef = useRef(null);
@@ -17,7 +18,7 @@ export function OfficialMatrimonialFormPDF({ data = {}, onEdit, onNew }) {
   };
 
   const upiQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
-    'upi://pay?pa=9451442126@sbi&pn=RASHTRIYA BUDDHA JAN JAGRAN TRUST&am=500&cu=INR&tn=Matrimonial Registration RBJJT'
+    `upi://pay?pa=9451442126@sbi&pn=${TRUST_INFO.bankDetails.accountHolder}&am=500&cu=INR&tn=Matrimonial Registration RBJJT`
   )}&color=000000&bgcolor=FFFFFF`;
 
   const siblings = data.siblingsList && data.siblingsList.length > 0 
@@ -406,7 +407,7 @@ export function OfficialMatrimonialFormPDF({ data = {}, onEdit, onNew }) {
                     </div>
                     <div className="bank-detail-line">
                       <strong>Account Holder:</strong>
-                      <span>RASHTRIYA BUDDHA JAN JAGRAN TRUST</span>
+                      <span>{TRUST_INFO.bankDetails.accountHolder}</span>
                     </div>
                     <div className="bank-detail-line">
                       <strong>Account Number:</strong>
