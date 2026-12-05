@@ -5,69 +5,40 @@ import {
 } from 'lucide-react';
 import {
   PARITRANA_BOOK_META,
+  PARITRANA_CATEGORIES,
   PARITRANA_CHAPTERS
 } from '../data/paritranaBookData';
 import { TRUST_INFO } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
-import { BodhiBranchCanopy } from './BodhiBranchCanopy';
 
 import logoHD from '../assets/rbjjt-logo-hd.jpg';
-import founderCutout from '../assets/founder-cutout.png';
-import pillarShikshaImg from '../assets/pillars/pillar-shiksha.png';
-import pillarDikshaImg from '../assets/pillars/pillar-diksha.png';
-import pillarSwasthyaImg from '../assets/pillars/pillar-swasthya.png';
-import pillarSanskarImg from '../assets/pillars/pillar-sanskar.png';
-import pillarSurakshaImg from '../assets/pillars/pillar-suraksha.png';
+import bookCoverCrestArt from '../assets/book/book-cover-crest.png';
+import bookDhyanaArt from '../assets/book/book-dhyana-buddha.png';
+import bookTipitakaArt from '../assets/book/book-tipitaka-manuscript.png';
+import bookPujaArt from '../assets/book/book-puja-lamp.png';
+import bookSanghaArt from '../assets/book/book-sangha-bowl.png';
+import bookMettaArt from '../assets/book/book-metta-forest.png';
+import bookStupaArt from '../assets/book/book-stupa-moon-sun.png';
 
-import bodhgayaImg from '../assets/places/bodhgaya.png';
-import kushinagarImg from '../assets/places/kushinagar.png';
-import lumbiniImg from '../assets/places/lumbini.png';
-import myanmarImg from '../assets/places/myanmar-vipassana.png';
-import rajgirImg from '../assets/places/rajgir.png';
-import sankisaImg from '../assets/places/sankisa.png';
-import sarnathImg from '../assets/places/sarnath.png';
-import shravastiImg from '../assets/places/shravasti.png';
-import vaishaliImg from '../assets/places/vaishali.png';
-
-const CHAPTER_ARTWORK_MAP = {
-  'paritrana-parichay': { rightArt: pillarShikshaImg, caption: 'प्रज्ञा व परित्राण ज्ञान' },
-  'saranagamana-panchasila': { leftArt: pillarDikshaImg, rightArt: sarnathImg, caption: 'त्रिरत्न शरण व पंचशील' },
-  'triratna-vandana': { rightArt: pillarDikshaImg, caption: 'बुद्ध • धम्म • संघ रत्न' },
-  'saptabuddha-vandana': { rightArt: lumbiniImg, caption: 'पावन सप्तबुद्ध अनुस्मरण' },
-  'arahanta-vandana': { rightArt: shravastiImg, caption: 'अरहन्त एवं सप्त महाथेर वंदना' },
-  'trividh-chetiya-vandana': { leftArt: bodhgayaImg, rightArt: pillarDikshaImg, caption: 'पावन महाबोधि वृक्ष व चैत्य' },
-  'buddha-puja-dual': { rightArt: pillarSanskarImg, caption: 'दीप, सुगन्ध, पुष्प व जल पूजा' },
-  'ratana-sutta': { rightArt: vaishaliImg, caption: 'वैशाली — रतन सुत्तं पावन उपदेश' },
-  'khandha-paritta': { leftArt: kushinagarImg, rightArt: pillarSwasthyaImg, caption: 'सर्वजीव मैत्री व अभय रक्षण' },
-  'angulimala-paritta': { leftArt: shravastiImg, rightArt: pillarSurakshaImg, caption: 'अहिंसा सत्य-वचन रक्षण' },
-  'maitri-sadhana': { leftArt: lumbiniImg, rightArt: pillarSanskarImg, caption: 'असीम मैत्री व मंगल भावना' },
-  'punyanumodana-kshama': { leftArt: myanmarImg, rightArt: pillarDikshaImg, caption: 'विनम्र क्षमा वंदना' },
-  'paticcasamuppada': { rightArt: bodhgayaImg, caption: 'बोधगया — प्रतीत्यसमुत्पाद बोध' },
-  'mahamangala-sutta': { rightArt: shravastiImg, caption: 'जेतवन — ३८ उत्तम मंगल' },
-  'dhajagga-sutta': { rightArt: pillarSurakshaImg, caption: 'अभय ध्वज — त्रिरत्न स्मरण' },
-  'alavaka-sutta': { rightArt: pillarShikshaImg, caption: 'श्रद्धा व प्रज्ञा संवाद' },
-  'karaniyametta-sutta': { rightArt: kushinagarImg, caption: 'ब्रह्मविहार — करणीय मेत्त सुत्तं' },
-  'mahakassapatthera-bojjhanga': { rightArt: rajgirImg, caption: 'राजगीर — सप्त संबोज्झंग आरोग्य' },
-  'dhammacakkappavattana-sutta': { rightArt: sarnathImg, caption: 'ऋषिपत्तन सारनाथ — प्रथम धर्मोपदेश' },
-  'mora-paritta': { rightArt: pillarSurakshaImg, caption: 'प्रातः व सायं अभय रक्षण' },
-  'chanda-paritta': { rightArt: myanmarImg, caption: 'करुणा व अभय प्रार्थना' },
-  'suriya-paritta': { rightArt: sankisaImg, caption: 'आलोक व सत्य-बल सुरक्षा' },
-  'mahajayamangala-gatha': { rightArt: pillarSanskarImg, caption: 'जयमंगल व भवतु सब्बमंगलं' },
-  'punyanumodana-pali': { rightArt: sankisaImg, caption: 'सर्व-कल्याण पुण्यानुमोदन' },
-  'triratna-kshama-vidhi': { rightArt: myanmarImg, caption: 'चित्त शुद्धि एवं क्षमा साधना' },
-  'bhante-vandana-vidhi': { rightArt: sarnathImg, caption: 'भिक्षु संघ वंदना विधि' },
-  'vande-vande-kavita': { rightArt: bodhgayaImg, caption: 'धम्मो हवे रक्खति धम्मचारी' },
+const BOOK_ARTWORK_MAP = {
+  cover: { src: bookCoverCrestArt, caption: 'धर्मचक्र • शील, समाधि व प्रज्ञा', isSoft: false },
+  buddha: { src: bookDhyanaArt, caption: 'तथागत बुद्ध — ध्यान व बोधि आलोक', isSoft: false },
+  tipitaka: { src: bookTipitakaArt, caption: 'त्रिपिटक एवं सद्धर्म पाण्डुलिपि', isSoft: false },
+  puja: { src: bookPujaArt, caption: 'श्रद्धा प्रदीप, सुगन्ध व पुष्प पूजा', isSoft: false },
+  sangha: { src: bookSanghaArt, caption: 'आर्य महासंघ — शील व चीवर', isSoft: false },
+  metta: { src: bookMettaArt, caption: 'अहिंसा व सर्वजीव मैत्री उपवन', isSoft: true },
+  stupa: { src: bookStupaArt, caption: 'धम्म स्तूप, सूर्य व चन्द्र अभय रक्षण', isSoft: false },
 };
 
 const SUBHEADING_LINES = new Set([
   'सरणागमन',
-  'पञ्चसील',
+  'पञ्चसील शिक्षापद',
+  'त्रिशरण भावार्थ',
+  'पञ्चसील हिन्दी अनुवाद',
   'दीप पूजा',
   'सुगन्ध पूजा',
   'पुष्प पूजा',
-  'जल पूजा',
-  'भोजन पूजा',
-  'औषध पूजा',
+  'जल, भोजन व औषध पूजा',
   'देवता आराधना',
   'रतन सुत्तं',
 ]);
@@ -78,7 +49,10 @@ function isBenedictionLine(line) {
     trimmed.startsWith('साधु ! साधु') ||
     trimmed.startsWith('एतेन सच्चेन सुवत्थि') ||
     trimmed.startsWith('‘एतेन सच्चेन सुवत्थि') ||
+    trimmed.startsWith('इस सत्य') ||
     trimmed.startsWith('नमो तस्स भगवतो') ||
+    trimmed.startsWith('उन परम पूज्य') ||
+    trimmed.startsWith('सब्बे सत्ता भवन्तु सुखितत्ता') ||
     trimmed === '❖  ❖  ❖' ||
     trimmed === '❖ ❖ ❖' ||
     trimmed.includes('धम्मो हवे रक्खति धम्मचारी')
@@ -94,7 +68,7 @@ function isSectionSubheading(line) {
 }
 
 /**
- * Formats scripture text cleanly inside each A4 book leaf.
+ * Renders scripture lines uniformly centered with calm line height.
  */
 function FormattedBookText({ text, className = '' }) {
   if (!text) return null;
@@ -103,7 +77,8 @@ function FormattedBookText({ text, className = '' }) {
   return (
     <div className={`book-passage-flow ${className}`.trim()}>
       {blocks.map((block, bIdx) => {
-        const lines = block.split('\n').map((l) => l.trimEnd());
+        const lines = block.split('\n').map((l) => l.trim());
+
         if (lines.length === 1 && isBenedictionLine(lines[0])) {
           return (
             <p key={bIdx} className="book-benediction-line">
@@ -148,41 +123,38 @@ function FormattedBookText({ text, className = '' }) {
   );
 }
 
-/**
- * Splits pure-Hindi long devotionals evenly across Left and Right A4 pages.
- */
-function splitHindiBalanced(text) {
-  if (!text) return { left: '', right: '' };
-  const blocks = text.split(/\n\n+/);
-  if (blocks.length <= 2) return { left: text, right: '' };
-  const mid = Math.ceil(blocks.length / 2);
-  return {
-    left: blocks.slice(0, mid).join('\n\n'),
-    right: blocks.slice(mid).join('\n\n'),
-  };
-}
-
 export function DailyVandanaSection() {
-  // Build complete 30-spread interactive book structure:
-  // 0: Cover | 1: Trust Preface & Ch 01 | 2: Clickable Book TOC | 3..28: Ch 02..27 | 29: Back Cover
+  // Expand all 27 chapters across balanced A4 two-page spreads:
+  // Cover -> Preface & Mangalacharan -> Interactive TOC Index -> Paginated Chapters (01–27) -> Back Cover
   const spreads = useMemo(() => {
-    const chIntro = PARITRANA_CHAPTERS[0];
-    const remainingChapters = PARITRANA_CHAPTERS.slice(1);
-    return [
+    const items = [
       { id: 'cover', type: 'cover', label: 'पुस्तक आवरण (Cover)' },
-      { id: 'preface', type: 'preface', chapter: chIntro, label: `०१. ${chIntro.title}` },
+      { id: 'preface', type: 'preface', label: 'मङ्गलाचरणं एवं ट्रस्ट प्राक्कथन' },
       { id: 'index', type: 'index', label: 'पुस्तक अनुक्रमणिका (27 अध्याय)' },
-      ...remainingChapters.map((ch) => ({
-        id: `chapter-${ch.id}`,
-        type: 'chapter',
-        chapter: ch,
-        label: `${ch.chapterNo}. ${ch.title}`,
-      })),
-      { id: 'back-cover', type: 'back-cover', label: 'समापन व ट्रस्ट आवरण' },
     ];
+
+    PARITRANA_CHAPTERS.forEach((ch) => {
+      const chSpreads = ch.spreads && ch.spreads.length > 0 ? ch.spreads : [{}];
+      chSpreads.forEach((sp, spIdx) => {
+        const partTag = chSpreads.length > 1 ? ` (${spIdx + 1}/${chSpreads.length})` : '';
+        items.push({
+          id: `chapter-${ch.id}-p${spIdx + 1}`,
+          type: 'chapter',
+          chapter: ch,
+          spreadData: sp,
+          spreadPartIndex: spIdx,
+          spreadTotalParts: chSpreads.length,
+          label: `${ch.chapterNo}. ${ch.title}${partTag}`,
+        });
+      });
+    });
+
+    items.push({ id: 'back-cover', type: 'back-cover', label: 'पुण्यानुमोदन व समापन आवरण' });
+    return items;
   }, []);
 
   const [spreadIndex, setSpreadIndex] = useState(0);
+  const [indexCategory, setIndexCategory] = useState('all');
   const [textSize, setTextSize] = useState('md');
   const [copied, setCopied] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -190,6 +162,15 @@ export function DailyVandanaSection() {
 
   const currentSpread = spreads[spreadIndex] || spreads[0];
   const activeChapter = currentSpread.chapter || null;
+
+  const filteredIndexChapters = useMemo(() => {
+    if (indexCategory === 'all') return PARITRANA_CHAPTERS;
+    return PARITRANA_CHAPTERS.filter((ch) => ch.category === indexCategory);
+  }, [indexCategory]);
+
+  const halfIdx = Math.ceil(filteredIndexChapters.length / 2);
+  const leftIndexList = filteredIndexChapters.slice(0, halfIdx);
+  const rightIndexList = filteredIndexChapters.slice(halfIdx);
 
   const goToSpread = (idx, scroll = true) => {
     const clamped = Math.max(0, Math.min(spreads.length - 1, idx));
@@ -202,12 +183,12 @@ export function DailyVandanaSection() {
 
   const handleJumpToChapter = (chapterId) => {
     const found = spreads.findIndex(
-      (sp) => sp.chapter && sp.chapter.id === chapterId
+      (sp) => sp.chapter && sp.chapter.id === chapterId && sp.spreadPartIndex === 0
     );
     if (found >= 0) goToSpread(found, true);
   };
 
-  // Keyboard navigation when viewing open book spreads
+  // Keyboard navigation when reading open book spreads
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
@@ -223,9 +204,12 @@ export function DailyVandanaSection() {
 
   const handleCopy = () => {
     if (!activeChapter) return;
-    const parts = [`${activeChapter.title} (${TRUST_INFO.nameHi} — ${PARITRANA_BOOK_META.title})`];
-    if (activeChapter.pali) parts.push(`\n[${activeChapter.paliHeading || 'मूल पालि पाठ'}]\n${activeChapter.pali}`);
-    if (activeChapter.hindi) parts.push(`\n[${activeChapter.hindiHeading || 'सरल हिंदी भावार्थ'}]\n${activeChapter.hindi}`);
+    const parts = [`${activeChapter.title} (${PARITRANA_BOOK_META.trustName} — ${PARITRANA_BOOK_META.title})`];
+    activeChapter.spreads.forEach((sp) => {
+      if (sp.spreadLabel) parts.push(`\n--- ${sp.spreadLabel} ---`);
+      if (sp.leftText) parts.push(`\n[${sp.leftHeading || 'मूल पालि पाठ'}]\n${sp.leftText}`);
+      if (sp.rightText) parts.push(`\n[${sp.rightHeading || 'सरल हिन्दी अर्थ'}]\n${sp.rightText}`);
+    });
     navigator.clipboard.writeText(parts.join('\n'));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -255,49 +239,43 @@ export function DailyVandanaSection() {
     } catch (e) {}
   };
 
-  const leftIndexList = PARITRANA_CHAPTERS.slice(0, 14);
-  const rightIndexList = PARITRANA_CHAPTERS.slice(14);
-
-  const renderChapterPages = (chapter, pageNumLeft, pageNumRight) => {
-    const artInfo = CHAPTER_ARTWORK_MAP[chapter.id] || { rightArt: sarnathImg, caption: chapter.title };
-    const isHindiOnly = !chapter.pali;
-    const splitHindi = isHindiOnly ? splitHindiBalanced(chapter.hindi) : null;
-    const showRightSplit = isHindiOnly && chapter.id !== 'triratna-kshama-vidhi';
+  const renderChapterPages = (spread, pageNumLeft, pageNumRight) => {
+    const { chapter, spreadData, spreadPartIndex, spreadTotalParts } = spread;
+    const art = BOOK_ARTWORK_MAP[chapter.artworkKey] || BOOK_ARTWORK_MAP.stupa;
+    const isFirstPart = spreadPartIndex === 0;
+    const isLastPart = spreadPartIndex === spreadTotalParts - 1;
 
     return (
       <>
         {/* LEFT A4 BOOK PAGE */}
         <div className="a4-book-page a4-page-left">
           <div className="a4-running-header">
-            <span>{TRUST_INFO.shortName} • {PARITRANA_BOOK_META.title}</span>
-            <span>{chapter.pageRef}</span>
+            <span>{PARITRANA_BOOK_META.trustName}</span>
+            <span>{PARITRANA_BOOK_META.title}</span>
           </div>
 
           <div className="a4-chapter-banner">
-            <span className="a4-chapter-kicker">अध्याय {chapter.chapterNo} • {chapter.categoryLabel}</span>
+            <span className="a4-chapter-kicker">
+              अध्याय {chapter.chapterNo} • {chapter.categoryLabel}
+              {spreadTotalParts > 1 ? ` • भाग ${spreadPartIndex + 1}/${spreadTotalParts}` : ''}
+            </span>
             <h2 className="a4-chapter-title">{chapter.title}</h2>
-            <p className="a4-chapter-sub">{chapter.subtitle}</p>
+            <p className="a4-chapter-sub">
+              {isFirstPart ? chapter.subtitle : spreadData.spreadLabel}
+            </p>
           </div>
 
           <div className="a4-page-body">
-            {!isHindiOnly ? (
-              <>
-                <h3 className="a4-col-label">{chapter.paliHeading || 'मूल पालि पाठ'}</h3>
-                <FormattedBookText text={chapter.pali} className="a4-pali-text" />
-              </>
-            ) : (
-              <>
-                <h3 className="a4-col-label">{chapter.hindiHeading || 'मूल पाठ'}</h3>
-                <FormattedBookText
-                  text={showRightSplit ? splitHindi.left : chapter.hindi}
-                  className="a4-hindi-text"
-                />
-              </>
-            )}
+            <h3 className="a4-col-label">{spreadData.leftHeading || 'मूल पालि पाठ'}</h3>
+            <FormattedBookText text={spreadData.leftText} className="a4-pali-text" />
 
-            {artInfo.leftArt && (
-              <div className="a4-page-art-slot">
-                <img src={artInfo.leftArt} alt={chapter.title} className="a4-inline-art" />
+            {isFirstPart && spreadTotalParts > 1 && (
+              <div className="a4-page-art-slot a4-page-art-bottom">
+                <img
+                  src={art.src}
+                  alt={art.caption}
+                  className={`a4-inline-art a4-inline-art-sm ${art.isSoft ? 'a4-art-soft-blend' : ''}`}
+                />
               </div>
             )}
           </div>
@@ -317,35 +295,22 @@ export function DailyVandanaSection() {
             <span>{PARITRANA_BOOK_META.subtitle}</span>
           </div>
 
-          <div className="a4-page-body">
-            {!isHindiOnly ? (
-              <>
-                <h3 className="a4-col-label">{chapter.hindiHeading || 'सरल हिंदी भावार्थ'}</h3>
-                <FormattedBookText text={chapter.hindi} className="a4-hindi-text" />
-              </>
-            ) : showRightSplit ? (
-              <>
-                <h3 className="a4-col-label">{chapter.title} (क्रमशः)</h3>
-                <FormattedBookText text={splitHindi.right} className="a4-hindi-text" />
-              </>
-            ) : (
-              <>
-                <h3 className="a4-col-label">साधना चिंतन व चित्त शुद्धि</h3>
-                <p className="book-stanza-lines a4-hindi-text">
-                  त्रिरत्न (बुद्ध, धम्म, संघ), माता-पिता, गुरुजन व सभी प्राणियों के प्रति जाने-अनजाने में हुई भूलों की विनम्र क्षमा याचना चित्त को निर्मल, शांत और हल्का बनाती है।
-                </p>
-                <p className="book-benediction-line">
-                  “खमामि भन्ते — सबके प्रति मैत्री, क्षमा और करुणा हो!”
-                </p>
-              </>
-            )}
+          <div className="a4-chapter-banner a4-chapter-banner-compact">
+            <span className="a4-chapter-kicker">{spreadData.spreadLabel || chapter.categoryLabel}</span>
+            <h3 className="a4-col-label a4-col-label-main">{spreadData.rightHeading || 'सरल हिन्दी अर्थ'}</h3>
+          </div>
 
-            {artInfo.rightArt && (
+          <div className="a4-page-body">
+            <FormattedBookText text={spreadData.rightText} className="a4-hindi-text" />
+
+            {isLastPart && (
               <div className="a4-page-art-slot a4-page-art-bottom">
-                <img src={artInfo.rightArt} alt={artInfo.caption} className="a4-inline-art" />
-                {artInfo.caption && (
-                  <span className="a4-art-caption">{artInfo.caption}</span>
-                )}
+                <img
+                  src={art.src}
+                  alt={art.caption}
+                  className={`a4-inline-art ${art.isSoft ? 'a4-art-soft-blend' : ''}`}
+                />
+                <span className="a4-art-caption">{art.caption}</span>
               </div>
             )}
           </div>
@@ -361,10 +326,10 @@ export function DailyVandanaSection() {
   return (
     <section id="vandana" className="vandana-book-section">
       <div className="container">
-        {/* Clean Trust Book Header (No Box Clutter) */}
+        {/* Clean Centered Trust Book Title Header */}
         <header className="vandana-book-top-head no-print">
           <span className="vandana-book-org-line">
-            {TRUST_INFO.nameHi} ({TRUST_INFO.regNo}) • डिजिटल A4 सचित्र पुस्तक संस्करण
+            {PARITRANA_BOOK_META.trustName} ({PARITRANA_BOOK_META.trustBadge})
           </span>
           <h1 className="vandana-book-main-title">
             {PARITRANA_BOOK_META.title} — {PARITRANA_BOOK_META.subtitle}
@@ -386,7 +351,7 @@ export function DailyVandanaSection() {
               onClick={() => goToSpread(1, true)}
               className={`vandana-bar-tab ${spreadIndex === 1 ? 'active' : ''}`}
             >
-              प्रस्तावना
+              मङ्गलाचरणं व प्रस्तावना
             </button>
             <button
               type="button"
@@ -407,7 +372,7 @@ export function DailyVandanaSection() {
               <option value="">सीधे अध्याय चुनें (01–27)...</option>
               {PARITRANA_CHAPTERS.map((ch) => (
                 <option key={ch.id} value={ch.id}>
-                  {ch.chapterNo}. {ch.title} ({ch.pageRef})
+                  {ch.chapterNo}. {ch.title}
                 </option>
               ))}
             </select>
@@ -500,32 +465,33 @@ export function DailyVandanaSection() {
                 <div className="a4-cover-inner-frame">
                   {/* Top Trust Branding */}
                   <div className="a4-cover-trust-top">
-                    <img src={logoHD} alt="RBJJT Logo" className="a4-cover-logo" />
-                    <span className="a4-cover-trust-name">{TRUST_INFO.nameHi}</span>
-                    <span className="a4-cover-trust-reg">{TRUST_INFO.regNo} • ऋषिपत्तन मार्ग, सारनाथ (वाराणसी)</span>
+                    <img src={logoHD} alt="RBJJT Trust Emblem" className="a4-cover-logo" />
+                    <span className="a4-cover-trust-name">{PARITRANA_BOOK_META.trustName}</span>
+                    <span className="a4-cover-trust-reg">{PARITRANA_BOOK_META.trustBadge}</span>
                   </div>
 
-                  {/* Book Main Title */}
+                  {/* Book Main Title & Subtitle */}
                   <div className="a4-cover-title-block">
                     <h2 className="a4-cover-book-title">{PARITRANA_BOOK_META.title}</h2>
                     <span className="a4-cover-book-sub">{PARITRANA_BOOK_META.subtitle}</span>
+                    <span className="a4-cover-book-note">{PARITRANA_BOOK_META.editionNote}</span>
                   </div>
 
-                  {/* Central Illustrated Crest */}
+                  {/* Brand-New Exclusive Dharmachakra Cover Illustration */}
                   <div className="a4-cover-art-wrap">
                     <img
-                      src={pillarSurakshaImg}
-                      alt="अशोक धर्मचक्र सुरक्षा कवच"
+                      src={bookCoverCrestArt}
+                      alt="अशोक धर्मचक्र व कमल मंगल आवरण"
                       className="a4-cover-center-img"
                     />
                   </div>
 
                   {/* Open CTA & Publisher Blessings */}
                   <div className="a4-cover-bottom-block">
-                    <span className="a4-cover-motto">“ भवतु सब्ब मंगलम् ” — नित्य वंदना एवं परित्राण ग्रंथ</span>
+                    <span className="a4-cover-motto">“ नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ”</span>
                     <span className="a4-open-book-cta">
                       <BookOpen size={17} />
-                      <span>पुस्तक खोलें (Open Book)</span>
+                      <span>पवित्र ग्रंथ खोलें (Open Book)</span>
                     </span>
                   </div>
                 </div>
@@ -561,44 +527,39 @@ export function DailyVandanaSection() {
 
               <div className="a4-book-binding">
                 <div className="a4-pages-spread">
-                  {/* SPREAD 1: TRUST PREFACE (LEFT) + PARITRANA PARICHAY (RIGHT) */}
+                  {/* SPREAD 1: MANGALACHARAN & KHAMA-YACHANA (LEFT) + TRUST PREFACE (RIGHT) */}
                   {currentSpread.type === 'preface' && (
                     <>
                       <div className="a4-book-page a4-page-left">
-                        <BodhiBranchCanopy />
-                        <div className="a4-running-header a4-running-under-canopy">
-                          <span>{TRUST_INFO.nameHi}</span>
-                          <span>प्रकाशन परिचय</span>
+                        <div className="a4-running-header">
+                          <span>{PARITRANA_BOOK_META.trustName}</span>
+                          <span>मङ्गलाचरणं</span>
                         </div>
 
-                        <div className="a4-preface-content">
-                          <div className="a4-preface-founder-row">
+                        <div className="a4-chapter-banner">
+                          <span className="a4-chapter-kicker">पुस्तक शुभारम्भ • वन्दना</span>
+                          <h2 className="a4-chapter-title">मङ्गलाचरणं एवं खमा-याचना</h2>
+                          <p className="a4-chapter-sub">नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स</p>
+                        </div>
+
+                        <div className="a4-page-body">
+                          <div className="a4-page-art-slot a4-page-art-top">
                             <img
-                              src={founderCutout}
-                              alt="पूज्यनीय भिक्खु बुद्ध ज्योति जी"
-                              className="a4-preface-founder-img"
+                              src={bookDhyanaArt}
+                              alt="तथागत बुद्ध ध्यान व बोधि मण्डल"
+                              className="a4-inline-art a4-inline-art-sm"
                             />
-                            <div>
-                              <span className="a4-chapter-kicker">संस्थापक एवं मुख्य संरक्षक</span>
-                              <h2 className="a4-preface-name">पूज्यनीय भिक्खु बुद्ध ज्योति जी</h2>
-                              <span className="a4-preface-org">ऋषिपत्तन, सारनाथ • वाराणसी</span>
-                            </div>
                           </div>
 
-                          <span className="a4-hairline-rule" aria-hidden="true"></span>
+                          <h3 className="a4-col-label">मङ्गलाचरणं (पालि व हिन्दी)</h3>
+                          <FormattedBookText text={PARITRANA_BOOK_META.mangalacharanPali} className="a4-pali-text" />
+                          <FormattedBookText text={PARITRANA_BOOK_META.mangalacharanHindi} className="a4-hindi-text" />
 
-                          <h3 className="a4-preface-heading">ट्रस्ट की ओर से मंगल संदेश</h3>
-                          <p className="a4-preface-para">
-                            परम कारुणिक तथागत सम्यक् सम्बुद्ध के शील, समाधि और प्रज्ञा रूपी सद्धर्म का जन-जन तक प्रसार करने हेतु <strong>{TRUST_INFO.nameHi} ({TRUST_INFO.regNo})</strong> द्वारा यह पावन डिजिटल परित्राण पुस्तिका <strong>“{PARITRANA_BOOK_META.title}”</strong> समर्पित है।
-                          </p>
-                          <p className="a4-preface-para">
-                            प्रातः एवं सायं परिवार सहित श्रद्धा, शांत चित्त और मैत्री भावना से इन पावन परित्राण सूत्रों का पाठ करने से मन से भय, चिंता व क्लेश दूर होते हैं तथा जीवन में सुख, शांति व सद्भाव का उदय होता है।
-                          </p>
+                          <span className="a4-hairline-rule a4-hairline-centered" aria-hidden="true"></span>
 
-                          <div className="a4-page-art-slot">
-                            <img src={sarnathImg} alt="सारनाथ धमेख स्तूप" className="a4-inline-art" />
-                            <span className="a4-art-caption">पावन ऋषिपत्तन, सारनाथ — प्रथम धर्मोपदेश स्थली</span>
-                          </div>
+                          <h3 className="a4-col-label">खमा-याचना</h3>
+                          <FormattedBookText text={PARITRANA_BOOK_META.khamayachanaPali} className="a4-pali-text" />
+                          <FormattedBookText text={PARITRANA_BOOK_META.khamayachanaHindi} className="a4-hindi-text" />
                         </div>
 
                         <div className="a4-page-footer">
@@ -610,19 +571,37 @@ export function DailyVandanaSection() {
 
                       <div className="a4-book-page a4-page-right">
                         <div className="a4-running-header">
-                          <span>{currentSpread.chapter.title}</span>
-                          <span>{currentSpread.chapter.pageRef}</span>
+                          <span>{PARITRANA_BOOK_META.title}</span>
+                          <span>ट्रस्ट प्राक्कथन</span>
                         </div>
 
                         <div className="a4-chapter-banner">
-                          <span className="a4-chapter-kicker">अध्याय ०१ • प्रस्तावना</span>
-                          <h2 className="a4-chapter-title">{currentSpread.chapter.title}</h2>
+                          <span className="a4-chapter-kicker">प्रकाशन प्राक्कथन • सारनाथ संस्करण</span>
+                          <h2 className="a4-chapter-title">ट्रस्ट की ओर से मंगल संदेश</h2>
+                          <p className="a4-chapter-sub">{PARITRANA_BOOK_META.trustName} • {PARITRANA_BOOK_META.trustBadge}</p>
                         </div>
 
                         <div className="a4-page-body">
-                          <FormattedBookText text={currentSpread.chapter.hindi} className="a4-hindi-text" />
+                          <FormattedBookText
+                            text={`परम कारुणिक तथागत सम्यक् सम्बुद्ध के शील, समाधि और प्रज्ञा रूपी सद्धर्म का जन-जन तक प्रसार करने हेतु ${PARITRANA_BOOK_META.trustName} (${PARITRANA_BOOK_META.trustBadge}) द्वारा यह पावन सचित्र डिजिटल परित्राण एवं पालि-सुत्त संग्रह समर्पित है ।
+
+इस ग्रन्थ में नित्य वंदना, त्रिशरण, पंचशील, त्रिरत्न व सप्तबुद्ध वंदना, अष्ट पूजा तथा प्रमुख महापरित्राण सूत्रों को मूल पालि व सरल पद्य-बद्ध हिन्दी अर्थ के साथ एक ही स्पष्ट स्वरूप में संकलित किया गया है ।
+
+प्रातः एवं सायं परिवार सहित शुद्ध श्रद्धा, शांत चित्त और मैत्री भावना से इन पावन परित्राण सूत्रों का पाठ करने से मन के भय, चिंता और क्लेश दूर होते हैं तथा जीवन में सुख, शांति व सद्भाव का उदय होता है ।`}
+                            className="a4-hindi-text"
+                          />
+
+                          <p className="book-benediction-line">
+                            “ भवतु सब्ब मंगलम् — सभी प्राणी सुखी हों ! ”
+                          </p>
+
                           <div className="a4-page-art-slot a4-page-art-bottom">
-                            <img src={pillarShikshaImg} alt="ज्ञान प्रज्ञा दीप" className="a4-inline-art" />
+                            <img
+                              src={bookTipitakaArt}
+                              alt="त्रिपिटक पाण्डुलिपि व कमल पुष्प"
+                              className="a4-inline-art"
+                            />
+                            <span className="a4-art-caption">पावन धम्म ग्रन्थ — ऋषिपत्तन, सारनाथ संस्करण</span>
                           </div>
                         </div>
 
@@ -633,19 +612,33 @@ export function DailyVandanaSection() {
                     </>
                   )}
 
-                  {/* SPREAD 2: PRINTED BOOK STYLE INDEX (27 CLICKABLE CHAPTERS) */}
+                  {/* SPREAD 2: CLICKABLE BOOK INDEX (27 CHAPTERS + CATEGORY FILTER) */}
                   {currentSpread.type === 'index' && (
                     <>
                       <div className="a4-book-page a4-page-left">
                         <div className="a4-running-header">
                           <span>{PARITRANA_BOOK_META.title}</span>
-                          <span>अनुक्रमणिका (भाग १)</span>
+                          <span>विषय-सूची (भाग १)</span>
                         </div>
 
                         <div className="a4-chapter-banner">
-                          <span className="a4-chapter-kicker">पुस्तक विषय-सूची • पृष्ठ 1–20</span>
-                          <h2 className="a4-chapter-title">परित्राण अनुक्रमणिका</h2>
-                          <p className="a4-chapter-sub">किसी भी अध्याय पर क्लिक करके सीधे उस पन्ने को खोलें</p>
+                          <span className="a4-chapter-kicker">संपूर्ण ग्रन्थ अनुक्रमणिका</span>
+                          <h2 className="a4-chapter-title">परित्राण एवं सुत्त अनुक्रमणिका</h2>
+                          <p className="a4-chapter-sub">किसी भी अध्याय पर क्लिक करके सीधे उस पृष्ठ को खोलें</p>
+                        </div>
+
+                        {/* Index Category Filter Pills */}
+                        <div className="a4-index-filter-row no-print">
+                          {PARITRANA_CATEGORIES.map((cat) => (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => setIndexCategory(cat.id)}
+                              className={`a4-index-filter-btn ${indexCategory === cat.id ? 'active' : ''}`}
+                            >
+                              {cat.label}
+                            </button>
+                          ))}
                         </div>
 
                         <ul className="a4-index-list">
@@ -658,14 +651,18 @@ export function DailyVandanaSection() {
                               >
                                 <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
                                 <span className="a4-index-dots" aria-hidden="true"></span>
-                                <span className="a4-index-pg">{ch.pageRef}</span>
+                                <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
                               </button>
                             </li>
                           ))}
                         </ul>
 
-                        <div className="a4-page-art-slot">
-                          <img src={pillarDikshaImg} alt="धम्म चक्र वंदना" className="a4-inline-art a4-inline-art-sm" />
+                        <div className="a4-page-art-slot a4-page-art-bottom">
+                          <img
+                            src={bookSanghaArt}
+                            alt="आर्य संघ भिक्षापात्र व चीवर"
+                            className="a4-inline-art a4-inline-art-sm"
+                          />
                         </div>
 
                         <div className="a4-page-footer">
@@ -677,13 +674,14 @@ export function DailyVandanaSection() {
 
                       <div className="a4-book-page a4-page-right">
                         <div className="a4-running-header">
-                          <span>अनुक्रमणिका (भाग २)</span>
-                          <span>{TRUST_INFO.shortName}</span>
+                          <span>विषय-सूची (भाग २)</span>
+                          <span>{PARITRANA_BOOK_META.subtitle}</span>
                         </div>
 
                         <div className="a4-chapter-banner">
-                          <span className="a4-chapter-kicker">महापरित्राण सुत्त, मंगल व विधि • पृष्ठ 22–43</span>
-                          <h2 className="a4-chapter-title">सुत्त एवं समापन पाठ</h2>
+                          <span className="a4-chapter-kicker">महापरित्राण सुत्त, मंगल व समापन पाठ</span>
+                          <h2 className="a4-chapter-title">प्रमुख सुत्त एवं मंगल पाठ</h2>
+                          <p className="a4-chapter-sub">अनेक पृष्ठों वाले सुत्त क्रमानुसार भागों में विभाजित हैं</p>
                         </div>
 
                         <ul className="a4-index-list">
@@ -696,15 +694,19 @@ export function DailyVandanaSection() {
                               >
                                 <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
                                 <span className="a4-index-dots" aria-hidden="true"></span>
-                                <span className="a4-index-pg">{ch.pageRef}</span>
+                                <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
                               </button>
                             </li>
                           ))}
                         </ul>
 
                         <div className="a4-page-art-slot a4-page-art-bottom">
-                          <img src={bodhgayaImg} alt="पावन बोधिवृक्ष" className="a4-inline-art" />
-                          <span className="a4-art-caption">सम्बोधि बोधिवृक्ष — बोधगया</span>
+                          <img
+                            src={bookStupaArt}
+                            alt="पावन बौद्ध स्तूप व सूर्य चन्द्र"
+                            className="a4-inline-art"
+                          />
+                          <span className="a4-art-caption">सब्ब-कल्याण धम्म स्तूप</span>
                         </div>
 
                         <div className="a4-page-footer">
@@ -714,40 +716,49 @@ export function DailyVandanaSection() {
                     </>
                   )}
 
-                  {/* SPREADS 3..28: CHAPTERS 02..27 WITH MATCHING ILLUSTRATIONS */}
+                  {/* SPREADS 3..N-1: PAGINATED CHAPTERS 01..27 */}
                   {currentSpread.type === 'chapter' && currentSpread.chapter && (
                     renderChapterPages(
-                      currentSpread.chapter,
+                      currentSpread,
                       String(spreadIndex * 2 - 1).padStart(2, '0'),
                       String(spreadIndex * 2).padStart(2, '0')
                     )
                   )}
 
-                  {/* SPREAD 29: CLOSING BLESSING & TRUST BACK COVER */}
+                  {/* FINAL SPREAD: CLOSING BLESSING & TRUST BACK COVER */}
                   {currentSpread.type === 'back-cover' && (
                     <>
                       <div className="a4-book-page a4-page-left">
                         <div className="a4-running-header">
                           <span>पुण्यानुमोदन व मंगल कामना</span>
-                          <span>{TRUST_INFO.shortName}</span>
+                          <span>{PARITRANA_BOOK_META.trustName}</span>
                         </div>
 
-                        <div className="a4-preface-content">
+                        <div className="a4-chapter-banner">
                           <span className="a4-chapter-kicker">परित्राण समापन</span>
                           <h2 className="a4-chapter-title">सब्ब-कल्याण पुण्य संकल्प</h2>
-                          <span className="a4-hairline-rule" aria-hidden="true"></span>
+                          <p className="a4-chapter-sub">समस्त प्राणियों के सुख व दुःख-मुक्ति हेतु प्रार्थना</p>
+                        </div>
 
-                          <p className="a4-preface-para">
-                            इस पावन महापरित्राण सूत्रपाठ के अध्ययन, श्रवण व पठन से संचित होने वाला समस्त कुशल पुण्य हमारे माता-पिता, गुरुजन, भिक्षु संघ, उपासक-उपासिकाओं तथा समस्त लोक के प्राणियों के सुख, शांति और दुःख-मुक्ति हेतु समर्पित हो।
-                          </p>
+                        <div className="a4-page-body">
+                          <FormattedBookText
+                            text={`इस पावन महापरित्राण एवं पालि-सुत्त संग्रह के अध्ययन, श्रवण व पठन से संचित होने वाला समस्त कुशल पुण्य हमारे माता-पिता, गुरुजन, भिक्षु संघ, उपासक-उपासिकाओं तथा समस्त लोक के प्राणियों के सुख, शांति और दुःख-मुक्ति हेतु समर्पित हो ।`}
+                            className="a4-hindi-text"
+                          />
+
                           <p className="book-benediction-line">
                             साधु ! साधु !! साधु !!!
                             <br />
-                            भवतु सब्ब मंगलम् !
+                            भवतु सब्ब मंगलम् — सबका मंगल हो !
                           </p>
 
                           <div className="a4-page-art-slot a4-page-art-bottom">
-                            <img src={pillarSanskarImg} alt="पावन कमल व मंगल माला" className="a4-inline-art" />
+                            <img
+                              src={bookPujaArt}
+                              alt="श्रद्धा प्रदीप व कमल पुष्प"
+                              className="a4-inline-art"
+                            />
+                            <span className="a4-art-caption">धम्म प्रदीप — शान्ति व मैत्री</span>
                           </div>
                         </div>
 
@@ -767,7 +778,11 @@ export function DailyVandanaSection() {
                           <h2 className="a4-back-quote-pali">{PARITRANA_BOOK_META.closingQuotePali}</h2>
                           <p className="a4-back-quote-hindi">{PARITRANA_BOOK_META.closingQuoteHindi}</p>
 
-                          <img src={pillarSurakshaImg} alt="अशोक धर्मचक्र" className="a4-inline-art a4-inline-art-sm" />
+                          <img
+                            src={bookCoverCrestArt}
+                            alt="अशोक धर्मचक्र व बोधि आवरण"
+                            className="a4-inline-art a4-inline-art-sm"
+                          />
 
                           <div className="a4-back-org-meta">
                             <strong>{TRUST_INFO.nameHi}</strong>
@@ -776,14 +791,24 @@ export function DailyVandanaSection() {
                             <span>संपर्क: {TRUST_INFO.phone} • {TRUST_INFO.email}</span>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => goToSpread(0, true)}
-                            className="a4-close-book-btn no-print"
-                          >
-                            <RotateCcw size={15} />
-                            <span>पुनः मुख्य आवरण पर जाएं</span>
-                          </button>
+                          <div className="a4-back-actions no-print">
+                            <button
+                              type="button"
+                              onClick={() => goToSpread(2, true)}
+                              className="a4-close-book-btn"
+                            >
+                              <BookOpen size={15} />
+                              <span>अनुक्रमणिका खोलें</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => goToSpread(0, true)}
+                              className="a4-close-book-btn"
+                            >
+                              <RotateCcw size={15} />
+                              <span>मुख्य आवरण पर जाएं</span>
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </>

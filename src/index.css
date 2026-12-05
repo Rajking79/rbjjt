@@ -8030,21 +8030,45 @@ img {
    TRUST-BRANDED INTERACTIVE A4 OPEN BOOK READER (VANDANA)
    ========================================================= */
 .vandana-book-section {
+  --book-font: 'Noto Sans Devanagari', sans-serif;
+  --book-body-size: 1rem;
+  --book-title-size: 1.32rem;
+  --book-sub-size: 0.94rem;
   padding: 1.85rem 0 3.25rem;
   background: var(--color-bg);
+  font-family: var(--book-font);
+}
+
+.vandana-scale-sm {
+  --book-body-size: 0.90rem;
+  --book-title-size: 1.20rem;
+  --book-sub-size: 0.88rem;
+}
+
+.vandana-scale-md {
+  --book-body-size: 1rem;
+  --book-title-size: 1.32rem;
+  --book-sub-size: 0.94rem;
+}
+
+.vandana-scale-lg {
+  --book-body-size: 1.12rem;
+  --book-title-size: 1.44rem;
+  --book-sub-size: 1.02rem;
 }
 
 .vandana-book-top-head {
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .vandana-book-org-line {
   display: block;
-  font-size: 0.85rem;
+  font-family: var(--book-font);
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--color-gold-dark);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
 [data-theme="dark"] .vandana-book-org-line {
@@ -8052,12 +8076,12 @@ img {
 }
 
 .vandana-book-main-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-family: var(--book-font);
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
   font-weight: 800;
   color: var(--color-primary-dark);
   margin: 0;
-  line-height: 1.28;
+  line-height: 1.35;
 }
 
 [data-theme="dark"] .vandana-book-main-title {
@@ -8089,7 +8113,8 @@ img {
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 0.3rem 0.25rem;
+  padding: 0.3rem 0.3rem;
+  font-family: var(--book-font);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-text-muted);
@@ -8114,10 +8139,11 @@ img {
   border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 0.36rem 0.7rem;
+  font-family: var(--book-font);
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--color-text-main);
-  max-width: 245px;
+  max-width: 255px;
   outline: none;
 }
 
@@ -8136,6 +8162,7 @@ img {
   border: none;
   border-bottom: 2px solid transparent;
   padding: 0.15rem 0.3rem;
+  font-family: var(--book-font);
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--color-text-muted);
@@ -8157,6 +8184,7 @@ img {
   background: transparent;
   border: none;
   padding: 0.25rem 0.35rem;
+  font-family: var(--book-font);
   font-size: 0.86rem;
   font-weight: 700;
   color: var(--color-gold-dark);
@@ -8178,6 +8206,7 @@ img {
 .a4-book-stage {
   max-width: 1180px;
   margin: 0 auto;
+  font-family: var(--book-font);
 }
 
 .a4-closed-cover-wrap {
@@ -8190,7 +8219,7 @@ img {
   position: relative;
   width: 100%;
   max-width: 470px;
-  min-height: 640px;
+  min-height: 660px;
   aspect-ratio: 210 / 297;
   background: linear-gradient(155deg, #FFFDF8 0%, #FBF3E4 58%, #F4E6CE 100%);
   border: 2px solid #9B6B3B;
@@ -8242,7 +8271,7 @@ img {
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .a4-cover-trust-top {
@@ -8253,8 +8282,8 @@ img {
 }
 
 .a4-cover-logo {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-gold);
@@ -8262,8 +8291,8 @@ img {
 }
 
 .a4-cover-trust-name {
-  font-family: var(--font-heading);
-  font-size: 1.02rem;
+  font-family: var(--book-font);
+  font-size: 1.04rem;
   font-weight: 800;
   color: var(--color-primary-dark);
 }
@@ -8273,6 +8302,7 @@ img {
 }
 
 .a4-cover-trust-reg {
+  font-family: var(--book-font);
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--color-gold-dark);
@@ -8285,16 +8315,17 @@ img {
 .a4-cover-title-block {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .a4-cover-book-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+  font-family: var(--book-font);
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
   font-weight: 800;
   color: var(--color-primary-dark);
   margin: 0;
-  line-height: 1.22;
+  line-height: 1.25;
 }
 
 [data-theme="dark"] .a4-cover-book-title {
@@ -8302,8 +8333,8 @@ img {
 }
 
 .a4-cover-book-sub {
-  font-family: var(--font-heading);
-  font-size: 1.08rem;
+  font-family: var(--book-font);
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--color-gold-dark);
 }
@@ -8312,16 +8343,25 @@ img {
   color: var(--color-gold-light);
 }
 
+.a4-cover-book-note {
+  font-family: var(--book-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  max-width: 90%;
+  line-height: 1.45;
+}
+
 .a4-cover-art-wrap {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: 230px;
+  max-height: 225px;
 }
 
 .a4-cover-center-img {
-  max-height: 215px;
+  max-height: 210px;
   width: auto;
   object-fit: contain;
 }
@@ -8334,8 +8374,9 @@ img {
 }
 
 .a4-cover-motto {
+  font-family: var(--book-font);
   font-size: 0.84rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text-muted);
 }
 
@@ -8347,13 +8388,14 @@ img {
   border-radius: 999px;
   background: var(--color-primary);
   color: #FFFFFF;
+  font-family: var(--book-font);
   font-size: 0.92rem;
   font-weight: 700;
   box-shadow: var(--shadow-sm);
 }
 
 /* =========================================================
-   A4 OPEN TWO-PAGE BOOK SPREAD
+   A4 OPEN TWO-PAGE BOOK SPREAD (UNIFORM & CENTER-ALIGNED)
    ========================================================= */
 @keyframes bookSpreadTurn {
   from {
@@ -8408,7 +8450,6 @@ img {
   right: -50px;
 }
 
-/* Hardcover Backing Beneath Open A4 Paper Spread */
 .a4-book-binding {
   background: #5C3A21;
   padding: 10px 12px 14px;
@@ -8424,7 +8465,7 @@ img {
   background: #FFFDF8;
   border-radius: 5px;
   overflow: hidden;
-  min-height: 670px;
+  min-height: 760px;
 }
 
 [data-theme="dark"] .a4-pages-spread {
@@ -8433,10 +8474,11 @@ img {
 
 .a4-book-page {
   position: relative;
-  padding: 1.55rem 2.15rem 2.4rem;
+  padding: 1.55rem 2.1rem 2.25rem;
   display: flex;
   flex-direction: column;
   background: #FFFDF8;
+  text-align: center;
 }
 
 [data-theme="dark"] .a4-book-page {
@@ -8470,30 +8512,35 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  font-family: var(--book-font);
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--color-text-light);
   padding-bottom: 0.45rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.05rem;
   border-bottom: 1px solid var(--color-border-light);
-}
-
-.a4-running-under-canopy {
-  margin-top: 1.9rem;
+  text-align: left;
 }
 
 .a4-chapter-banner {
-  margin-bottom: 1.1rem;
+  text-align: center;
+  margin-bottom: 1.05rem;
   padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--color-border-light);
 }
 
+.a4-chapter-banner-compact {
+  margin-bottom: 1.05rem;
+}
+
 .a4-chapter-kicker {
   display: block;
+  font-family: var(--book-font);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-gold-dark);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
+  text-align: center;
 }
 
 [data-theme="dark"] .a4-chapter-kicker {
@@ -8501,12 +8548,13 @@ img {
 }
 
 .a4-chapter-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  font-family: var(--book-font);
+  font-size: var(--book-title-size);
   font-weight: 800;
   color: var(--color-primary-dark);
-  margin: 0 0 0.2rem;
-  line-height: 1.28;
+  margin: 0 0 0.25rem;
+  line-height: 1.32;
+  text-align: center;
 }
 
 [data-theme="dark"] .a4-chapter-title {
@@ -8514,40 +8562,63 @@ img {
 }
 
 .a4-chapter-sub {
-  font-size: 0.88rem;
+  font-family: var(--book-font);
+  font-size: 0.86rem;
   color: var(--color-text-muted);
-  margin: 0;
+  margin: 0 auto;
   line-height: 1.5;
+  text-align: center;
+  max-width: 92%;
 }
 
 .a4-page-body {
   display: flex;
   flex-direction: column;
+  align-items: center;
   flex: 1;
+  width: 100%;
 }
 
 .a4-col-label {
-  font-family: var(--font-heading);
-  font-size: 0.94rem;
+  font-family: var(--book-font);
+  font-size: var(--book-sub-size);
   font-weight: 800;
   color: var(--color-gold-dark);
   margin: 0 0 0.85rem;
+  text-align: center;
+}
+
+.a4-col-label-main {
+  margin: 0.15rem 0 0;
 }
 
 [data-theme="dark"] .a4-col-label {
   color: var(--color-gold-light);
 }
 
-/* Open Book Scripture Typography */
+/* Uniform Center-Aligned Scripture Typography (Identical across Pali & Hindi!) */
 .book-passage-flow {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 96%;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.a4-pali-text,
+.a4-hindi-text {
+  font-family: var(--book-font);
+  font-size: var(--book-body-size);
+  line-height: 1.88;
+  text-align: center;
 }
 
 .a4-pali-text {
-  font-family: var(--font-heading);
   color: var(--color-primary-dark);
+  font-weight: 600;
 }
 
 [data-theme="dark"] .a4-pali-text {
@@ -8556,20 +8627,24 @@ img {
 
 .a4-hindi-text {
   color: var(--color-text-main);
+  font-weight: 500;
 }
 
 .book-stanza-block {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.35rem;
+  width: 100%;
 }
 
 .book-subheading-line {
-  font-family: var(--font-heading);
-  font-size: 1.02em;
+  font-family: var(--book-font);
+  font-size: var(--book-sub-size);
   font-weight: 800;
   color: var(--color-gold-dark);
-  margin: 0.35rem 0 0.1rem;
+  margin: 0.4rem 0 0.15rem;
+  text-align: center;
 }
 
 [data-theme="dark"] .book-subheading-line {
@@ -8577,61 +8652,77 @@ img {
 }
 
 .book-stanza-lines {
+  font-family: var(--book-font);
+  font-size: var(--book-body-size);
   white-space: pre-line;
   margin: 0;
   line-height: 1.88;
+  text-align: center;
+  width: 100%;
 }
 
 .book-benediction-line {
+  font-family: var(--book-font);
+  font-size: var(--book-body-size);
   text-align: center;
   font-weight: 700;
   color: var(--color-gold-dark);
-  margin: 0.25rem 0;
-  line-height: 1.7;
+  margin: 0.35rem auto;
+  line-height: 1.82;
 }
 
 [data-theme="dark"] .book-benediction-line {
   color: var(--color-gold-light);
 }
 
-.vandana-scale-sm .a4-pali-text,
-.vandana-scale-sm .a4-hindi-text {
-  font-size: 0.93rem;
+.a4-hairline-rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--color-gold);
+  margin: 0.45rem 0 0.85rem;
 }
 
-.vandana-scale-md .a4-pali-text,
-.vandana-scale-md .a4-hindi-text {
-  font-size: 1.02rem;
+.a4-hairline-centered {
+  margin: 0.85rem auto 0.9rem;
 }
 
-.vandana-scale-lg .a4-pali-text,
-.vandana-scale-lg .a4-hindi-text {
-  font-size: 1.16rem;
-}
-
-/* Seamless Transparent Artwork Placed in Open Whitespace of A4 Pages */
+/* Seamless Brand-New Book Artwork Placement */
 .a4-page-art-slot {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  padding-top: 1.25rem;
+  padding-top: 1rem;
   margin-top: auto;
+  width: 100%;
+}
+
+.a4-page-art-top {
+  padding-top: 0;
+  padding-bottom: 0.65rem;
+  margin-top: 0;
 }
 
 .a4-inline-art {
-  max-height: 225px;
+  max-height: 215px;
   width: auto;
-  max-width: 85%;
+  max-width: 84%;
   object-fit: contain;
 }
 
 .a4-inline-art-sm {
-  max-height: 155px;
+  max-height: 145px;
+}
+
+.a4-art-soft-blend {
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 54%, #000000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 85% at 50% 54%, #000000 72%, transparent 100%);
 }
 
 .a4-art-caption {
+  font-family: var(--book-font);
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-gold-dark);
@@ -8643,82 +8734,46 @@ img {
 }
 
 .a4-page-footer {
-  margin-top: 1.25rem;
-  padding-top: 0.55rem;
+  margin-top: 1.15rem;
+  padding-top: 0.5rem;
   text-align: center;
+  font-family: var(--book-font);
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-text-light);
 }
 
-/* Preface & Back Cover Internal Layout */
-.a4-preface-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.a4-preface-founder-row {
+/* Index Category Filter Bar */
+.a4-index-filter-row {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
   margin-bottom: 0.85rem;
 }
 
-.a4-preface-founder-img {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 2px solid var(--color-gold);
-  background: #FAF3E6;
-  flex-shrink: 0;
-}
-
-.a4-preface-name {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  margin: 0 0 0.15rem;
-}
-
-[data-theme="dark"] .a4-preface-name {
-  color: #F7EFE3;
-}
-
-.a4-preface-org {
-  font-size: 0.84rem;
+.a4-index-filter-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--book-font);
+  font-size: 0.74rem;
+  font-weight: 700;
   color: var(--color-text-muted);
-  font-weight: 600;
+  transition: all var(--transition-fast);
 }
 
-.a4-hairline-rule {
-  display: block;
-  width: 48px;
-  height: 2px;
-  background: var(--color-gold);
-  margin: 0.45rem 0 0.9rem;
+.a4-index-filter-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-primary);
 }
 
-.a4-preface-heading {
-  font-family: var(--font-heading);
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  margin: 0 0 0.65rem;
-}
-
-[data-theme="dark"] .a4-preface-heading {
-  color: var(--color-gold-light);
-}
-
-.a4-preface-para {
-  font-size: 0.97rem;
-  line-height: 1.82;
-  color: var(--color-text-main);
-  margin: 0 0 0.85rem;
+.a4-index-filter-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
 }
 
 /* Printed Book TOC (Index Spread) */
@@ -8728,7 +8783,8 @@ img {
   margin: 0 0 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.22rem;
+  width: 100%;
 }
 
 .a4-index-row-btn {
@@ -8738,10 +8794,11 @@ img {
   width: 100%;
   background: transparent;
   border: none;
-  padding: 0.34rem 0.2rem;
+  padding: 0.32rem 0.2rem;
   text-align: left;
+  font-family: var(--book-font);
   color: var(--color-text-main);
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   transition: color var(--transition-fast);
 }
 
@@ -8752,7 +8809,7 @@ img {
 .a4-index-name {
   font-weight: 600;
   flex-shrink: 0;
-  max-width: 72%;
+  max-width: 74%;
 }
 
 .a4-index-dots {
@@ -8762,7 +8819,7 @@ img {
 }
 
 .a4-index-pg {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-gold-dark);
   flex-shrink: 0;
@@ -8784,13 +8841,13 @@ img {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
   padding: 1rem 0.5rem;
 }
 
 .a4-back-quote-pali {
-  font-family: var(--font-heading);
-  font-size: 1.32rem;
+  font-family: var(--book-font);
+  font-size: 1.28rem;
   font-weight: 800;
   color: var(--color-primary-dark);
   margin: 0;
@@ -8801,6 +8858,7 @@ img {
 }
 
 .a4-back-quote-hindi {
+  font-family: var(--book-font);
   font-size: 0.96rem;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -8811,24 +8869,34 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  font-size: 0.86rem;
+  font-family: var(--book-font);
+  font-size: 0.85rem;
   color: var(--color-text-main);
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-border-light);
+}
+
+.a4-back-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
 }
 
 .a4-close-book-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.48rem 1.15rem;
+  padding: 0.48rem 1.05rem;
   border-radius: 999px;
   border: 1px solid var(--color-border);
   background: var(--color-bg);
   color: var(--color-primary);
-  font-size: 0.86rem;
+  font-family: var(--book-font);
+  font-size: 0.84rem;
   font-weight: 700;
-  margin-top: 0.4rem;
+  margin-top: 0.25rem;
 }
 
 .a4-close-book-btn:hover {
@@ -8846,6 +8914,7 @@ img {
 }
 
 .a4-pager-status {
+  font-family: var(--book-font);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-text-muted);
