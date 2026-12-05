@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
-  Volume2, VolumeX, Copy, Check, ChevronLeft, ChevronRight,
-  BookOpen, Printer, RotateCcw, Search, X
+  ChevronLeft, ChevronRight, BookOpen, RotateCcw, Search, X
 } from 'lucide-react';
 import {
   PARITRANA_BOOK_META,
@@ -74,12 +73,12 @@ function isSectionSubheading(line) {
   return (
     SUBHEADING_LINES.has(trimmed) ||
     (trimmed.startsWith('• ') && trimmed.endsWith(':-')) ||
-    /^[\d०-९]+\.\s/.test(trimmed) && trimmed.length < 48 && !trimmed.includes('।')
+    (/^[\d०-९]+\.\s/.test(trimmed) && trimmed.length < 48 && !trimmed.includes('।'))
   );
 }
 
 /**
- * Renders scripture lines uniformly centered with calm line height.
+ * Renders scripture lines uniformly centered with calm airy spacing.
  */
 function FormattedBookText({ text, className = '' }) {
   if (!text) return null;
@@ -184,14 +183,10 @@ export function DailyVandanaSection() {
   const [indexCategory, setIndexCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
-  const [textSize, setTextSize] = useState('md');
-  const [copied, setCopied] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const bookStageRef = useRef(null);
   const searchWrapRef = useRef(null);
 
   const currentSpread = spreads[spreadIndex] || spreads[0];
-  const activeChapter = currentSpread.chapter || null;
 
   const toolbarSearchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
@@ -243,7 +238,7 @@ export function DailyVandanaSection() {
   // Keyboard navigation when reading open book spreads
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (e.target.tagName === 'INPUT') return;
       if (e.key === 'ArrowRight' && spreadIndex < spreads.length - 1) {
         setSpreadIndex((s) => Math.min(spreads.length - 1, s + 1));
       } else if (e.key === 'ArrowLeft' && spreadIndex > 0) {
@@ -253,46 +248,6 @@ export function DailyVandanaSection() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [spreadIndex, spreads.length]);
-
-  const handleCopy = () => {
-    if (!activeChapter) return;
-    const parts = [
-      `${activeChapter.title} (${activeChapter.romanTitle})`,
-      `${PARITRANA_BOOK_META.trustName} — ${PARITRANA_BOOK_META.title}`,
-    ];
-    activeChapter.spreads.forEach((sp) => {
-      if (sp.spreadLabel) parts.push(`\n--- ${sp.spreadLabel} ---`);
-      if (sp.leftText) parts.push(`\n[${sp.leftHeading || 'मूल पालि पाठ'}]\n${sp.leftText}`);
-      if (sp.rightText) parts.push(`\n[${sp.rightHeading || 'सरल हिन्दी अर्थ'}]\n${sp.rightText}`);
-    });
-    navigator.clipboard.writeText(parts.join('\n'));
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handlePrintA4 = () => {
-    window.print();
-  };
-
-  const playChime = () => {
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioContext();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(432, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(216, ctx.currentTime + 3);
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 3.5);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 3.6);
-      setIsPlaying(true);
-      setTimeout(() => setIsPlaying(false), 3600);
-    } catch (e) {}
-  };
 
   const renderChapterPages = (spread, pageNumLeft, pageNumRight) => {
     const { chapter, spreadData, spreadPartIndex, spreadTotalParts } = spread;
@@ -394,7 +349,7 @@ export function DailyVandanaSection() {
           </h1>
         </header>
 
-        {/* Calm Book Reader Toolbar with Bilingual English-Pali Search */}
+        {/* Clean Spacious Navigation & Search Bar (Zero Clutter Controls) */}
         <div className="vandana-reader-toolbar no-print">
           <div className="vandana-toolbar-left">
             <button
@@ -418,136 +373,63 @@ export function DailyVandanaSection() {
             >
               अनुक्रमणिका ({PARITRANA_CHAPTERS.length})
             </button>
-
-            <select
-              value={activeChapter ? activeChapter.id : ''}
-              onChange={(e) => {
-                if (e.target.value) handleJumpToChapter(e.target.value);
-              }}
-              className="vandana-chapter-select"
-              aria-label="सीधे अध्याय चुनें"
-            >
-              <option value="">अध्याय चुनें (01–{PARITRANA_CHAPTERS.length})...</option>
-              {PARITRANA_CHAPTERS.map((ch) => (
-                <option key={ch.id} value={ch.id}>
-                  {ch.chapterNo}. {ch.title} — {ch.romanTitle}
-                </option>
-              ))}
-            </select>
-
-            {/* English/Roman & Devanagari Live Search Box */}
-            <div ref={searchWrapRef} className="vandana-search-wrap">
-              <div className="vandana-search-box">
-                <Search size={15} className="vandana-search-icon" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onFocus={() => setSearchFocused(true)}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setSearchFocused(true);
-                  }}
-                  placeholder="खोजें / Search: Vandana, Mangala, Ratana..."
-                  className="vandana-search-input"
-                  aria-label="पालि या हिन्दी सूत्र खोजें"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="vandana-search-clear"
-                    aria-label="खोज साफ़ करें"
-                  >
-                    <X size={14} />
-                  </button>
-                )}
-              </div>
-
-              {searchFocused && searchQuery.trim() && (
-                <div className="vandana-search-results" role="listbox">
-                  {toolbarSearchResults.length > 0 ? (
-                    toolbarSearchResults.map((ch) => (
-                      <button
-                        key={ch.id}
-                        type="button"
-                        onClick={() => handleJumpToChapter(ch.id)}
-                        className="vandana-search-result-btn"
-                      >
-                        <span className="vandana-search-res-hi">{ch.chapterNo}. {ch.title}</span>
-                        <span className="vandana-search-res-en">{ch.romanTitle}</span>
-                      </button>
-                    ))
-                  ) : (
-                    <div className="vandana-search-empty">
-                      कोई मिलान नहीं मिला — “Vandana”, “Mangala”, “Ratana”, “Metta”, “Panchsheel” खोजें
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
           </div>
 
-          <div className="vandana-toolbar-right">
-            <div className="vandana-size-links" role="group" aria-label="अक्षर आकार">
-              <button
-                type="button"
-                onClick={() => setTextSize('sm')}
-                className={`vandana-size-link ${textSize === 'sm' ? 'active' : ''}`}
-              >
-                अ-
-              </button>
-              <button
-                type="button"
-                onClick={() => setTextSize('md')}
-                className={`vandana-size-link ${textSize === 'md' ? 'active' : ''}`}
-              >
-                अ
-              </button>
-              <button
-                type="button"
-                onClick={() => setTextSize('lg')}
-                className={`vandana-size-link ${textSize === 'lg' ? 'active' : ''}`}
-              >
-                अ+
-              </button>
+          <div ref={searchWrapRef} className="vandana-search-wrap">
+            <div className="vandana-search-box">
+              <Search size={16} className="vandana-search-icon" />
+              <input
+                type="search"
+                value={searchQuery}
+                onFocus={() => setSearchFocused(true)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchFocused(true);
+                }}
+                placeholder="खोजें / Search: Vandana, Mangala, Ratana..."
+                className="vandana-search-input"
+                aria-label="पालि या हिन्दी सूत्र खोजें"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="vandana-search-clear"
+                  aria-label="खोज साफ़ करें"
+                >
+                  <X size={15} />
+                </button>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={playChime}
-              className={`vandana-tool-link ${isPlaying ? 'active' : ''}`}
-            >
-              {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
-              <span>{isPlaying ? 'ध्वनि...' : 'घंटी'}</span>
-            </button>
-
-            {activeChapter && (
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="vandana-tool-link"
-              >
-                {copied ? <Check size={15} color="#059669" /> : <Copy size={15} />}
-                <span>{copied ? 'कॉपी हुआ' : 'कॉपी'}</span>
-              </button>
+            {searchFocused && searchQuery.trim() && (
+              <div className="vandana-search-results" role="listbox">
+                {toolbarSearchResults.length > 0 ? (
+                  toolbarSearchResults.map((ch) => (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => handleJumpToChapter(ch.id)}
+                      className="vandana-search-result-btn"
+                    >
+                      <span className="vandana-search-res-hi">{ch.chapterNo}. {ch.title}</span>
+                      <span className="vandana-search-res-en">{ch.romanTitle}</span>
+                    </button>
+                  ))
+                ) : (
+                  <div className="vandana-search-empty">
+                    कोई मिलान नहीं मिला — “Vandana”, “Mangala”, “Ratana”, “Metta”, “Panchsheel” खोजें
+                  </div>
+                )}
+              </div>
             )}
-
-            <button
-              type="button"
-              onClick={handlePrintA4}
-              className="vandana-tool-link"
-              title="A4 साइज में प्रिंट या PDF सेव करें"
-            >
-              <Printer size={15} />
-              <span>A4 प्रिंट / PDF</span>
-            </button>
           </div>
         </div>
 
         {/* =========================================================
             MAIN INTERACTIVE A4 BOOK STAGE
            ========================================================= */}
-        <div ref={bookStageRef} className={`a4-book-stage vandana-scale-${textSize}`}>
+        <div ref={bookStageRef} className="a4-book-stage">
           {/* VIEW A: CLOSED A4 TRUST HARDCOVER BOOK */}
           {currentSpread.type === 'cover' && (
             <div className="a4-closed-cover-wrap">
@@ -754,7 +636,6 @@ export function DailyVandanaSection() {
                               >
                                 <div className="a4-index-row-top">
                                   <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
-                                  <span className="a4-index-dots" aria-hidden="true"></span>
                                   <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
                                 </div>
                                 {ch.romanTitle && (
@@ -802,7 +683,6 @@ export function DailyVandanaSection() {
                               >
                                 <div className="a4-index-row-top">
                                   <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
-                                  <span className="a4-index-dots" aria-hidden="true"></span>
                                   <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
                                 </div>
                                 {ch.romanTitle && (

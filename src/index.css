@@ -8031,44 +8031,26 @@ img {
    ========================================================= */
 .vandana-book-section {
   --book-font: 'Noto Sans Devanagari', sans-serif;
-  --book-body-size: 1rem;
-  --book-title-size: 1.32rem;
-  --book-sub-size: 0.94rem;
-  padding: 1.85rem 0 3.25rem;
+  --book-body-size: 1.02rem;
+  --book-title-size: 1.35rem;
+  --book-sub-size: 0.96rem;
+  padding: 2.25rem 0 3.75rem;
   background: var(--color-bg);
   font-family: var(--book-font);
 }
 
-.vandana-scale-sm {
-  --book-body-size: 0.90rem;
-  --book-title-size: 1.20rem;
-  --book-sub-size: 0.88rem;
-}
-
-.vandana-scale-md {
-  --book-body-size: 1rem;
-  --book-title-size: 1.32rem;
-  --book-sub-size: 0.94rem;
-}
-
-.vandana-scale-lg {
-  --book-body-size: 1.12rem;
-  --book-title-size: 1.44rem;
-  --book-sub-size: 1.02rem;
-}
-
 .vandana-book-top-head {
   text-align: center;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.5rem;
 }
 
 .vandana-book-org-line {
   display: block;
   font-family: var(--book-font);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-gold-dark);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 
 [data-theme="dark"] .vandana-book-org-line {
@@ -8077,35 +8059,34 @@ img {
 
 .vandana-book-main-title {
   font-family: var(--book-font);
-  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
   font-weight: 800;
   color: var(--color-primary-dark);
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 [data-theme="dark"] .vandana-book-main-title {
   color: #F7EFE3;
 }
 
-/* Top Calm Book Toolbar */
+/* Spacious, Airy Book Toolbar (Zero Cramping) */
 .vandana-reader-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
   max-width: 1180px;
-  margin: 0 auto 1.35rem;
-  padding-bottom: 0.75rem;
+  margin: 0 auto 1.75rem;
+  padding: 0.45rem 0 0.95rem;
   border-bottom: 1px solid var(--color-border-light);
 }
 
-.vandana-toolbar-left,
-.vandana-toolbar-right {
+.vandana-toolbar-left {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 1.4rem;
   flex-wrap: wrap;
 }
 
@@ -8113,12 +8094,13 @@ img {
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 0.3rem 0.3rem;
+  padding: 0.45rem 0.35rem;
   font-family: var(--book-font);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--color-text-muted);
   transition: all var(--transition-fast);
+  white-space: nowrap;
 }
 
 .vandana-bar-tab:hover {
@@ -8134,44 +8116,28 @@ img {
   color: var(--color-gold-light);
 }
 
-.vandana-chapter-select {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 0.36rem 0.7rem;
-  font-family: var(--book-font);
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--color-text-main);
-  max-width: 255px;
-  outline: none;
-}
-
-.vandana-chapter-select:focus {
-  border-color: var(--color-gold);
-}
-
 /* Bilingual Pali-English / Devanagari Sutta Search Bar */
 .vandana-search-wrap {
   position: relative;
-  min-width: 245px;
-  max-width: 315px;
-  flex: 1 1 245px;
+  min-width: 280px;
+  max-width: 380px;
+  flex: 1 1 280px;
 }
 
 .vandana-search-box {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 0.34rem 0.65rem;
-  transition: border-color var(--transition-fast);
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .vandana-search-box:focus-within {
   border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(201, 106, 22, 0.1);
 }
 
 .vandana-search-icon {
@@ -8255,81 +8221,23 @@ img {
   color: var(--color-text-muted);
 }
 
-.vandana-size-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.vandana-size-link {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 0.15rem 0.3rem;
-  font-family: var(--book-font);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--color-text-muted);
-}
-
-.vandana-size-link.active {
-  color: var(--color-primary-dark);
-  border-bottom-color: var(--color-gold);
-}
-
-[data-theme="dark"] .vandana-size-link.active {
-  color: var(--color-gold-light);
-}
-
-.vandana-tool-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: transparent;
-  border: none;
-  padding: 0.25rem 0.35rem;
-  font-family: var(--book-font);
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--color-gold-dark);
-  transition: color var(--transition-fast);
-}
-
-.vandana-tool-link:hover,
-.vandana-tool-link.active {
-  color: var(--color-primary-dark);
-}
-
-[data-theme="dark"] .vandana-tool-link {
-  color: var(--color-gold-light);
-}
-
-/* =========================================================
-   A4 CLOSED HARDCOVER BOOK VIEW
-   ========================================================= */
-.a4-book-stage {
-  max-width: 1180px;
-  margin: 0 auto;
-  font-family: var(--book-font);
-}
-
 .a4-closed-cover-wrap {
   display: flex;
   justify-content: center;
-  padding: 0.5rem 0 1.25rem;
+  padding: 0.75rem 0 1.75rem;
 }
 
 .a4-hardcover-sheet {
   position: relative;
   width: 100%;
-  max-width: 470px;
-  min-height: 660px;
+  max-width: 485px;
+  min-height: 685px;
   aspect-ratio: 210 / 297;
   background: linear-gradient(155deg, #FFFDF8 0%, #FBF3E4 58%, #F4E6CE 100%);
   border: 2px solid #9B6B3B;
   border-left: 14px solid #5C3A21;
   border-radius: 4px 12px 12px 4px;
-  padding: 1.55rem 1.55rem 1.45rem 1.85rem;
+  padding: 1.85rem 1.85rem 1.75rem 2.15rem;
   box-shadow:
     12px 18px 38px rgba(74, 46, 27, 0.18),
     2px 4px 0 #E9D9C0,
@@ -8369,13 +8277,13 @@ img {
   z-index: 2;
   width: 100%;
   border: 1.5px solid rgba(201, 106, 22, 0.42);
-  padding: 1.25rem 1.15rem;
+  padding: 1.45rem 1.35rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   text-align: center;
-  gap: 0.75rem;
+  gap: 1.05rem;
 }
 
 .a4-cover-trust-top {
@@ -8578,7 +8486,7 @@ img {
 
 .a4-book-page {
   position: relative;
-  padding: 1.55rem 2.1rem 2.25rem;
+  padding: 1.95rem 2.35rem 2.45rem;
   display: flex;
   flex-direction: column;
   background: #FFFDF8;
@@ -8628,8 +8536,8 @@ img {
 
 .a4-chapter-banner {
   text-align: center;
-  margin-bottom: 1.05rem;
-  padding-bottom: 0.7rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--color-border-light);
 }
 
@@ -8719,7 +8627,7 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1.15rem;
   width: 100%;
   max-width: 96%;
   margin-inline: auto;
@@ -8730,7 +8638,7 @@ img {
 .a4-hindi-text {
   font-family: var(--book-font);
   font-size: var(--book-body-size);
-  line-height: 1.88;
+  line-height: 1.94;
   text-align: center;
 }
 
@@ -8898,10 +8806,10 @@ img {
 .a4-index-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  gap: 0.35rem;
   width: 100%;
 }
 
@@ -8909,16 +8817,17 @@ img {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.1rem;
+  gap: 0.22rem;
   width: 100%;
   background: transparent;
   border: none;
-  padding: 0.34rem 0.25rem;
-  border-radius: 5px;
+  border-bottom: 1px dashed rgba(139, 90, 43, 0.2);
+  padding: 0.5rem 0.5rem;
+  border-radius: 6px;
   text-align: left;
   font-family: var(--book-font);
   color: var(--color-text-main);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   transition: color var(--transition-fast), background var(--transition-fast);
 }
 
@@ -8930,16 +8839,18 @@ img {
 .a4-index-row-top {
   display: flex;
   align-items: baseline;
-  gap: 0.4rem;
+  justify-content: space-between;
+  gap: 0.75rem;
   width: 100%;
 }
 
 .a4-index-roman {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-gold-dark);
-  padding-left: 1.55rem;
+  padding-left: 1.6rem;
   text-align: left;
+  line-height: 1.4;
 }
 
 [data-theme="dark"] .a4-index-roman {
@@ -8948,14 +8859,8 @@ img {
 
 .a4-index-name {
   font-weight: 600;
-  flex-shrink: 0;
-  max-width: 74%;
-}
-
-.a4-index-dots {
   flex: 1;
-  border-bottom: 1.5px dotted rgba(139, 90, 43, 0.32);
-  margin: 0 0.25rem;
+  line-height: 1.4;
 }
 
 .a4-index-pg {
@@ -8963,6 +8868,7 @@ img {
   font-weight: 700;
   color: var(--color-gold-dark);
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 [data-theme="dark"] .a4-index-pg {
@@ -9092,9 +8998,24 @@ img {
 }
 
 @media (max-width: 600px) {
+  .vandana-reader-toolbar {
+    justify-content: center;
+    gap: 0.9rem;
+  }
+
+  .vandana-toolbar-left {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .vandana-search-wrap {
+    max-width: 100%;
+    width: 100%;
+  }
+
   .a4-hardcover-sheet {
     min-height: 540px;
-    padding: 1.1rem 1rem 1.1rem 1.35rem;
+    padding: 1.35rem 1.25rem 1.35rem 1.55rem;
   }
 
   .a4-bottom-pager {
