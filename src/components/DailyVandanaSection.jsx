@@ -71,6 +71,9 @@ const SUBHEADING_LINES = new Set([
   '४०. मङ्गल-आसिंसना',
   '४१. पुञ्जानुमोदनं',
   'क्षमा वन्दना —',
+  'अभ्यास गाथाएँ —',
+  '४०. मंगल-आशीष :',
+  '४१. पुण्य-अनुमोदन :',
 ]);
 
 function isBenedictionLine(line) {
@@ -98,59 +101,124 @@ function isSectionSubheading(line) {
   );
 }
 
-/**
- * Splits a line only on real sentence endings (`।`, `!`, `?`),
- * NEVER on phonetic syllable separators like `न । मो ।`.
- */
-function splitRealSentenceBreaks(line) {
-  // Never split pronunciation syllable breakdowns such as "न । मो ।", "स । म् । मा ।..."
-  if (/^\S{1,4}(\s+।\s+\S{1,4})+/u.test(line)) {
-    return [line];
-  }
-
-  // First split cleanly after verse numbers ॥१॥ or ॥
-  const afterDanda = line.replace(/(॥[\d०-९–—]*॥?)\s+(?=\S)/g, '$1\n');
-  const firstPass = afterDanda.split('\n');
-  const result = [];
-
-  for (const part of firstPass) {
-    let cursor = 0;
-    let current = '';
-    const tokens = part.split(/(\s+)/);
-
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i];
-      current += tok;
-      const trimmedTok = tok.trim();
-      // Break after single sentence-ending danda only if accumulated clause is >= 14 chars
-      if (
-        (trimmedTok.endsWith('।') || trimmedTok.endsWith('!') || trimmedTok.endsWith('?')) &&
-        trimmedTok.length > 1 &&
-        current.trim().length >= 14 &&
-        i < tokens.length - 1
-      ) {
-        result.push(current.trim());
-        current = '';
-        cursor = i;
-      }
-    }
-    if (current.trim()) {
-      result.push(current.trim());
-    } else if (cursor === 0 && part.trim()) {
-      result.push(part.trim());
-    }
-  }
-
-  return result;
+function isPhoneticSyllableLine(line) {
+  return /^\S{1,4}(\s+।\s+\S{1,4})+/u.test(line.trim());
 }
 
 /**
- * Splits long clause segments recursively at balanced comma/dash boundaries.
+ * Strips leading speaker/number prefixes when checking meaningful clause length
+ * so labels like "१३. आहार-पूजा : भन्ते!" never split after two words.
  */
-function splitLineAtBoundary(segment, minSideLen, delimiters) {
+function meaningfulClauseLength(text) {
+  const withoutLabel = text.replace(/^([^:\n]{1,42}:\s*)/, '').trim();
+  return withoutLabel.replace(/\s+/g, '').length;
+}
+
+/**
+ * Splits a single paragraph/verse line ONLY at true closing verse numbers (`॥१॥`)
+ * or completed sentence-ending dandas (`।`, `!`, `?`) OUTSIDE parentheses,
+ * while NEVER splitting leading `॥`, phonetic syllable lines (`न । मो ।`),
+ * or parenthetical source citations like `(खु.पा. 5.4-5)`.
+ */
+function splitRealSentenceBreaks(line) {
+  const trimmed = line.trim();
+  if (!trimmed) return [];
+  if (isPhoneticSyllableLine(trimmed)) return [trimmed];
+
+  const segments = [];
+  let buf = '';
+  let parenDepth = 0;
+
+  let i = 0;
+  while (i < trimmed.length) {
+    const ch = trimmed[i];
+    if (ch === '(') parenDepth++;
+    else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+
+    // 1. Closing double-danda + optional stanza number (॥, ॥१॥, ॥१२–१३॥, ॥”ति)
+    //    NEVER split an OPENING ॥ at start of buffer (e.g. "॥ नमो तस्स...")
+    if (ch === '।' && trimmed[i + 1] === '।' || ch === '॥') {
+      const restSlice = trimmed.slice(i);
+      const dblMatch = restSlice.match(/^(?:॥|।।)(?:[\d०-९–—]+(?:॥|।।))?(?:[”’'"ति]{1,3})?/u);
+      const token = dblMatch ? dblMatch[0] : ch;
+      buf += token;
+      i += token.length;
+
+      const isLeadingOpening = meaningfulClauseLength(buf) <= token.length + 1;
+      const afterRaw = trimmed.slice(i);
+      const afterTrim = afterRaw.trim();
+      const onlyShortTag = /^\([\d०-९]+\s*बार\)[.!?।॥]*$/u.test(afterTrim) || /^—[^\n]+$/.test(afterTrim);
+
+      if (!isLeadingOpening && parenDepth === 0 && afterTrim.length > 0 && !onlyShortTag) {
+        segments.push(buf.trim());
+        buf = '';
+        while (i < trimmed.length && /\s/.test(trimmed[i])) i++;
+      }
+      continue;
+    }
+
+    // 2. Single sentence-ending punctuation (।, !, ?) outside parentheses
+    if (parenDepth === 0 && (ch === '।' || ch === '!' || ch === '?')) {
+      const endMatch = trimmed.slice(i).match(/^[।!?]+[”’'"]*/u);
+      const punct = endMatch ? endMatch[0] : ch;
+      buf += punct;
+      i += punct.length;
+
+      const afterRaw = trimmed.slice(i);
+      const afterTrim = afterRaw.trim();
+      const clauseLen = meaningfulClauseLength(buf);
+      const onlyTrailingTag =
+        !afterTrim ||
+        /^[.\s…]+$/.test(afterTrim) ||
+        /^\([\d०-९]+\s*बार\)[.!?।॥]*$/u.test(afterTrim);
+
+      const minLen = ch === '।' ? 11 : 18;
+      if (
+        afterTrim.length > 0 &&
+        !onlyTrailingTag &&
+        !/^[।॥,.;:!?)—–-]/.test(afterTrim) &&
+        clauseLen >= minLen
+      ) {
+        segments.push(buf.trim());
+        buf = '';
+        while (i < trimmed.length && /\s/.test(trimmed[i])) i++;
+      }
+      continue;
+    }
+
+    buf += ch;
+    i++;
+  }
+
+  if (buf.trim()) segments.push(buf.trim());
+  return segments;
+}
+
+/**
+ * Splits unusually long lines ONLY outside parentheses `( ... )` and ONLY when both
+ * resulting halves are balanced, substantive clauses (preventing 2-word orphan breaks).
+ */
+function splitLongClauseSafely(segment, maxSingleLen, minSideLen, delimiters) {
   const clean = segment.trim();
   if (!clean) return [];
-  if (clean.length < minSideLen * 2 + 6) return [clean];
+  if (clean.length <= maxSingleLen) return [clean];
+
+  const parenIntervals = [];
+  let depth = 0;
+  let openStart = -1;
+  for (let i = 0; i < clean.length; i++) {
+    if (clean[i] === '(') {
+      if (depth === 0) openStart = i;
+      depth++;
+    } else if (clean[i] === ')') {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0 && openStart !== -1) {
+        parenIntervals.push([openStart, i]);
+        openStart = -1;
+      }
+    }
+  }
+  const insideParen = (pos) => parenIntervals.some(([s, e]) => pos > s && pos < e);
 
   const mid = Math.floor(clean.length / 2);
   let bestSplit = -1;
@@ -159,14 +227,19 @@ function splitLineAtBoundary(segment, minSideLen, delimiters) {
   for (const delim of delimiters) {
     let idx = clean.indexOf(delim);
     while (idx !== -1) {
-      const cutAt = idx + delim.length;
-      const leftPart = clean.slice(0, cutAt).trim();
-      const rightPart = clean.slice(cutAt).trim();
-      if (leftPart.length >= minSideLen && rightPart.length >= minSideLen) {
-        const dist = Math.abs(cutAt - mid);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestSplit = cutAt;
+      if (!insideParen(idx)) {
+        const cutAt = idx + delim.length;
+        const leftPart = clean.slice(0, cutAt).trim();
+        const rightPart = clean.slice(cutAt).trim();
+        if (
+          meaningfulClauseLength(leftPart) >= minSideLen &&
+          rightPart.replace(/\s+/g, '').length >= minSideLen
+        ) {
+          const dist = Math.abs(cutAt - mid);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestSplit = cutAt;
+          }
         }
       }
       idx = clean.indexOf(delim, idx + 1);
@@ -176,13 +249,13 @@ function splitLineAtBoundary(segment, minSideLen, delimiters) {
 
   if (bestSplit === -1) return [clean];
   return [
-    ...splitLineAtBoundary(clean.slice(0, bestSplit), minSideLen, delimiters),
-    ...splitLineAtBoundary(clean.slice(bestSplit), minSideLen, delimiters),
+    ...splitLongClauseSafely(clean.slice(0, bestSplit), maxSingleLen, minSideLen, delimiters),
+    ...splitLongClauseSafely(clean.slice(bestSplit), maxSingleLen, minSideLen, delimiters),
   ];
 }
 
 /**
- * Formats scripture blocks cleanly line-by-line centered without breaking syllables.
+ * Formats scripture blocks cleanly line-by-line centered without orphan words or split syllables.
  */
 function formatCenteredBookLines(lines, isPali) {
   const expanded = [];
@@ -191,8 +264,7 @@ function formatCenteredBookLines(lines, isPali) {
     const trimmed = rawLine.trim();
     if (!trimmed) return;
 
-    // Keep short phonetic breakdowns & alphabet rows untouched on their exact lines
-    if (/^\S{1,4}(\s+।\s+\S{1,4})+/u.test(trimmed) || /^[अ-हळअं\s—]+$/.test(trimmed)) {
+    if (isPhoneticSyllableLine(trimmed) || /^[अ-हळअं\s—]+$/.test(trimmed)) {
       expanded.push(trimmed);
       return;
     }
@@ -204,16 +276,102 @@ function formatCenteredBookLines(lines, isPali) {
       if (!seg) return;
 
       if (isPali) {
-        const subLines = splitLineAtBoundary(seg, 16, [', ', ' — ', '; ']);
+        const subLines = splitLongClauseSafely(seg, 60, 20, [', ', ' — ', '; ', ' - ']);
         expanded.push(...subLines);
       } else {
-        const subLines = splitLineAtBoundary(seg, 22, [' — ', '; ', ', ']);
+        const subLines = splitLongClauseSafely(seg, 96, 26, [' — ', '; ']);
         expanded.push(...subLines);
       }
     });
   });
 
   return expanded;
+}
+
+/**
+ * Renders Pali Varnamala & Syllable Pronunciation blocks as cleanly aligned centered cards
+ * so consonants, vargas, and phonetic breakdowns never look scattered or jagged.
+ */
+function renderSpecialPhoneticBlock(lines, bIdx) {
+  // 1. Vowels block: "स्वर —\nअ आ इ ई उ ऊ ए ओ"
+  if (lines[0] === 'स्वर —' && lines.length >= 2) {
+    const vowels = lines[1].trim().split(/\s+/);
+    return (
+      <div key={bIdx} className="book-varnamala-card">
+        <h4 className="book-subheading-line">स्वर (Vowels)</h4>
+        <div className="book-vowel-row">
+          {vowels.map((v, vi) => (
+            <span key={vi} className="book-letter-cell">{v}</span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Consonants grid: "व्यंजन —\nक ख ग घ ङ — कण्ठ्य..."
+  if (lines[0] === 'व्यंजन —' && lines.length >= 2) {
+    const vargaRows = [];
+    const extraRows = [];
+    lines.slice(1).forEach((ln) => {
+      if (ln.includes('—')) {
+        const [lettersPart, placePart] = ln.split('—').map((s) => s.trim());
+        vargaRows.push({ letters: lettersPart.split(/\s+/), place: placePart });
+      } else {
+        extraRows.push(ln.trim().split(/\s+/));
+      }
+    });
+
+    return (
+      <div key={bIdx} className="book-varnamala-card">
+        <h4 className="book-subheading-line">व्यंजन (Consonants)</h4>
+        <div className="book-varga-grid">
+          {vargaRows.map((row, ri) => (
+            <div key={ri} className="book-varga-row">
+              <span className="book-varga-letters">
+                {row.letters.map((ch, ci) => (
+                  <span key={ci} className="book-letter-cell">{ch}</span>
+                ))}
+              </span>
+              <span className="book-varga-dash">—</span>
+              <span className="book-varga-place">{row.place}</span>
+            </div>
+          ))}
+          {extraRows.length > 0 && (
+            <div className="book-extra-consonants">
+              {extraRows.map((rowLetters, eri) => (
+                <div key={eri} className="book-vowel-row">
+                  {rowLetters.map((ch, ci) => (
+                    <span key={ci} className="book-letter-cell">{ch}</span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // 3. Phonetic syllable pronunciation guide: "नमो तस्स..." + "न । मो ।..."
+  const hasSyllableRows = lines.some((l) => isPhoneticSyllableLine(l));
+  if (hasSyllableRows) {
+    const heading = !isPhoneticSyllableLine(lines[0]) ? lines[0] : null;
+    const sylLines = lines.slice(heading ? 1 : 0);
+    return (
+      <div key={bIdx} className="book-phonetic-block">
+        {heading && <h4 className="book-subheading-line">{heading}</h4>}
+        <div className="book-phonetic-card">
+          {sylLines.map((rowText, rIdx) => (
+            <span key={rIdx} className="book-phonetic-row">
+              {rowText}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 /**
@@ -228,6 +386,9 @@ function FormattedBookText({ text, className = '', isPali = false }) {
       {blocks.map((block, bIdx) => {
         const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
         if (lines.length === 0) return null;
+
+        const specialBlock = renderSpecialPhoneticBlock(lines, bIdx);
+        if (specialBlock) return specialBlock;
 
         if (lines.length === 1 && isBenedictionLine(lines[0])) {
           return (
