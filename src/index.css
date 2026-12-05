@@ -9301,93 +9301,163 @@ img {
 }
 
 /* =========================================================
-   DHAMMACHARYA, REGULAR ACTIVITIES & GALLERY PAGE
+   DHAMMACHARYA SANCTUARY, SYNCED ACTIVITIES & OPEN ALBUM GALLERY
    ========================================================= */
-.dhamma-page-band {
-  background: var(--color-bg);
+.dhamma-sanctuary-band {
+  padding-top: 4.35rem;
+  padding-bottom: 0;
 }
 
-.dhamma-page-intro {
-  padding: 2rem 0 1.75rem;
-  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
-  border-bottom: 1px solid var(--color-border-light);
+.dhamma-sanctuary-container {
+  position: relative;
+  z-index: 2;
 }
 
-.dhamma-intro-card {
-  max-width: 920px;
-  margin: 0 auto;
+.dhamma-sanctuary-head {
   text-align: center;
+  max-width: 860px;
+  margin: 0 auto 2rem;
 }
 
-.dhamma-page-title {
+.dhamma-sanctuary-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
   font-weight: 800;
   color: var(--color-primary-dark);
-  margin: 0.25rem 0 0.6rem;
+  margin: 0.25rem 0 0.55rem;
   line-height: 1.28;
 }
 
-[data-theme="dark"] .dhamma-page-title {
+[data-theme="dark"] .dhamma-sanctuary-title {
   color: #F7EFE3;
 }
 
-.dhamma-page-subtitle {
-  font-size: 1.02rem;
+.dhamma-sanctuary-subtitle {
+  font-size: 1rem;
   color: var(--color-text-muted);
   line-height: 1.7;
-  max-width: 780px;
-  margin: 0 auto 1.35rem;
+  margin: 0 auto 1.25rem;
+  max-width: 760px;
 }
 
 .dhamma-quick-nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .dhamma-jump-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.52rem 1.05rem;
+  gap: 0.42rem;
+  padding: 0.48rem 1.05rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-primary);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
 }
 
-.dhamma-jump-pill:hover {
+.dhamma-jump-pill:hover,
+.dhamma-jump-pill-accent {
   background: var(--color-gold);
   border-color: var(--color-gold);
   color: #FFFFFF;
-  transform: translateY(-2px);
 }
 
-.leader-top-badge-row {
-  margin-bottom: 0.65rem;
+.dhamma-jump-pill-accent:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
-.leader-level-pill {
-  display: inline-block;
-  font-size: 0.74rem;
+/* Framed Sanctuary Portrait Cards */
+.leaders-sanctuary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.45rem;
+  margin-bottom: 2.35rem;
+}
+
+.leader-sanctuary-card {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E6 100%);
+  border: 1.5px solid #E5D4B8;
+  border-radius: var(--radius-xl);
+  padding: 1.65rem 1.35rem 1.45rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+[data-theme="dark"] .leader-sanctuary-card {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.leader-sanctuary-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.leader-portrait-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.leader-arch-frame {
+  width: 122px;
+  height: 128px;
+  padding: 4px;
+  border-radius: 62px 62px 18px 18px;
+  background: linear-gradient(145deg, var(--color-gold), #7B4D2E);
+  box-shadow: 0 8px 20px rgba(92, 56, 32, 0.14);
+}
+
+.leader-arch-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 58px 58px 14px 14px;
+  object-fit: cover;
+  display: block;
+  background: var(--color-bg);
+}
+
+.leader-unit-badge {
+  margin-top: -11px;
+  position: relative;
+  z-index: 2;
+  font-size: 0.72rem;
   font-weight: 800;
-  color: var(--color-gold-dark);
-  background: var(--color-gold-soft);
-  border: 1px solid var(--color-border);
-  padding: 0.2rem 0.65rem;
+  color: #FFFFFF;
+  background: var(--color-primary);
+  border: 1.5px solid #FFFDF8;
+  padding: 0.16rem 0.72rem;
   border-radius: var(--radius-full);
 }
 
-[data-theme="dark"] .leader-level-pill {
-  color: var(--color-gold-light);
-  background: rgba(201, 106, 22, 0.16);
+[data-theme="dark"] .leader-unit-badge {
+  border-color: var(--color-surface);
+  color: #1B120C;
+  background: var(--color-gold-light);
+}
+
+.leader-sanctuary-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  width: 100%;
 }
 
 .leader-location-row {
@@ -9395,8 +9465,8 @@ img {
   align-items: center;
   gap: 0.35rem;
   color: var(--color-text-muted);
-  font-size: 0.86rem;
-  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
 }
 
 .leader-location-row svg {
@@ -9407,278 +9477,450 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--color-primary);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-full);
-  padding: 0.25rem 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-/* Dhammacharya Roles Charter */
-.dhamma-roles-wrap {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.dhamma-roles-head {
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto 1.45rem;
-}
-
-.dhamma-roles-head h3 {
-  font-family: var(--font-heading);
-  font-size: 1.42rem;
-  font-weight: 800;
-  color: var(--color-primary);
-  margin-bottom: 0.45rem;
-}
-
-.dhamma-roles-head p {
-  font-size: 0.96rem;
-  color: var(--color-text-muted);
-  line-height: 1.65;
-  margin: 0;
-}
-
-.dhamma-roles-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.15rem;
-  margin-bottom: 1.75rem;
-}
-
-.dhamma-role-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.1rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  border-radius: var(--radius-full);
+  padding: 0.24rem 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
-.dhamma-role-code {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: var(--color-gold-dark);
-  background: var(--color-gold-soft);
-  padding: 0.18rem 0.55rem;
-  border-radius: 6px;
+[data-theme="dark"] .leader-focus-chip {
+  background: var(--color-bg);
 }
 
-[data-theme="dark"] .dhamma-role-code {
-  color: var(--color-gold-light);
-  background: rgba(201, 106, 22, 0.16);
+/* Hairline 4-Role Strip + Grounded Join Ribbon */
+.dhamma-duties-strip-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
-.dhamma-role-card h4 {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1.38;
-  margin: 0;
+.dhamma-duties-grid {
+  border-bottom: 1px solid var(--color-border-light);
 }
 
-.dhamma-role-card p {
-  font-size: 0.89rem;
-  color: var(--color-text-main);
-  line-height: 1.62;
-  margin: 0;
-}
-
-/* Dhammacharya Join Banner */
-.dhamma-join-cta {
+.dhamma-apply-ribbon {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.25rem 0 2.25rem;
+  padding: 1.15rem 1.45rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-gold);
   border-radius: var(--radius-lg);
-  padding: 1.45rem 1.65rem;
   box-shadow: var(--shadow-sm);
 }
 
-.dhamma-join-kicker {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--color-gold-dark);
-  margin-bottom: 0.25rem;
+.dhamma-apply-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
 
-[data-theme="dark"] .dhamma-join-kicker {
-  color: var(--color-gold-light);
-}
-
-.dhamma-join-cta-text h3 {
+.dhamma-apply-copy strong {
   font-family: var(--font-heading);
-  font-size: 1.24rem;
-  font-weight: 700;
+  font-size: 1.06rem;
   color: var(--color-primary);
-  margin: 0 0 0.35rem;
 }
 
-.dhamma-join-cta-text p {
-  font-size: 0.94rem;
+.dhamma-apply-copy span {
+  font-size: 0.88rem;
   color: var(--color-text-muted);
-  line-height: 1.62;
-  margin: 0;
-  max-width: 680px;
 }
 
-.dhamma-join-cta-actions {
+.dhamma-apply-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  flex-shrink: 0;
+  gap: 0.65rem;
 }
 
-/* Regular Activities Section */
-.activities-section {
-  background: var(--color-bg);
-  padding: 2.5rem 0;
+/* Synced 6-Activity Sanctuary Stage (Matching Home & Pillars) */
+.activities-stage-section {
+  padding-top: 1.5rem;
 }
 
-.activities-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.35rem;
-}
-
-.activity-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.activity-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-gold);
-  box-shadow: var(--shadow-md);
-}
-
-.activity-thumb-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: var(--color-bg-alt);
-  overflow: hidden;
-}
-
-.activity-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform var(--transition-slow);
-}
-
-.activity-card:hover .activity-thumb-img {
-  transform: scale(1.04);
-}
-
-.activity-category-pill {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  background: rgba(63, 36, 19, 0.88);
-  color: #FFF7EB;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.25rem 0.68rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(255, 224, 178, 0.35);
-}
-
-.activity-card-body {
-  padding: 1.2rem 1.25rem 1.3rem;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.activity-meta-strip {
+.activity-stage-meta-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 0.85rem;
-  margin-bottom: 0.6rem;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
 }
 
-.activity-meta-tag {
+.activity-stage-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-}
-
-.activity-meta-tag svg {
-  color: var(--color-gold);
-  flex-shrink: 0;
-}
-
-.activity-card-title {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
+  gap: 0.35rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--color-primary);
-  margin: 0 0 0.45rem;
-  line-height: 1.38;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0.28rem 0.78rem;
 }
 
-.activity-card-desc {
-  font-size: 0.93rem;
-  color: var(--color-text-main);
-  line-height: 1.65;
-  margin: 0 0 1rem;
-  flex-grow: 1;
+.activity-stage-pill svg {
+  color: var(--color-gold);
 }
 
-.activity-card-footer {
-  padding-top: 0.75rem;
+.activity-stage-cta {
+  margin-top: 0.15rem;
+}
+
+.dhamma-stage-art-frame {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 8px;
+  background: #FFFDF8;
+  border: 1.5px solid #DFC9A6;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(74, 46, 27, 0.12);
+}
+
+[data-theme="dark"] .dhamma-stage-art-frame {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.dhamma-stage-art-img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 9px;
+}
+
+.activities-six-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
 }
 
-.activity-action-link {
+.activities-six-summary-grid .pillar-summary-cell {
+  border-right: 1px solid var(--color-border-light);
+}
+
+.activities-six-summary-grid .pillar-summary-cell:last-child {
+  border-right: none;
+}
+
+/* Annual Mahotsav Almanac Ledger */
+.events-almanac-band {
+  background: linear-gradient(180deg, #FDF9F0 0%, #F7EFE1 100%);
+  padding: 3rem 0;
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+[data-theme="dark"] .events-almanac-band {
+  background: var(--color-bg-alt);
+}
+
+.events-almanac-ledger {
+  max-width: 1020px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1.5px solid #DFC9A6;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .events-almanac-ledger {
+  border-color: var(--color-border);
+}
+
+.events-ledger-row {
+  display: grid;
+  grid-template-columns: 155px 1fr auto;
+  gap: 1.35rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px dashed var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+.events-ledger-row:last-child {
+  border-bottom: none;
+}
+
+.events-ledger-row:hover {
+  background: var(--color-surface-hover);
+}
+
+.events-ledger-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding-right: 1rem;
+  border-right: 1px solid var(--color-border-light);
+}
+
+.events-ledger-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.events-ledger-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   OPEN HERITAGE PHOTO BOOK ALBUM GALLERY (BOOK-MATCHED STYLE)
+   ========================================================= */
+.album-gallery-section {
+  background: linear-gradient(180deg, #FBF6EC 0%, #F6EDE0 100%);
+  padding: 3rem 0 3.75rem;
+}
+
+[data-theme="dark"] .album-gallery-section {
+  background: var(--color-bg);
+}
+
+.vandana-book-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.88rem;
+  font-family: var(--book-font);
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--color-gold-dark);
-  transition: color var(--transition-fast), gap var(--transition-fast);
+  margin-bottom: 0.35rem;
 }
 
-[data-theme="dark"] .activity-action-link {
+[data-theme="dark"] .vandana-book-kicker {
   color: var(--color-gold-light);
 }
 
-.activity-action-link:hover {
-  color: var(--color-primary);
-  gap: 0.6rem;
+.vandana-book-subtitle {
+  font-family: var(--book-font);
+  font-size: 0.98rem;
+  color: var(--color-text-muted);
+  max-width: 760px;
+  margin: 0.45rem auto 0;
+  line-height: 1.65;
 }
 
-/* Gallery Sanctuary Section */
-.gallery-sanctuary-section {
-  background: var(--color-bg);
-  padding: 2.75rem 0;
+.album-book-stage {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.album-cover-sheet {
+  cursor: pointer;
+}
+
+.album-cover-visual-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 340px;
+  margin: 0.25rem auto;
+}
+
+.album-cover-visual-pair img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1.5px solid #D3B282;
+  box-shadow: 0 4px 10px rgba(74, 46, 27, 0.14);
+}
+
+.album-pages-spread {
+  min-height: 555px;
+}
+
+.album-spread-page {
+  justify-content: space-between;
+  padding: 1.55rem 1.75rem 1.65rem;
+}
+
+.album-plate-frame-btn {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  cursor: zoom-in;
+  display: block;
+  margin: 0.2rem 0 0.85rem;
+}
+
+.album-plate-mat {
+  position: relative;
+  padding: 8px;
+  background: #FFFDF8;
+  border: 1.5px solid #D6BA8E;
+  outline: 1px solid rgba(155, 107, 59, 0.3);
+  outline-offset: -4px;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(74, 46, 27, 0.11);
+  overflow: hidden;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+[data-theme="dark"] .album-plate-mat {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.album-plate-frame-btn:hover .album-plate-mat {
+  transform: translateY(-2px);
+  border-color: var(--color-gold);
+}
+
+.album-plate-img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.album-plate-zoom-chip {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--book-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(63, 36, 19, 0.8);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.album-page-caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.album-page-title {
+  font-family: var(--book-font);
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  margin: 0 0 0.45rem;
+  line-height: 1.35;
+}
+
+[data-theme="dark"] .album-page-title {
+  color: #F7EFE3;
+}
+
+.album-page-rule {
+  width: 64px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin-bottom: 0.5rem;
+}
+
+.album-page-desc {
+  font-family: var(--book-font);
+  font-size: 0.92rem;
+  color: var(--color-text-main);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 94%;
+}
+
+/* Visual Chapter Thumbnail Strip Under the Album */
+.album-chapter-strip {
+  max-width: 1120px;
+  margin: 1.25rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.album-thumb-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.album-thumb-chip:hover {
+  border-color: var(--color-gold);
+}
+
+.album-thumb-chip.is-active {
+  border-color: var(--color-gold);
+  background: var(--color-gold-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .album-thumb-chip.is-active {
+  background: rgba(201, 106, 22, 0.18);
+}
+
+.album-thumb-mini {
+  width: 44px;
+  height: 32px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.album-thumb-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.album-thumb-num {
+  font-family: var(--book-font);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--color-gold-dark);
+}
+
+[data-theme="dark"] .album-thumb-num {
+  color: var(--color-gold-light);
+}
+
+.album-thumb-title {
+  font-family: var(--book-font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .gallery-main-tabs {
@@ -10159,49 +10401,82 @@ img {
   margin: 0;
 }
 
-@media (max-width: 980px) {
-  .dhamma-roles-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1120px) {
+  .activities-six-summary-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .activities-grid,
+  .activities-six-summary-grid .pillar-summary-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .activities-six-summary-grid .pillar-summary-cell:nth-child(-n+3) {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .album-chapter-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .leaders-sanctuary-grid,
   .gallery-photo-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .dhamma-join-cta {
-    flex-direction: column;
-    align-items: flex-start;
+  .events-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .events-ledger-date {
+    border-right: none;
+    border-bottom: 1px dashed var(--color-border);
+    padding-right: 0;
+    padding-bottom: 0.65rem;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .events-ledger-action {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 
 @media (max-width: 640px) {
-  .dhamma-roles-grid,
-  .activities-grid,
-  .gallery-photo-grid {
+  .leaders-sanctuary-grid,
+  .gallery-photo-grid,
+  .album-chapter-strip {
     grid-template-columns: 1fr;
   }
 
-  .dhamma-page-intro {
-    padding: 1.35rem 0 1.25rem;
+  .activities-six-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .activities-six-summary-grid .pillar-summary-cell {
+    border-right: 1px solid var(--color-border-light);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .activities-six-summary-grid .pillar-summary-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .dhamma-sanctuary-band {
+    padding-top: 3.1rem;
   }
 
   .dhamma-jump-pill {
-    font-size: 0.82rem;
-    padding: 0.44rem 0.85rem;
+    font-size: 0.81rem;
+    padding: 0.42rem 0.82rem;
   }
 
-  .event-card {
-    grid-template-columns: 1fr;
-  }
-
-  .event-date-column {
-    border-right: none;
-    border-bottom: 1px dashed var(--color-border);
-    padding-right: 0;
-    padding-bottom: 0.75rem;
-    flex-direction: row;
-    justify-content: space-between;
+  .album-spread-page {
+    padding: 1.15rem 1.05rem 1.35rem;
   }
 }
 
