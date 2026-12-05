@@ -9,6 +9,7 @@ import { DhammadhikariSection } from './components/DhammadhikariSection';
 import { FormsSection } from './components/FormsSection';
 import { DonationSection } from './components/DonationSection';
 import { EventsCalendarSection } from './components/EventsCalendarSection';
+import { GallerySection } from './components/GallerySection';
 import { DownloadsSection } from './components/DownloadsSection';
 import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
@@ -26,9 +27,10 @@ const HASH_TO_PAGE = {
   '#about': { page: 'pillars', section: null, label: '5 मुख्य स्तंभ व कार्य योजना' },
   '#roadmap': { page: 'pillars', section: null, label: '5 मुख्य स्तंभ व कार्य योजना' },
   '#vandana': { page: 'vandana', section: null, label: 'दैनिक बुद्ध वंदना' },
-  '#gallery': { page: 'vandana', section: null, label: 'दैनिक बुद्ध वंदना' },
   '#dhammadhikari': { page: 'dhammadhikari', section: null, label: 'धम्माचार्य एवं कार्यक्रम' },
+  '#activities': { page: 'dhammadhikari', section: 'activities', label: 'धम्माचार्य एवं कार्यक्रम' },
   '#events': { page: 'dhammadhikari', section: 'events', label: 'धम्माचार्य एवं कार्यक्रम' },
+  '#gallery': { page: 'dhammadhikari', section: 'gallery', label: 'धम्माचार्य एवं कार्यक्रम' },
   '#forms': { page: 'forms', section: null, label: 'ऑनलाइन आवेदन फॉर्म्स' },
   '#donate': { page: 'donate', section: null, label: 'सहयोग एवं दान' },
   '#contact': { page: 'contact', section: null, label: 'संपर्क, डाउनलोड एवं FAQs' },
@@ -161,11 +163,12 @@ export function App() {
           <DailyVandanaSection />
         )}
 
-        {/* PAGE 5: DHAMMACHARYA & UPCOMING EVENTS */}
+        {/* PAGE 5: DHAMMACHARYA, ACTIVITIES, EVENTS & GALLERY */}
         {route.page === 'dhammadhikari' && (
           <>
-            <DhammadhikariSection />
-            <EventsCalendarSection />
+            <DhammadhikariSection onNavigate={navigateTo} />
+            <EventsCalendarSection onNavigate={navigateTo} />
+            <GallerySection onNavigate={navigateTo} />
           </>
         )}
 

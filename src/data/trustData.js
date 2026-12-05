@@ -1,4 +1,21 @@
 // Central Data Store for RBJJT (राष्ट्रीय बौद्ध जन जागरण ट्रस्ट)
+import sarnathDhamekhImg from '../assets/sarnath-dhamekh-stupa.jpg';
+import sarnathMulagandhaImg from '../assets/sarnath-mulagandha.webp';
+import ashokaLionImg from '../assets/pilgrimage/ashoka-lion-capital.jpg';
+import chaukhandiImg from '../assets/pilgrimage/chaukhandi-stupa.jpg';
+import bodhgayaImg from '../assets/pilgrimage/bodhgaya-mahabodhi.jpg';
+import rajgirImg from '../assets/pilgrimage/rajgir-shanti-stupa.jpg';
+import kushinagarImg from '../assets/pilgrimage/kushinagar-parinirvana.jpg';
+import lumbiniImg from '../assets/pilgrimage/lumbini-mayadevi.jpg';
+import vaishaliImg from '../assets/pilgrimage/vaishali-kolhua.jpg';
+import shravastiImg from '../assets/pilgrimage/shravasti-jetavana.jpg';
+import shikshaPhotoImg from '../assets/pillars/1-shiksha.png';
+import dikshaPhotoImg from '../assets/pillars/2-diksha.png';
+import swasthyaPhotoImg from '../assets/pillars/3-swasthya.png';
+import sanskarPhotoImg from '../assets/pillars/4-sanskar.jpg';
+import surakshaPhotoImg from '../assets/pillars/5-suraksha.png';
+import buddhaMeditationImg from '../assets/buddha-bodhi-meditation.jpg';
+import rbjjtLogoImg from '../assets/rbjjt-logo-hd.jpg';
 
 export const TRUST_INFO = {
   nameHi: "राष्ट्रीय बौद्ध जन जागरण ट्रस्ट",
@@ -260,28 +277,64 @@ export const LEADERS = [
     name: "प्रदीप मौर्य",
     nameEn: "Pradeep Maurya",
     role: "जिला उपासक (District Upasak)",
+    level: "जनपद इकाई",
     area: "भदोही (Bhadohi, UP)",
+    focus: "दहेज-मुक्त विवाह संस्कार व जन-समरसता",
     phone: "+91 7800573040",
     photo: "https://rbjjt.com/wp-content/uploads/2026/03/WhatsApp-Image-2025-02-19-at-3.00.48-AM-650x650.jpeg",
-    bio: "भदोही जनपद में धम्म प्रचार, विवाह संस्कार और सामाजिक समरसता कार्यक्रमों के मुख्य समन्वयक।"
+    fallbackPhoto: rbjjtLogoImg,
+    bio: "भदोही जनपद में धम्म प्रचार, आदर्श बौद्ध विवाह संस्कार और सामाजिक समरसता कार्यक्रमों के मुख्य समन्वयक।"
   },
   {
     name: "संजय कुमार",
     nameEn: "Sanjay Kumar",
     role: "ब्लॉक उपासक (Block Upasak)",
+    level: "ब्लॉक इकाई",
     area: "ब्लॉक इकाई (Block Unit)",
+    focus: "युवा संगठन व विपश्यना ध्यान",
     phone: "+91 7398244210",
     photo: "https://rbjjt.com/wp-content/uploads/2026/07/6-Copy-650x650.png",
-    bio: "युवा संगठन, विपश्यना ध्यान शिविर और जन-जागरण अभियानों के कुशल मार्गदर्शक।"
+    fallbackPhoto: rbjjtLogoImg,
+    bio: "युवा संगठन, विपश्यना ध्यान शिविर और ग्राम-स्तरीय जन-जागरण अभियानों के कुशल मार्गदर्शक।"
   },
   {
     name: "संजय कुमार मौर्य",
     nameEn: "Sanjay Kumar Maurya",
     role: "जिला उपासक (District Upasak)",
+    level: "जनपद इकाई",
     area: "सोनभद्र (Sonebhadra, UP)",
+    focus: "धम्म केंद्र स्थापना व बाल शिक्षा",
     phone: "+91 7398244210",
     photo: "https://rbjjt.com/wp-content/uploads/2025/06/pexels-photo-1222271-1222271-scaled-150x150.jpg",
-    bio: "सोनभद्र क्षेत्र में धम्म केंद्रों की स्थापना व निःशुल्क बाल शिक्षा प्रकल्प के प्रमुख।"
+    fallbackPhoto: rbjjtLogoImg,
+    bio: "सोनभद्र क्षेत्र में धम्म केंद्रों की स्थापना व निःशुल्क बाल शिक्षा पाठशाला प्रकल्प के प्रमुख।"
+  }
+];
+
+export const DHAMMACHARYA_ROLES = [
+  {
+    id: "pathshala",
+    code: "दायित्व ०१",
+    title: "साप्ताहिक वंदना व बाल संस्कार पाठशाला",
+    desc: "प्रत्येक ग्राम व वार्ड में साप्ताहिक त्रिशरण-पंचशील वंदना, परित्राण पाठ और बच्चों को नैतिक शिक्षा व अध्ययन सामग्री का मार्गदर्शन।"
+  },
+  {
+    id: "sanskar",
+    code: "दायित्व ०२",
+    title: "दहेज-मुक्त आवाह-विवाह एवं बौद्ध संस्कार",
+    desc: "आडंबर व दहेज से मुक्त सादगीपूर्ण बौद्ध विवाह, नवजात नामकरण, 22 प्रतिज्ञा धम्म दीक्षा एवं मरणोपरांत शांति संस्कार का विधि-विधान।"
+  },
+  {
+    id: "jagarana",
+    code: "दायित्व ०३",
+    title: "नशामुक्ति, स्वास्थ्य व नारी सम्मान संवाद",
+    desc: "समाज को व्यसन-मुक्त बनाना, विपश्यना ध्यान शिविर आयोजित करना तथा महिलाओं व युवाओं को संवैधानिक व स्वावलंबी जीवन से जोड़ना।"
+  },
+  {
+    id: "samanvay",
+    code: "दायित्व ०४",
+    title: "ग्राम से केंद्रीय सारनाथ केंद्र समन्वय",
+    desc: "जिला, ब्लॉक व ग्राम उपासकों के बीच संवाद बनाए रखना तथा जरूरतमंद परिवारों तक ट्रस्ट की शिक्षा, स्वास्थ्य व सहायता योजनाएँ पहुँचाना।"
   }
 ];
 
@@ -290,82 +343,121 @@ export const GALLERY_ITEMS = [
     id: 1,
     title: "धमेख स्तूप (ऋषिपत्तन, सारनाथ)",
     category: "सारनाथ",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Dhamek_Stupa_Sarnath.jpg/1200px-Dhamek_Stupa_Sarnath.jpg",
-    fallbackImage: "https://rbjjt.com/wp-content/uploads/2026/01/1619887156_mulagandha_kuti_vihar.jpg.webp",
-    desc: "तथागत बुद्ध द्वारा प्रथम धर्मचक्र प्रवर्तन का ऐतिहासिक 143 फीट ऊँचा पावन स्तूप"
+    image: sarnathDhamekhImg,
+    fallbackImage: sarnathDhamekhImg,
+    desc: "तथागत बुद्ध द्वारा प्रथम धर्मचक्र प्रवर्तन का ऐतिहासिक 143 फीट ऊँचा पावन स्तूप, सारनाथ"
   },
   {
     id: 2,
     title: "सारनाथ मूलगंध कुटी विहार तीर्थ",
     category: "सारनाथ",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Mulagandha_Kuti_Vihara%2C_Sarnath.jpg/1200px-Mulagandha_Kuti_Vihara%2C_Sarnath.jpg",
-    fallbackImage: "https://rbjjt.com/wp-content/uploads/2026/01/1619887156_mulagandha_kuti_vihar.jpg.webp",
-    desc: "पवित्र ऋषिपत्तन सारनाथ में ध्यान साधना, पावन अवशेष दर्शन एवं धर्म चर्चा"
+    image: sarnathMulagandhaImg,
+    fallbackImage: sarnathDhamekhImg,
+    desc: "पवित्र ऋषिपत्तन सारनाथ में ध्यान साधना, पावन अवशेष दर्शन एवं धम्म चर्चा"
   },
   {
     id: 3,
     title: "सम्राट अशोक सिंह स्तम्भ (सारनाथ)",
     category: "सारनाथ",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Lion_Capital_of_Ashoka.jpg/800px-Lion_Capital_of_Ashoka.jpg",
-    fallbackImage: "https://rbjjt.com/wp-content/uploads/2026/01/1652464530_cdb65g4upihlrgv02knq6jy3taho_14_80_feet_buddha_statue_bodhgaya.webp",
-    desc: "सारनाथ में सम्राट अशोक महान द्वारा स्थापित चार सिंह व 24 तीलियों वाला धर्मचक्र"
+    image: ashokaLionImg,
+    fallbackImage: sarnathDhamekhImg,
+    desc: "सारनाथ में सम्राट अशोक महान द्वारा स्थापित चार सिंह व 24 तीलियों वाला पावन धर्मचक्र"
   },
   {
     id: 4,
     title: "चौखंडी स्तूप एवं मृगदाव (सारनाथ)",
     category: "सारनाथ",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Chaukhandi_Stupa_01.jpg/1200px-Chaukhandi_Stupa_01.jpg",
-    fallbackImage: "https://rbjjt.com/wp-content/uploads/2026/01/rajgir-banner3.webp",
+    image: chaukhandiImg,
+    fallbackImage: sarnathDhamekhImg,
     desc: "बोधगया से पधारने पर पंचवर्गीय भिक्षुओं से तथागत के प्रथम मिलन की पावन स्थली"
   },
   {
     id: 5,
-    title: "बौद्ध संस्कार एवं वैवाहिक रस्में",
+    title: "बौद्ध संस्कार एवं दहेज-मुक्त आवाह-विवाह",
     category: "संस्कार",
-    image: "https://rbjjt.com/wp-content/uploads/2026/08/Sacraments-संस्कार-of-RBJJT.jpeg",
-    desc: "दहेज-मुक्त सादगीपूर्ण आवाह-विवाह संस्कार व आशीर्वाद समारोह"
+    image: sanskarPhotoImg,
+    fallbackImage: sanskarPhotoImg,
+    desc: "ट्रस्ट के तत्वावधान में दहेज-मुक्त सादगीपूर्ण आवाह-विवाह संस्कार व आशीर्वाद समारोह"
   },
   {
     id: 6,
-    title: "दीक्षा एवं पंचशील शपथ",
+    title: "त्रिशरण, पंचशील एवं 22 प्रतिज्ञा दीक्षा",
     category: "दीक्षा",
-    image: "https://rbjjt.com/wp-content/uploads/2025/12/Initiation-दीक्षा.png",
-    desc: "सैकड़ों उपासकों द्वारा शील व सदाचार की पवित्र दीक्षा ग्रहण"
+    image: dikshaPhotoImg,
+    fallbackImage: dikshaPhotoImg,
+    desc: "सैकड़ों उपासक-उपासिकाओं द्वारा शील, मैत्री व सदाचार की पवित्र धम्म दीक्षा ग्रहण"
   },
   {
     id: 7,
-    title: "बोधगया महाबोधि बुद्ध प्रतिमा",
+    title: "बोधगया महाबोधि महाविहार तीर्थ",
     category: "विहार",
-    image: "https://rbjjt.com/wp-content/uploads/2026/01/1652464530_cdb65g4upihlrgv02knq6jy3taho_14_80_feet_buddha_statue_bodhgaya.webp",
-    desc: "बोधगया में आयोजित राष्ट्रीय बौद्ध जन जागरण सम्मेलन"
+    image: bodhgayaImg,
+    fallbackImage: bodhgayaImg,
+    desc: "संबोधि स्थली बोधगया में धम्म यात्रा व राष्ट्रीय बौद्ध जन जागरण सहभागिता"
   },
   {
     id: 8,
-    title: "बाल शिक्षा एवं प्रेरणा कार्यक्रम",
+    title: "निःशुल्क बाल शिक्षा एवं पाठ्य सामग्री सेवा",
     category: "शिक्षा",
-    image: "https://rbjjt.com/wp-content/uploads/2026/03/Education-–-शिक्षा​.png",
-    desc: "मेधावी व असहाय बच्चों को निःशुल्क पाठ्य सामग्री वितरण"
+    image: shikshaPhotoImg,
+    fallbackImage: shikshaPhotoImg,
+    desc: "जरूरतमंद व मेधावी विद्यार्थियों को पुस्तक, कॉपी व नैतिक शिक्षा मार्गदर्शन"
   },
   {
     id: 9,
-    title: "योग, विपश्यना एवं स्वास्थ्य शिविर",
+    title: "आनापानसति, विपश्यना एवं स्वास्थ्य शिविर",
     category: "स्वास्थ्य",
-    image: "https://rbjjt.com/wp-content/uploads/2026/03/Swasthy-Rbjjt.png",
-    desc: "प्राकृतिक चिकित्सा व मानसिक शांति हेतु सामूहिक साधना"
+    image: swasthyaPhotoImg,
+    fallbackImage: swasthyaPhotoImg,
+    desc: "प्राकृतिक स्वास्थ्य जागरूकता व मानसिक शांति हेतु सामूहिक ध्यान साधना"
   },
   {
     id: 10,
-    title: "आत्मसम्मान व नारी सुरक्षा जागरूकता",
+    title: "आत्मसम्मान, युवा एवं नारी सुरक्षा संवाद",
     category: "सुरक्षा",
-    image: "https://rbjjt.com/wp-content/uploads/2025/12/Security-सुरक्षा-e1768782364226.png",
-    desc: "युवाओं व बहनों के लिए आत्मविश्वास, संवैधानिक अधिकार व सुरक्षा कार्यशाला"
+    image: surakshaPhotoImg,
+    fallbackImage: surakshaPhotoImg,
+    desc: "युवाओं व बहनों के लिए आत्मविश्वास, संवैधानिक अधिकार व सामाजिक सुरक्षा कार्यशाला"
   },
   {
     id: 11,
-    title: "राजगीर शांति स्तूप यात्रा",
+    title: "राजगीर विश्व शांति स्तूप धम्म यात्रा",
     category: "विहार",
-    image: "https://rbjjt.com/wp-content/uploads/2026/01/rajgir-banner3.webp",
-    desc: "धम्म यात्रा एवं भिक्खु संघ का विशेष अभिनंदन"
+    image: rajgirImg,
+    fallbackImage: rajgirImg,
+    desc: "गृद्धकूट पर्वत व राजगीर शांति स्तूप धम्म यात्रा एवं भिक्खु संघ वंदना"
+  },
+  {
+    id: 12,
+    title: "कुशीनगर महापरिनिर्वाण तीर्थ वंदना",
+    category: "विहार",
+    image: kushinagarImg,
+    fallbackImage: kushinagarImg,
+    desc: "तथागत बुद्ध की महापरिनिर्वाण स्थली कुशीनगर में सामूहिक वंदना व धम्म संगोष्ठी"
+  },
+  {
+    id: 13,
+    title: "लुम्बिनी मायादेवी तीर्थ धम्म अभियान",
+    category: "विहार",
+    image: lumbiniImg,
+    fallbackImage: lumbiniImg,
+    desc: "बुद्ध जन्मस्थली लुम्बिनी में अंतरराष्ट्रीय मैत्री व करुणा सद्भावना यात्रा"
+  },
+  {
+    id: 14,
+    title: "वैशाली एवं श्रावस्ती धम्म प्रचार शिविर",
+    category: "दीक्षा",
+    image: vaishaliImg,
+    fallbackImage: shravastiImg,
+    desc: "ऐतिहासिक बौद्ध महातीर्थों पर उपासक सम्मेलन व स्थानीय इकाइयों का मार्गदर्शन"
+  },
+  {
+    id: 15,
+    title: "नियमित परित्राण पाठ व बोधिवृक्ष ध्यान सत्र",
+    category: "स्वास्थ्य",
+    image: buddhaMeditationImg,
+    fallbackImage: buddhaMeditationImg,
+    desc: "दैनिक बुद्ध वंदना, परित्राण पाठ अभ्यास एवं एकाग्र चित्त साधना कार्यक्रम"
   }
 ];
 
@@ -967,6 +1059,75 @@ export const DAILY_VANDANA_TEXTS = [
   }
 ];
 
+export const TRUST_ACTIVITIES = [
+  {
+    id: "bal-shiksha",
+    category: "शिक्षा प्रकल्प",
+    schedule: "प्रत्येक रविवार • प्रातः 09:00",
+    location: "ग्राम व जनपद पाठशाला केंद्र",
+    image: shikshaPhotoImg,
+    title: "निःशुल्क बाल शिक्षा व संस्कार पाठशाला",
+    desc: "आर्थिक रूप से कमजोर परिवारों के बच्चों को पुस्तक, कॉपी-स्टेशनरी सहयोग तथा तार्किक व नैतिक जीवन मूल्यों का नियमित प्रशिक्षण।",
+    ctaLabel: "शिक्षा प्रकल्प में सहयोग करें",
+    ctaHref: "#donate"
+  },
+  {
+    id: "vivah-sanskar",
+    category: "संस्कार प्रकल्प",
+    schedule: "वर्षभर पंजीकरण उपलब्ध",
+    location: "सारनाथ एवं प्रांतीय इकाइयाँ",
+    image: sanskarPhotoImg,
+    title: "दहेज-मुक्त आदर्श आवाह-विवाह एवं संस्कार",
+    desc: "खर्चीली कुरीतियों व दहेज प्रथा के विरुद्ध सादगीपूर्ण बौद्ध विवाह, नवजात नामकरण एवं शांति संस्कार का अधिकृत धम्म संचालन।",
+    ctaLabel: "विवाह बायोडाटा / पंजीकरण",
+    ctaHref: "#forms"
+  },
+  {
+    id: "dhamma-diksha",
+    category: "दीक्षा प्रकल्प",
+    schedule: "पूर्णिमा व विशेष अवसर",
+    location: "सारनाथ व क्षेत्रीय केंद्र",
+    image: dikshaPhotoImg,
+    title: "त्रिशरण, पंचशील व 22 प्रतिज्ञा दीक्षा अभियान",
+    desc: "अंधविश्वास व सामाजिक भेदभाव को मिटाकर समता, मैत्री एवं सद्भाव आधारित प्रबुद्ध जीवन मार्ग अपनाने हेतु सामूहिक दीक्षा कार्यक्रम।",
+    ctaLabel: "दीक्षा आवेदन फॉर्म भरें",
+    ctaHref: "#forms"
+  },
+  {
+    id: "vipassana-swasthya",
+    category: "स्वास्थ्य प्रकल्प",
+    schedule: "पूर्णिमा व अमावस्या (मासिक)",
+    location: "RBJJT साधना केंद्र, सारनाथ",
+    image: swasthyaPhotoImg,
+    title: "आनापानसति, विपश्यना ध्यान व स्वास्थ्य शिविर",
+    desc: "मानसिक तनाव, नशा मुक्ति और स्वस्थ जीवनशैली के लिए नियमित ध्यान साधना, योग सत्र व प्राथमिक स्वास्थ्य जागरूकता शिविर।",
+    ctaLabel: "साधना में सहभागिता",
+    ctaHref: "#forms"
+  },
+  {
+    id: "suraksha-samvad",
+    category: "सुरक्षा प्रकल्प",
+    schedule: "पाक्षिक जन-संवाद",
+    location: "ब्लॉक व शिक्षण परिसर",
+    image: surakshaPhotoImg,
+    title: "नारी सम्मान, युवा आत्मरक्षा व अधिकार संवाद",
+    desc: "छात्राओं, बहनों एवं युवाओं में आत्मविश्वास, संवैधानिक जागरूकता, कानूनी सुरक्षा व स्वावलंबन हेतु संवाद कार्यशालाएँ।",
+    ctaLabel: "धम्माचार्य से जुड़ें",
+    ctaHref: "#forms"
+  },
+  {
+    id: "sarnath-seva",
+    category: "तीर्थ व साहित्य सेवा",
+    schedule: "प्रतिदिन 06:00 AM – 08:00 PM",
+    location: "ऋषिपत्तन मार्ग, सारनाथ",
+    image: sarnathDhamekhImg,
+    title: "तीर्थयात्री सेवा व निःशुल्क ग्रंथ वितरण",
+    desc: "सारनाथ पधारने वाले श्रद्धालुओं का मार्गदर्शन, पेयजल व विश्राम सहायता तथा 'परित्राण पाठ' व 'बुद्ध कौन हैं?' साहित्य सेवा।",
+    ctaLabel: "दैनिक बुद्ध वंदना ग्रंथ पढ़ें",
+    ctaHref: "#vandana"
+  }
+];
+
 export const UPCOMING_EVENTS = [
   {
     id: 1,
@@ -1139,7 +1300,7 @@ export const DHAMMA_VIDEOS = [
     speaker: "राष्ट्रीय बौद्ध जन जागरण ट्रस्ट",
     duration: "पावन वृत्तचित्र (Film)",
     videoUrl: "https://rbjjt.com/wp-content/uploads/2025/12/Buddha-About-Us-Video-RBJJt.mp4",
-    poster: "https://rbjjt.com/wp-content/uploads/2026/01/1652464530_cdb65g4upihlrgv02knq6jy3taho_14_80_feet_buddha_statue_bodhgaya.webp",
+    poster: bodhgayaImg,
     desc: "ऋषिपत्तन सारनाथ से संचालित धम्म प्रचार, निःशुल्क बाल शिक्षा, दहेज-मुक्त संस्कार विवाह और सामाजिक समरसता की आधिकारिक वृत्तचित्र प्रस्तुति।"
   },
   {
@@ -1148,7 +1309,7 @@ export const DHAMMA_VIDEOS = [
     speaker: "RBJJT साधना केंद्र, सारनाथ",
     duration: "विपश्यना ध्यान साधना",
     videoUrl: "https://buddharashmi.in/wp-content/uploads/2024/05/webste-video-medium-bit.mp4",
-    poster: "https://buddharashmi.in/wp-content/uploads/2024/07/meditation_background_image-scaled.jpg",
+    poster: buddhaMeditationImg,
     desc: "मन को एकाग्र और शांत करने हेतु तथागत बुद्ध द्वारा उपदिष्ट आनापानसति एवं विपश्यना ध्यान की पावन प्रेरणा (RBJJT सारनाथ प्रस्तुति)।"
   }
 ];

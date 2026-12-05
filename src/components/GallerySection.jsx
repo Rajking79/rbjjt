@@ -1,233 +1,223 @@
-import React, { useState } from 'react';
-import { 
-  Sparkles, Video, BookOpen, Calendar, BookMarked, Sun
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Sparkles,
+  Video,
+  BookOpen,
+  Calendar,
+  BookMarked,
+  Sun,
+  Images,
+  ZoomIn,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight
 } from 'lucide-react';
-import { DHAMMA_VIDEOS, DHAMMA_DISCOURSES, BUDDHA_LITERATURE, UPOSATH_DAYS } from '../data/trustData';
+import {
+  GALLERY_ITEMS,
+  DHAMMA_VIDEOS,
+  DHAMMA_DISCOURSES,
+  BUDDHA_LITERATURE,
+  UPOSATH_DAYS
+} from '../data/trustData';
 
-export function GallerySection() {
-  const [activeMainTab, setActiveMainTab] = useState('discourses'); // 'discourses' | 'uposath' | 'videos'
+export function GallerySection({ onNavigate }) {
+  const [activeMainTab, setActiveMainTab] = useState('photos'); // 'photos' | 'videos' | 'uposath' | 'discourses'
+  const [selectedCategory, setSelectedCategory] = useState('सभी');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const categories = useMemo(() => {
+    const uniq = Array.from(new Set(GALLERY_ITEMS.map((item) => item.category)));
+    return ['सभी', ...uniq];
+  }, []);
+
+  const filteredPhotos = useMemo(() => {
+    if (selectedCategory === 'सभी') return GALLERY_ITEMS;
+    return GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory]);
+
+  // Keyboard support for Photo Lightbox
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKey = (e) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev + 1) % filteredPhotos.length);
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length);
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [lightboxIndex, filteredPhotos.length]);
+
+  const activeLightboxItem =
+    lightboxIndex !== null && filteredPhotos[lightboxIndex]
+      ? filteredPhotos[lightboxIndex]
+      : null;
+
+  const handleHashLink = (e, href) => {
+    if (href.startsWith('#') && onNavigate) {
+      e.preventDefault();
+      onNavigate(href);
+    }
+  };
 
   return (
-    <section id="gallery" className="section">
+    <section id="gallery" className="section gallery-sanctuary-section">
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
           <div className="badge-tag">
-            <Sparkles size={14} />
-            <span>धम्मदेशना, पावन साहित्य, उपोसथ व वीडियो</span>
+            <Images size={14} />
+            <span>फोटो गैलरी, वीडियो, उपोसथ एवं धम्मदेशना</span>
           </div>
-          <h2 className="section-title">धम्मदेशना, साहित्य एवं साधना केंद्र</h2>
+          <h2 className="section-title">ट्रस्ट की फोटो, वीडियो व धम्म गैलरी</h2>
           <div className="title-ornament">
             <span className="dharma-wheel">☸</span>
           </div>
           <p className="section-subtitle">
-            तथागत बुद्ध की पावन धम्मदेशना, त्रिपिटक साहित्य, मासिक उपोसथ शील कैलेंडर एवं ध्यान साधना वीडियो।
+            सारनाथ व प्रांतीय कार्यक्रमों के पावन दृश्य, ट्रस्ट के सेवा प्रकल्प, ध्यान साधना वीडियो, मासिक उपोसथ कैलेंडर व त्रिपिटक धम्मदेशना।
           </p>
         </div>
 
-        {/* 3 Clean Non-Overlapping Tabs */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          gap: '0.75rem',
-          flexWrap: 'wrap',
-          marginBottom: '2.25rem'
-        }}>
+        {/* 4 Clean Non-Overlapping Tabs */}
+        <div className="gallery-main-tabs" role="tablist" aria-label="गैलरी अनुभाग">
           <button
-            onClick={() => setActiveMainTab('discourses')}
-            className={`btn ${activeMainTab === 'discourses' ? 'btn-gold' : 'btn-outline'}`}
-            style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
+            type="button"
+            role="tab"
+            aria-selected={activeMainTab === 'photos'}
+            onClick={() => setActiveMainTab('photos')}
+            className={`btn ${activeMainTab === 'photos' ? 'btn-gold' : 'btn-outline'} gallery-tab-btn`}
           >
-            <BookOpen size={18} />
-            <span>धम्मदेशना व साहित्य (Discourses)</span>
+            <Images size={17} />
+            <span>फोटो गैलरी ({GALLERY_ITEMS.length})</span>
           </button>
 
           <button
-            onClick={() => setActiveMainTab('uposath')}
-            className={`btn ${activeMainTab === 'uposath' ? 'btn-gold' : 'btn-outline'}`}
-            style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
-          >
-            <Calendar size={18} />
-            <span>उपोसथ साधना कैलेंडर (Uposath)</span>
-          </button>
-
-          <button
+            type="button"
+            role="tab"
+            aria-selected={activeMainTab === 'videos'}
             onClick={() => setActiveMainTab('videos')}
-            className={`btn ${activeMainTab === 'videos' ? 'btn-gold' : 'btn-outline'}`}
-            style={{ borderRadius: '30px', padding: '0.65rem 1.4rem' }}
+            className={`btn ${activeMainTab === 'videos' ? 'btn-gold' : 'btn-outline'} gallery-tab-btn`}
           >
-            <Video size={18} />
-            <span>पावन वीडियो (Videos)</span>
+            <Video size={17} />
+            <span>पावन वीडियो ({DHAMMA_VIDEOS.length})</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeMainTab === 'uposath'}
+            onClick={() => setActiveMainTab('uposath')}
+            className={`btn ${activeMainTab === 'uposath' ? 'btn-gold' : 'btn-outline'} gallery-tab-btn`}
+          >
+            <Calendar size={17} />
+            <span>उपोसथ कैलेंडर</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeMainTab === 'discourses'}
+            onClick={() => setActiveMainTab('discourses')}
+            className={`btn ${activeMainTab === 'discourses' ? 'btn-gold' : 'btn-outline'} gallery-tab-btn`}
+          >
+            <BookOpen size={17} />
+            <span>धम्मदेशना व साहित्य</span>
           </button>
         </div>
 
-        {/* TAB 1: Video Gallery */}
-        {activeMainTab === 'videos' && (
+        {/* TAB 1: Photo Gallery with Category Filter & Lightbox */}
+        {activeMainTab === 'photos' && (
           <div className="animate-fade-in">
-            <div className="gallery-videos-grid">
-              {DHAMMA_VIDEOS.map((vid) => (
-                <div 
-                  key={vid.id}
-                  style={{
-                    background: 'var(--color-surface)',
-                    border: '1.5px solid var(--color-border)',
-                    borderRadius: 'var(--radius-xl)',
-                    overflow: 'hidden',
-                    boxShadow: 'var(--shadow-md)',
-                    transition: 'transform 0.3s ease, border-color 0.3s ease'
-                  }}
-                  className="video-showcase-card"
+            <div className="gallery-filters" role="group" aria-label="गैलरी श्रेणी फ़िल्टर">
+              {categories.map((cat) => {
+                const count =
+                  cat === 'सभी'
+                    ? GALLERY_ITEMS.length
+                    : GALLERY_ITEMS.filter((item) => item.category === cat).length;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      setLightboxIndex(null);
+                    }}
+                    className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="gallery-photo-grid">
+              {filteredPhotos.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="gallery-photo-card"
                 >
-                  {/* Video Player */}
-                  <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000' }}>
-                    <video 
-                      src={vid.videoUrl}
-                      controls 
-                      poster={vid.poster}
-                      preload="metadata"
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    >
-                      आपका ब्राउज़र वीडियो को सपोर्ट नहीं करता।
-                    </video>
+                  <div className="gallery-photo-media">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      onError={(e) => {
+                        if (item.fallbackImage && e.target.src !== item.fallbackImage) {
+                          e.target.onerror = null;
+                          e.target.src = item.fallbackImage;
+                        }
+                      }}
+                    />
+                    <span className="gallery-zoom-badge" aria-hidden="true">
+                      <ZoomIn size={15} />
+                    </span>
                   </div>
 
-                  {/* Video Details */}
-                  <div style={{ padding: '1.4rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
-                      <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-gold-dark)', background: 'rgba(217,119,6,0.1)', padding: '2px 8px', borderRadius: '10px' }}>
-                        {vid.speaker}
-                      </span>
-                      <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
-                        ⏱ {vid.duration}
-                      </span>
-                    </div>
-
-                    <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.26rem', color: 'var(--color-primary)', marginBottom: '0.55rem' }}>
-                      {vid.title}
-                    </h4>
-
-                    <p style={{ fontSize: '0.98rem', color: 'var(--color-text-main)', lineHeight: 1.72, margin: 0 }}>
-                      {vid.desc}
-                    </p>
+                  <div className="gallery-photo-caption">
+                    <span className="gallery-cat-tag">{item.category}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.desc}</p>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* TAB 2: Dhammadesana & Sacred Discourses */}
-        {activeMainTab === 'discourses' && (
+        {/* TAB 2: Video Gallery */}
+        {activeMainTab === 'videos' && (
           <div className="animate-fade-in">
-            {/* Sutta Gathas */}
-            <div className="gallery-discourses-grid">
-              {DHAMMA_DISCOURSES.map((disc) => (
-                <div 
-                  key={disc.id}
-                  style={{
-                    background: 'var(--color-surface)',
-                    border: '1.5px solid var(--color-border)',
-                    borderRadius: 'var(--radius-xl)',
-                    padding: '1.75rem 1.5rem',
-                    boxShadow: 'var(--shadow-sm)',
-                    position: 'relative',
-                    overflow: 'hidden'
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
-                    <span style={{
-                      background: 'linear-gradient(135deg, var(--color-primary), var(--color-gold))',
-                      color: '#FFF',
-                      fontSize: '0.78rem',
-                      fontWeight: 700,
-                      padding: '3px 10px',
-                      borderRadius: '12px'
-                    }}>
-                      ☸ {disc.theme}
-                    </span>
-                    <span style={{ fontSize: '0.84rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
-                      {disc.source}
-                    </span>
+            <div className="gallery-videos-grid">
+              {DHAMMA_VIDEOS.map((vid) => (
+                <article key={vid.id} className="video-showcase-card gallery-video-card">
+                  <div className="gallery-video-player-wrap">
+                    <video
+                      src={vid.videoUrl}
+                      controls
+                      poster={vid.poster}
+                      preload="metadata"
+                    >
+                      आपका ब्राउज़र वीडियो को सपोर्ट नहीं करता।
+                    </video>
                   </div>
 
-                  <h4 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.28rem', color: 'var(--color-primary)', marginBottom: '0.85rem' }}>
-                    {disc.sutta}
-                  </h4>
+                  <div className="gallery-video-body">
+                    <div className="gallery-video-meta">
+                      <span className="gallery-speaker-pill">{vid.speaker}</span>
+                      <span className="gallery-duration-tag">⏱ {vid.duration}</span>
+                    </div>
 
-                  {/* Pali Gatha */}
-                  <div style={{
-                    background: 'linear-gradient(135deg, rgba(109, 66, 38, 0.05), rgba(212, 117, 26, 0.09))',
-                    borderLeft: '3.5px solid var(--color-gold)',
-                    borderRadius: '0 var(--radius-md) var(--radius-md) 0',
-                    padding: '0.95rem 1.15rem',
-                    marginBottom: '1.1rem',
-                    color: 'var(--color-primary)',
-                    fontWeight: 600,
-                    fontSize: '1.12rem',
-                    fontStyle: 'normal',
-                    lineHeight: 1.75
-                  }}>
-                    {disc.pali}
+                    <h3 className="gallery-video-title">{vid.title}</h3>
+                    <p className="gallery-video-desc">{vid.desc}</p>
                   </div>
-
-                  {/* Hindi Meaning */}
-                  <div>
-                    <strong style={{ fontSize: '0.9rem', color: 'var(--color-gold-dark)', display: 'block', marginBottom: '0.35rem' }}>
-                      📖 पावन हिंदी भावार्थ:
-                    </strong>
-                    <p style={{ color: 'var(--color-text-main)', fontSize: '1.05rem', lineHeight: 1.82, margin: 0 }}>
-                      {disc.meaning}
-                    </p>
-                  </div>
-                </div>
+                </article>
               ))}
-            </div>
-
-            {/* Buddha Kaun Hain Literature Feature */}
-            <div className="gallery-literature-card" style={{ marginBottom: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <BookMarked size={22} color="var(--color-gold)" />
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--color-gold-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  {BUDDHA_LITERATURE.badge}
-                </span>
-              </div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.52rem', color: 'var(--color-primary)', marginBottom: '0.6rem' }}>
-                {BUDDHA_LITERATURE.title}
-              </h3>
-              <p style={{ color: 'var(--color-text-main)', fontSize: '1.06rem', lineHeight: 1.8, marginBottom: '1.5rem', maxWidth: '880px' }}>
-                {BUDDHA_LITERATURE.desc}
-              </p>
-
-              <div className="gallery-literature-grid">
-                {BUDDHA_LITERATURE.volumes.map((item, idx) => (
-                  <div key={idx} style={{
-                    background: 'var(--color-surface)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-lg)',
-                    padding: '1.35rem',
-                    boxShadow: 'var(--shadow-sm)'
-                  }}>
-                    <span style={{
-                      display: 'inline-block',
-                      background: 'var(--color-gold-soft)',
-                      color: 'var(--color-gold-dark)',
-                      fontWeight: 700,
-                      fontSize: '0.82rem',
-                      padding: '3px 10px',
-                      borderRadius: '8px',
-                      marginBottom: '0.55rem'
-                    }}>
-                      {item.vol}
-                    </span>
-                    <h5 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.14rem', color: 'var(--color-primary)', marginBottom: '0.45rem' }}>
-                      {item.title}
-                    </h5>
-                    <p style={{ color: 'var(--color-text-main)', fontSize: '0.96rem', lineHeight: 1.72, margin: 0 }}>
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         )}
@@ -236,47 +226,165 @@ export function GallerySection() {
         {activeMainTab === 'uposath' && (
           <div className="animate-fade-in">
             <div className="gallery-uposath-card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                <Calendar size={22} color="var(--color-gold)" />
-                <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--color-gold-dark)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  मासिक उपोसथ दिवस एवं अष्टांग शील साधना
-                </span>
+              <div className="gallery-subhead-kicker">
+                <Calendar size={20} />
+                <span>मासिक उपोसथ दिवस एवं अष्टांग शील साधना</span>
               </div>
-              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.48rem', color: 'var(--color-primary)', marginBottom: '0.45rem' }}>
+              <h3 className="gallery-subhead-title">
                 उपोसथ साधना कैलेंडर (RBJJT Sarnath)
               </h3>
-              <p style={{ color: 'var(--color-text-main)', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>
+              <p className="gallery-subhead-desc">
                 तथागत बुद्ध के धम्म मार्ग पर चलने वाले प्रत्येक उपासक व उपासिका के लिए माह के चार पावन दिन उपोसथ शील धारण करना परम कल्याणकारी माना गया है:
               </p>
 
               <div className="gallery-uposath-grid">
                 {UPOSATH_DAYS.map((uposath, idx) => (
-                  <div key={idx} style={{
-                    background: 'var(--color-bg)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-lg)',
-                    padding: '1.35rem',
-                    position: 'relative'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                  <div key={idx} className="gallery-uposath-item">
+                    <div className="gallery-uposath-item-head">
                       <Sun size={16} color="var(--color-gold)" />
-                      <h5 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.12rem', color: 'var(--color-primary)', margin: 0 }}>
-                        {uposath.phase}
-                      </h5>
+                      <h4>{uposath.phase}</h4>
                     </div>
-                    <span style={{ fontSize: '0.85rem', color: 'var(--color-gold-dark)', fontWeight: 600, display: 'block', marginBottom: '0.55rem' }}>
+                    <span className="gallery-uposath-tithi">
                       {uposath.tithi} • {uposath.rule}
                     </span>
-                    <p style={{ color: 'var(--color-text-main)', fontSize: '0.96rem', lineHeight: 1.7, margin: 0 }}>
-                      {uposath.benefit}
-                    </p>
+                    <p>{uposath.benefit}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
         )}
+
+        {/* TAB 4: Dhammadesana & Sacred Discourses */}
+        {activeMainTab === 'discourses' && (
+          <div className="animate-fade-in">
+            <div className="gallery-discourses-grid">
+              {DHAMMA_DISCOURSES.map((disc) => (
+                <article key={disc.id} className="gallery-discourse-card">
+                  <div className="gallery-discourse-head">
+                    <span className="gallery-theme-pill">☸ {disc.theme}</span>
+                    <span className="gallery-source-tag">{disc.source}</span>
+                  </div>
+
+                  <h3 className="gallery-discourse-title">{disc.sutta}</h3>
+                  <div className="gallery-pali-quote">{disc.pali}</div>
+
+                  <div>
+                    <strong className="gallery-meaning-label">📖 पावन हिंदी भावार्थ:</strong>
+                    <p className="gallery-meaning-text">{disc.meaning}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="gallery-literature-card" style={{ marginBottom: 0 }}>
+              <div className="gallery-subhead-kicker">
+                <BookMarked size={20} />
+                <span>{BUDDHA_LITERATURE.badge}</span>
+              </div>
+              <h3 className="gallery-subhead-title">{BUDDHA_LITERATURE.title}</h3>
+              <p className="gallery-subhead-desc">{BUDDHA_LITERATURE.desc}</p>
+
+              <div className="gallery-literature-grid">
+                {BUDDHA_LITERATURE.volumes.map((item, idx) => (
+                  <div key={idx} className="gallery-volume-card">
+                    <span className="gallery-vol-badge">{item.vol}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="gallery-book-cta-row">
+                <a
+                  href="#vandana"
+                  onClick={(e) => handleHashLink(e, '#vandana')}
+                  className="btn btn-gold"
+                >
+                  <BookOpen size={16} />
+                  <span>दैनिक बुद्ध वंदना व परित्राण पाठ डिजिटल ग्रंथ पढ़ें</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Lightbox Modal for Enlarged Photo View */}
+      {activeLightboxItem && (
+        <div
+          className="gallery-lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxItem.title}
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="gallery-lightbox-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="gallery-lightbox-close"
+              onClick={() => setLightboxIndex(null)}
+              aria-label="बंद करें"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="gallery-lightbox-media">
+              {filteredPhotos.length > 1 && (
+                <button
+                  type="button"
+                  className="gallery-lightbox-nav gallery-lightbox-prev"
+                  onClick={() =>
+                    setLightboxIndex((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length)
+                  }
+                  aria-label="पिछला चित्र"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+              )}
+
+              <img
+                src={activeLightboxItem.image}
+                alt={activeLightboxItem.title}
+                onError={(e) => {
+                  if (activeLightboxItem.fallbackImage && e.target.src !== activeLightboxItem.fallbackImage) {
+                    e.target.onerror = null;
+                    e.target.src = activeLightboxItem.fallbackImage;
+                  }
+                }}
+              />
+
+              {filteredPhotos.length > 1 && (
+                <button
+                  type="button"
+                  className="gallery-lightbox-nav gallery-lightbox-next"
+                  onClick={() =>
+                    setLightboxIndex((prev) => (prev + 1) % filteredPhotos.length)
+                  }
+                  aria-label="अगला चित्र"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              )}
+            </div>
+
+            <div className="gallery-lightbox-footer">
+              <div className="gallery-lightbox-meta">
+                <span className="gallery-cat-tag">{activeLightboxItem.category}</span>
+                <span className="gallery-lightbox-counter">
+                  {lightboxIndex + 1} / {filteredPhotos.length}
+                </span>
+              </div>
+              <h3>{activeLightboxItem.title}</h3>
+              <p>{activeLightboxItem.desc}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
