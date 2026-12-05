@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import {
   Volume2, VolumeX, Copy, Check, ChevronLeft, ChevronRight,
-  BookOpen, Printer, RotateCcw
+  BookOpen, Printer, RotateCcw, Search, X
 } from 'lucide-react';
 import {
   PARITRANA_BOOK_META,
@@ -32,15 +32,25 @@ const BOOK_ARTWORK_MAP = {
 
 const SUBHEADING_LINES = new Set([
   'सरणागमन',
+  'पञ्चसील',
   'पञ्चसील शिक्षापद',
   'त्रिशरण भावार्थ',
   'पञ्चसील हिन्दी अनुवाद',
-  'दीप पूजा',
-  'सुगन्ध पूजा',
-  'पुष्प पूजा',
-  'जल, भोजन व औषध पूजा',
-  'देवता आराधना',
-  'रतन सुत्तं',
+  'पुप्फ-पूजा',
+  'धूप-पूजा',
+  'सुगन्धि-पूजा',
+  'पदीप-पूजा',
+  'चेतिय-वन्दना',
+  'महाबोधि-पूजा',
+  'आहार-पूजा',
+  'गिलान-पच्चय-पूजा',
+  '१. वन्दना',
+  '२. खमा-याचना',
+  '१. वन्दन',
+  '२. क्षमा याचना',
+  '४०. मङ्गल-आसिंसना',
+  '४१. पुञ्जानुमोदनं',
+  'क्षमा वन्दना —',
 ]);
 
 function isBenedictionLine(line) {
@@ -51,7 +61,7 @@ function isBenedictionLine(line) {
     trimmed.startsWith('‘एतेन सच्चेन सुवत्थि') ||
     trimmed.startsWith('इस सत्य') ||
     trimmed.startsWith('नमो तस्स भगवतो') ||
-    trimmed.startsWith('उन परम पूज्य') ||
+    trimmed.startsWith('॥ नमो तस्स भगवतो') ||
     trimmed.startsWith('सब्बे सत्ता भवन्तु सुखितत्ता') ||
     trimmed === '❖  ❖  ❖' ||
     trimmed === '❖ ❖ ❖' ||
@@ -63,7 +73,8 @@ function isSectionSubheading(line) {
   const trimmed = line.trim();
   return (
     SUBHEADING_LINES.has(trimmed) ||
-    (trimmed.startsWith('• ') && trimmed.endsWith(':-'))
+    (trimmed.startsWith('• ') && trimmed.endsWith(':-')) ||
+    /^[\d०-९]+\.\s/.test(trimmed) && trimmed.length < 48 && !trimmed.includes('।')
   );
 }
 
@@ -123,14 +134,30 @@ function FormattedBookText({ text, className = '' }) {
   );
 }
 
+function matchesChapterQuery(chapter, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const haystack = [
+    chapter.chapterNo,
+    chapter.title,
+    chapter.romanTitle,
+    chapter.subtitle,
+    chapter.categoryLabel,
+    chapter.searchKeywords || '',
+  ]
+    .join(' ')
+    .toLowerCase();
+  return q.split(/\s+/).every((word) => haystack.includes(word));
+}
+
 export function DailyVandanaSection() {
-  // Expand all 27 chapters across balanced A4 two-page spreads:
-  // Cover -> Preface & Mangalacharan -> Interactive TOC Index -> Paginated Chapters (01–27) -> Back Cover
+  // Expand all 42 chapters across balanced A4 two-page spreads:
+  // Cover -> Mangalacharan & Preface -> Bilingual Searchable TOC Index -> Paginated Chapters -> Back Cover
   const spreads = useMemo(() => {
     const items = [
       { id: 'cover', type: 'cover', label: 'पुस्तक आवरण (Cover)' },
       { id: 'preface', type: 'preface', label: 'मङ्गलाचरणं एवं ट्रस्ट प्राक्कथन' },
-      { id: 'index', type: 'index', label: 'पुस्तक अनुक्रमणिका (27 अध्याय)' },
+      { id: 'index', type: 'index', label: `पुस्तक अनुक्रमणिका (${PARITRANA_CHAPTERS.length} अध्याय)` },
     ];
 
     PARITRANA_CHAPTERS.forEach((ch) => {
@@ -155,18 +182,29 @@ export function DailyVandanaSection() {
 
   const [spreadIndex, setSpreadIndex] = useState(0);
   const [indexCategory, setIndexCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [textSize, setTextSize] = useState('md');
   const [copied, setCopied] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const bookStageRef = useRef(null);
+  const searchWrapRef = useRef(null);
 
   const currentSpread = spreads[spreadIndex] || spreads[0];
   const activeChapter = currentSpread.chapter || null;
 
+  const toolbarSearchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    return PARITRANA_CHAPTERS.filter((ch) => matchesChapterQuery(ch, searchQuery)).slice(0, 10);
+  }, [searchQuery]);
+
   const filteredIndexChapters = useMemo(() => {
-    if (indexCategory === 'all') return PARITRANA_CHAPTERS;
-    return PARITRANA_CHAPTERS.filter((ch) => ch.category === indexCategory);
-  }, [indexCategory]);
+    return PARITRANA_CHAPTERS.filter((ch) => {
+      const catMatch = indexCategory === 'all' || ch.category === indexCategory;
+      const qMatch = matchesChapterQuery(ch, searchQuery);
+      return catMatch && qMatch;
+    });
+  }, [indexCategory, searchQuery]);
 
   const halfIdx = Math.ceil(filteredIndexChapters.length / 2);
   const leftIndexList = filteredIndexChapters.slice(0, halfIdx);
@@ -175,6 +213,7 @@ export function DailyVandanaSection() {
   const goToSpread = (idx, scroll = true) => {
     const clamped = Math.max(0, Math.min(spreads.length - 1, idx));
     setSpreadIndex(clamped);
+    setSearchFocused(false);
     if (scroll && bookStageRef.current) {
       const top = bookStageRef.current.getBoundingClientRect().top + window.pageYOffset - 88;
       window.scrollTo({ top, behavior: 'smooth' });
@@ -185,8 +224,21 @@ export function DailyVandanaSection() {
     const found = spreads.findIndex(
       (sp) => sp.chapter && sp.chapter.id === chapterId && sp.spreadPartIndex === 0
     );
-    if (found >= 0) goToSpread(found, true);
+    if (found >= 0) {
+      goToSpread(found, true);
+      setSearchFocused(false);
+    }
   };
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
+        setSearchFocused(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   // Keyboard navigation when reading open book spreads
   useEffect(() => {
@@ -204,7 +256,10 @@ export function DailyVandanaSection() {
 
   const handleCopy = () => {
     if (!activeChapter) return;
-    const parts = [`${activeChapter.title} (${PARITRANA_BOOK_META.trustName} — ${PARITRANA_BOOK_META.title})`];
+    const parts = [
+      `${activeChapter.title} (${activeChapter.romanTitle})`,
+      `${PARITRANA_BOOK_META.trustName} — ${PARITRANA_BOOK_META.title}`,
+    ];
     activeChapter.spreads.forEach((sp) => {
       if (sp.spreadLabel) parts.push(`\n--- ${sp.spreadLabel} ---`);
       if (sp.leftText) parts.push(`\n[${sp.leftHeading || 'मूल पालि पाठ'}]\n${sp.leftText}`);
@@ -260,6 +315,9 @@ export function DailyVandanaSection() {
               {spreadTotalParts > 1 ? ` • भाग ${spreadPartIndex + 1}/${spreadTotalParts}` : ''}
             </span>
             <h2 className="a4-chapter-title">{chapter.title}</h2>
+            {chapter.romanTitle && (
+              <span className="a4-chapter-roman">{chapter.romanTitle}</span>
+            )}
             <p className="a4-chapter-sub">
               {isFirstPart ? chapter.subtitle : spreadData.spreadLabel}
             </p>
@@ -291,7 +349,7 @@ export function DailyVandanaSection() {
         {/* RIGHT A4 BOOK PAGE */}
         <div className="a4-book-page a4-page-right">
           <div className="a4-running-header">
-            <span>{chapter.title}</span>
+            <span>{chapter.romanTitle || chapter.title}</span>
             <span>{PARITRANA_BOOK_META.subtitle}</span>
           </div>
 
@@ -336,7 +394,7 @@ export function DailyVandanaSection() {
           </h1>
         </header>
 
-        {/* Quiet Top Book Reader Bar */}
+        {/* Calm Book Reader Toolbar with Bilingual English-Pali Search */}
         <div className="vandana-reader-toolbar no-print">
           <div className="vandana-toolbar-left">
             <button
@@ -358,7 +416,7 @@ export function DailyVandanaSection() {
               onClick={() => goToSpread(2, true)}
               className={`vandana-bar-tab ${spreadIndex === 2 ? 'active' : ''}`}
             >
-              अनुक्रमणिका (27)
+              अनुक्रमणिका ({PARITRANA_CHAPTERS.length})
             </button>
 
             <select
@@ -369,13 +427,64 @@ export function DailyVandanaSection() {
               className="vandana-chapter-select"
               aria-label="सीधे अध्याय चुनें"
             >
-              <option value="">सीधे अध्याय चुनें (01–27)...</option>
+              <option value="">अध्याय चुनें (01–{PARITRANA_CHAPTERS.length})...</option>
               {PARITRANA_CHAPTERS.map((ch) => (
                 <option key={ch.id} value={ch.id}>
-                  {ch.chapterNo}. {ch.title}
+                  {ch.chapterNo}. {ch.title} — {ch.romanTitle}
                 </option>
               ))}
             </select>
+
+            {/* English/Roman & Devanagari Live Search Box */}
+            <div ref={searchWrapRef} className="vandana-search-wrap">
+              <div className="vandana-search-box">
+                <Search size={15} className="vandana-search-icon" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onFocus={() => setSearchFocused(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSearchFocused(true);
+                  }}
+                  placeholder="खोजें / Search: Vandana, Mangala, Ratana..."
+                  className="vandana-search-input"
+                  aria-label="पालि या हिन्दी सूत्र खोजें"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="vandana-search-clear"
+                    aria-label="खोज साफ़ करें"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </div>
+
+              {searchFocused && searchQuery.trim() && (
+                <div className="vandana-search-results" role="listbox">
+                  {toolbarSearchResults.length > 0 ? (
+                    toolbarSearchResults.map((ch) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => handleJumpToChapter(ch.id)}
+                        className="vandana-search-result-btn"
+                      >
+                        <span className="vandana-search-res-hi">{ch.chapterNo}. {ch.title}</span>
+                        <span className="vandana-search-res-en">{ch.romanTitle}</span>
+                      </button>
+                    ))
+                  ) : (
+                    <div className="vandana-search-empty">
+                      कोई मिलान नहीं मिला — “Vandana”, “Mangala”, “Ratana”, “Metta”, “Panchsheel” खोजें
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="vandana-toolbar-right">
@@ -439,7 +548,7 @@ export function DailyVandanaSection() {
             MAIN INTERACTIVE A4 BOOK STAGE
            ========================================================= */}
         <div ref={bookStageRef} className={`a4-book-stage vandana-scale-${textSize}`}>
-          {/* VIEW A: CLOSED A4 TRUST HARDCOVER BOOK (OPENS ON CLICK) */}
+          {/* VIEW A: CLOSED A4 TRUST HARDCOVER BOOK */}
           {currentSpread.type === 'cover' && (
             <div className="a4-closed-cover-wrap">
               <div
@@ -463,21 +572,18 @@ export function DailyVandanaSection() {
                 <div className="a4-cover-spine-crease" aria-hidden="true"></div>
 
                 <div className="a4-cover-inner-frame">
-                  {/* Top Trust Branding */}
                   <div className="a4-cover-trust-top">
                     <img src={logoHD} alt="RBJJT Trust Emblem" className="a4-cover-logo" />
                     <span className="a4-cover-trust-name">{PARITRANA_BOOK_META.trustName}</span>
                     <span className="a4-cover-trust-reg">{PARITRANA_BOOK_META.trustBadge}</span>
                   </div>
 
-                  {/* Book Main Title & Subtitle */}
                   <div className="a4-cover-title-block">
                     <h2 className="a4-cover-book-title">{PARITRANA_BOOK_META.title}</h2>
                     <span className="a4-cover-book-sub">{PARITRANA_BOOK_META.subtitle}</span>
-                    <span className="a4-cover-book-note">{PARITRANA_BOOK_META.editionNote}</span>
+                    <span className="a4-cover-book-note">{PARITRANA_BOOK_META.romanSubtitle}</span>
                   </div>
 
-                  {/* Brand-New Exclusive Dharmachakra Cover Illustration */}
                   <div className="a4-cover-art-wrap">
                     <img
                       src={bookCoverCrestArt}
@@ -486,7 +592,6 @@ export function DailyVandanaSection() {
                     />
                   </div>
 
-                  {/* Open CTA & Publisher Blessings */}
                   <div className="a4-cover-bottom-block">
                     <span className="a4-cover-motto">“ नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स ”</span>
                     <span className="a4-open-book-cta">
@@ -502,7 +607,6 @@ export function DailyVandanaSection() {
           {/* VIEW B: OPENED TWO-PAGE A4 BOOK SPREAD */}
           {currentSpread.type !== 'cover' && (
             <div key={currentSpread.id} className="a4-open-spread-shell">
-              {/* Outer Side Turn Buttons (Desktop) */}
               <button
                 type="button"
                 onClick={() => goToSpread(spreadIndex - 1, true)}
@@ -537,7 +641,7 @@ export function DailyVandanaSection() {
                         </div>
 
                         <div className="a4-chapter-banner">
-                          <span className="a4-chapter-kicker">पुस्तक शुभारम्भ • वन्दना</span>
+                          <span className="a4-chapter-kicker">पुस्तक शुभारम्भ • Mangalacharanam &amp; Khama-Yachana</span>
                           <h2 className="a4-chapter-title">मङ्गलाचरणं एवं खमा-याचना</h2>
                           <p className="a4-chapter-sub">नमो तस्स भगवतो अरहतो सम्मासम्बुद्धस्स</p>
                         </div>
@@ -585,14 +689,14 @@ export function DailyVandanaSection() {
                           <FormattedBookText
                             text={`परम कारुणिक तथागत सम्यक् सम्बुद्ध के शील, समाधि और प्रज्ञा रूपी सद्धर्म का जन-जन तक प्रसार करने हेतु ${PARITRANA_BOOK_META.trustName} (${PARITRANA_BOOK_META.trustBadge}) द्वारा यह पावन सचित्र डिजिटल परित्राण एवं पालि-सुत्त संग्रह समर्पित है ।
 
-इस ग्रन्थ में नित्य वंदना, त्रिशरण, पंचशील, त्रिरत्न व सप्तबुद्ध वंदना, अष्ट पूजा तथा प्रमुख महापरित्राण सूत्रों को मूल पालि व सरल पद्य-बद्ध हिन्दी अर्थ के साथ एक ही स्पष्ट स्वरूप में संकलित किया गया है ।
+इस ग्रन्थ में नित्य वन्दना, त्रिशरण, पंचशील, अष्टशील, अष्ट बुद्ध पूजा, बुद्ध-धम्म-संघ वन्दना, नवगुण गाथा, जयमंगल अष्टगाथा तथा मङ्गल-रतन-करणीयमेत्त व महासमय आदि समस्त महापरित्राण सूत्रों के मूल पालि पाठ एवं सरल पद्य-बद्ध हिन्दी अर्थ संकलित हैं ।
 
-प्रातः एवं सायं परिवार सहित शुद्ध श्रद्धा, शांत चित्त और मैत्री भावना से इन पावन परित्राण सूत्रों का पाठ करने से मन के भय, चिंता और क्लेश दूर होते हैं तथा जीवन में सुख, शांति व सद्भाव का उदय होता है ।`}
+सभी पाठक देवनागरी तथा अंग्रेजी रोमन-पालि नामों (जैसे Vandana, Mangala Sutta, Ratana Sutta, Metta, Panchasila) द्वारा किसी भी सूत्र को सरलता से खोजकर पठन कर सकते हैं ।`}
                             className="a4-hindi-text"
                           />
 
                           <p className="book-benediction-line">
-                            “ भवतु सब्ब मंगलम् — सभी प्राणी सुखी हों ! ”
+                            “ भवतु सब्बमङ्गलं — सभी प्राणी सुखी हों ! ”
                           </p>
 
                           <div className="a4-page-art-slot a4-page-art-bottom">
@@ -612,7 +716,7 @@ export function DailyVandanaSection() {
                     </>
                   )}
 
-                  {/* SPREAD 2: CLICKABLE BOOK INDEX (27 CHAPTERS + CATEGORY FILTER) */}
+                  {/* SPREAD 2: CLICKABLE BILINGUAL INDEX (42 CHAPTERS WITH ENGLISH/ROMAN PALI TITLES) */}
                   {currentSpread.type === 'index' && (
                     <>
                       <div className="a4-book-page a4-page-left">
@@ -622,12 +726,11 @@ export function DailyVandanaSection() {
                         </div>
 
                         <div className="a4-chapter-banner">
-                          <span className="a4-chapter-kicker">संपूर्ण ग्रन्थ अनुक्रमणिका</span>
-                          <h2 className="a4-chapter-title">परित्राण एवं सुत्त अनुक्रमणिका</h2>
-                          <p className="a4-chapter-sub">किसी भी अध्याय पर क्लिक करके सीधे उस पृष्ठ को खोलें</p>
+                          <span className="a4-chapter-kicker">संपूर्ण ग्रन्थ अनुक्रमणिका • Bilingual Index</span>
+                          <h2 className="a4-chapter-title">परित्राण एवं पालि-सुत्त अनुक्रमणिका</h2>
+                          <p className="a4-chapter-sub">किसी भी अध्याय पर क्लिक करें या ऊपर खोजें (Search by English/Hindi)</p>
                         </div>
 
-                        {/* Index Category Filter Pills */}
                         <div className="a4-index-filter-row no-print">
                           {PARITRANA_CATEGORIES.map((cat) => (
                             <button
@@ -649,9 +752,14 @@ export function DailyVandanaSection() {
                                 onClick={() => handleJumpToChapter(ch.id)}
                                 className="a4-index-row-btn"
                               >
-                                <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
-                                <span className="a4-index-dots" aria-hidden="true"></span>
-                                <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
+                                <div className="a4-index-row-top">
+                                  <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
+                                  <span className="a4-index-dots" aria-hidden="true"></span>
+                                  <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
+                                </div>
+                                {ch.romanTitle && (
+                                  <span className="a4-index-roman">{ch.romanTitle}</span>
+                                )}
                               </button>
                             </li>
                           ))}
@@ -679,9 +787,9 @@ export function DailyVandanaSection() {
                         </div>
 
                         <div className="a4-chapter-banner">
-                          <span className="a4-chapter-kicker">महापरित्राण सुत्त, मंगल व समापन पाठ</span>
+                          <span className="a4-chapter-kicker">महापरित्राण सुत्त, जातक व समापन पाठ</span>
                           <h2 className="a4-chapter-title">प्रमुख सुत्त एवं मंगल पाठ</h2>
-                          <p className="a4-chapter-sub">अनेक पृष्ठों वाले सुत्त क्रमानुसार भागों में विभाजित हैं</p>
+                          <p className="a4-chapter-sub">अंग्रेजी नाम से भी खोजकर पठन किया जा सकता है</p>
                         </div>
 
                         <ul className="a4-index-list">
@@ -692,9 +800,14 @@ export function DailyVandanaSection() {
                                 onClick={() => handleJumpToChapter(ch.id)}
                                 className="a4-index-row-btn"
                               >
-                                <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
-                                <span className="a4-index-dots" aria-hidden="true"></span>
-                                <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
+                                <div className="a4-index-row-top">
+                                  <span className="a4-index-name">{ch.chapterNo}. {ch.title}</span>
+                                  <span className="a4-index-dots" aria-hidden="true"></span>
+                                  <span className="a4-index-pg">अध्याय {ch.chapterNo}</span>
+                                </div>
+                                {ch.romanTitle && (
+                                  <span className="a4-index-roman">{ch.romanTitle}</span>
+                                )}
                               </button>
                             </li>
                           ))}
@@ -716,7 +829,7 @@ export function DailyVandanaSection() {
                     </>
                   )}
 
-                  {/* SPREADS 3..N-1: PAGINATED CHAPTERS 01..27 */}
+                  {/* SPREADS 3..N-1: PAGINATED CHAPTERS 01..42 */}
                   {currentSpread.type === 'chapter' && currentSpread.chapter && (
                     renderChapterPages(
                       currentSpread,
@@ -749,7 +862,7 @@ export function DailyVandanaSection() {
                           <p className="book-benediction-line">
                             साधु ! साधु !! साधु !!!
                             <br />
-                            भवतु सब्ब मंगलम् — सबका मंगल हो !
+                            भवतु सब्बमङ्गलं — सबका मंगल हो !
                           </p>
 
                           <div className="a4-page-art-slot a4-page-art-bottom">

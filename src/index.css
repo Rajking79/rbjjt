@@ -8151,6 +8151,110 @@ img {
   border-color: var(--color-gold);
 }
 
+/* Bilingual Pali-English / Devanagari Sutta Search Bar */
+.vandana-search-wrap {
+  position: relative;
+  min-width: 245px;
+  max-width: 315px;
+  flex: 1 1 245px;
+}
+
+.vandana-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 0.34rem 0.65rem;
+  transition: border-color var(--transition-fast);
+}
+
+.vandana-search-box:focus-within {
+  border-color: var(--color-gold);
+}
+
+.vandana-search-icon {
+  color: var(--color-gold-dark);
+  flex-shrink: 0;
+}
+
+.vandana-search-input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-family: var(--book-font);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  outline: none;
+}
+
+.vandana-search-clear {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.vandana-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--color-surface);
+  border: 1px solid var(--color-gold);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 0.35rem;
+}
+
+.vandana-search-result-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.vandana-search-result-btn:hover {
+  background: var(--color-gold-soft);
+}
+
+.vandana-search-res-hi {
+  font-family: var(--book-font);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .vandana-search-res-hi {
+  color: #F7EFE3;
+}
+
+.vandana-search-res-en {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+}
+
+.vandana-search-empty {
+  padding: 0.7rem;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
 .vandana-size-links {
   display: inline-flex;
   align-items: center;
@@ -8561,6 +8665,20 @@ img {
   color: #F7EFE3;
 }
 
+.a4-chapter-roman {
+  display: block;
+  font-family: 'Plus Jakarta Sans', var(--book-font);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-gold-dark);
+  margin: 0 auto 0.25rem;
+  text-align: center;
+}
+
+[data-theme="dark"] .a4-chapter-roman {
+  color: var(--color-gold-light);
+}
+
 .a4-chapter-sub {
   font-family: var(--book-font);
   font-size: 0.86rem;
@@ -8789,21 +8907,43 @@ img {
 
 .a4-index-row-btn {
   display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.1rem;
   width: 100%;
   background: transparent;
   border: none;
-  padding: 0.32rem 0.2rem;
+  padding: 0.34rem 0.25rem;
+  border-radius: 5px;
   text-align: left;
   font-family: var(--book-font);
   color: var(--color-text-main);
-  font-size: 0.9rem;
-  transition: color var(--transition-fast);
+  font-size: 0.88rem;
+  transition: color var(--transition-fast), background var(--transition-fast);
 }
 
 .a4-index-row-btn:hover {
   color: var(--color-gold-dark);
+  background: rgba(201, 106, 22, 0.06);
+}
+
+.a4-index-row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.a4-index-roman {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  padding-left: 1.55rem;
+  text-align: left;
+}
+
+[data-theme="dark"] .a4-index-roman {
+  color: var(--color-gold-light);
 }
 
 .a4-index-name {
