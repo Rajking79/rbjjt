@@ -19,14 +19,35 @@ import bookSanghaArt from '../assets/book/book-sangha-bowl.png';
 import bookMettaArt from '../assets/book/book-metta-forest.png';
 import bookStupaArt from '../assets/book/book-stupa-moon-sun.png';
 
-const BOOK_ARTWORK_MAP = {
-  cover: { src: bookCoverCrestArt, caption: 'धर्मचक्र • शील, समाधि व प्रज्ञा', isSoft: false },
-  buddha: { src: bookDhyanaArt, caption: 'तथागत बुद्ध — ध्यान व बोधि आलोक', isSoft: false },
-  tipitaka: { src: bookTipitakaArt, caption: 'त्रिपिटक एवं सद्धर्म पाण्डुलिपि', isSoft: false },
-  puja: { src: bookPujaArt, caption: 'श्रद्धा प्रदीप, सुगन्ध व पुष्प पूजा', isSoft: false },
-  sangha: { src: bookSanghaArt, caption: 'आर्य महासंघ — शील व चीवर', isSoft: false },
-  metta: { src: bookMettaArt, caption: 'अहिंसा व सर्वजीव मैत्री उपवन', isSoft: true },
-  stupa: { src: bookStupaArt, caption: 'धम्म स्तूप, सूर्य व चन्द्र अभय रक्षण', isSoft: false },
+const BOOK_ARTWORK_PAIRS = {
+  cover: {
+    left: { src: bookDhyanaArt, caption: 'तथागत बुद्ध — बोधि मण्डल', isSoft: false },
+    right: { src: bookCoverCrestArt, caption: 'धर्मचक्र • शील, समाधि व प्रज्ञा', isSoft: false },
+  },
+  buddha: {
+    left: { src: bookTipitakaArt, caption: 'त्रिपिटक एवं सद्धर्म पाण्डुलिपि', isSoft: false },
+    right: { src: bookDhyanaArt, caption: 'तथागत बुद्ध — ध्यान व बोधि आलोक', isSoft: false },
+  },
+  tipitaka: {
+    left: { src: bookStupaArt, caption: 'पावन बौद्ध स्तूप व धर्मचक्र आलोक', isSoft: false },
+    right: { src: bookTipitakaArt, caption: 'त्रिपिटक एवं सद्धर्म पाण्डुलिपि', isSoft: false },
+  },
+  puja: {
+    left: { src: bookCoverCrestArt, caption: 'अशोक धर्मचक्र व कमल वन्दना', isSoft: false },
+    right: { src: bookPujaArt, caption: 'श्रद्धा प्रदीप, सुगन्ध व पुष्प पूजा', isSoft: false },
+  },
+  sangha: {
+    left: { src: bookDhyanaArt, caption: 'तथागत बुद्ध एवं आर्य संघ आलोक', isSoft: false },
+    right: { src: bookSanghaArt, caption: 'आर्य महासंघ — भिक्षापात्र व चीवर', isSoft: false },
+  },
+  metta: {
+    left: { src: bookSanghaArt, caption: 'शील, त्याग व मैत्री आचरण', isSoft: false },
+    right: { src: bookMettaArt, caption: 'अहिंसा व सर्वजीव मैत्री उपवन', isSoft: true },
+  },
+  stupa: {
+    left: { src: bookPujaArt, caption: 'मंगल प्रदीप व कमल अर्पण', isSoft: false },
+    right: { src: bookStupaArt, caption: 'धम्म स्तूप, सूर्य व चन्द्र अभय रक्षण', isSoft: false },
+  },
 };
 
 const SUBHEADING_LINES = new Set([
@@ -78,13 +99,58 @@ function isSectionSubheading(line) {
 }
 
 /**
- * Splits a segment recursively at balanced clause boundaries so every finished line
- * leads cleanly into the next centered line directly beneath it.
+ * Splits a line only on real sentence endings (`।`, `!`, `?`),
+ * NEVER on phonetic syllable separators like `न । मो ।`.
+ */
+function splitRealSentenceBreaks(line) {
+  // Never split pronunciation syllable breakdowns such as "न । मो ।", "स । म् । मा ।..."
+  if (/^\S{1,4}(\s+।\s+\S{1,4})+/u.test(line)) {
+    return [line];
+  }
+
+  // First split cleanly after verse numbers ॥१॥ or ॥
+  const afterDanda = line.replace(/(॥[\d०-९–—]*॥?)\s+(?=\S)/g, '$1\n');
+  const firstPass = afterDanda.split('\n');
+  const result = [];
+
+  for (const part of firstPass) {
+    let cursor = 0;
+    let current = '';
+    const tokens = part.split(/(\s+)/);
+
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
+      current += tok;
+      const trimmedTok = tok.trim();
+      // Break after single sentence-ending danda only if accumulated clause is >= 14 chars
+      if (
+        (trimmedTok.endsWith('।') || trimmedTok.endsWith('!') || trimmedTok.endsWith('?')) &&
+        trimmedTok.length > 1 &&
+        current.trim().length >= 14 &&
+        i < tokens.length - 1
+      ) {
+        result.push(current.trim());
+        current = '';
+        cursor = i;
+      }
+    }
+    if (current.trim()) {
+      result.push(current.trim());
+    } else if (cursor === 0 && part.trim()) {
+      result.push(part.trim());
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Splits long clause segments recursively at balanced comma/dash boundaries.
  */
 function splitLineAtBoundary(segment, minSideLen, delimiters) {
   const clean = segment.trim();
   if (!clean) return [];
-  if (clean.length < minSideLen * 2 + 4) return [clean];
+  if (clean.length < minSideLen * 2 + 6) return [clean];
 
   const mid = Math.floor(clean.length / 2);
   let bestSplit = -1;
@@ -116,8 +182,7 @@ function splitLineAtBoundary(segment, minSideLen, delimiters) {
 }
 
 /**
- * Converts a scripture stanza block into clean line-by-line centered lines
- * so sentences and padas finish neatly before moving directly underneath.
+ * Formats scripture blocks cleanly line-by-line centered without breaking syllables.
  */
 function formatCenteredBookLines(lines, isPali) {
   const expanded = [];
@@ -126,23 +191,23 @@ function formatCenteredBookLines(lines, isPali) {
     const trimmed = rawLine.trim();
     if (!trimmed) return;
 
-    // 1. Always start a new line cleanly after verse endings ॥...॥ or full stop ।
-    const sentenceChunks = trimmed
-      .replace(/([॥][\d०-९–—]*[॥][^\s]*)\s+(?=\S)/g, '$1\n')
-      .replace(/([।!?])\s+(?![॥(])/g, '$1\n')
-      .split('\n');
+    // Keep short phonetic breakdowns & alphabet rows untouched on their exact lines
+    if (/^\S{1,4}(\s+।\s+\S{1,4})+/u.test(trimmed) || /^[अ-हळअं\s—]+$/.test(trimmed)) {
+      expanded.push(trimmed);
+      return;
+    }
+
+    const sentenceChunks = splitRealSentenceBreaks(trimmed);
 
     sentenceChunks.forEach((chunk) => {
       const seg = chunk.trim();
       if (!seg) return;
 
       if (isPali) {
-        // Break Pali 4-pada verses cleanly at balanced commas or dashes
-        const subLines = splitLineAtBoundary(seg, 15, [', ', ' — ', '; ']);
+        const subLines = splitLineAtBoundary(seg, 16, [', ', ' — ', '; ']);
         expanded.push(...subLines);
       } else {
-        // Break longer Hindi clauses cleanly after dash, semicolon, or balanced comma
-        const subLines = splitLineAtBoundary(seg, 20, [' — ', '; ', ', ']);
+        const subLines = splitLineAtBoundary(seg, 22, [' — ', '; ', ', ']);
         expanded.push(...subLines);
       }
     });
@@ -316,13 +381,16 @@ export function DailyVandanaSection() {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  // Book Content Protection Loop: Block copy/save/print/devtools shortcuts & auto-blur on PrintScreen or window focus loss
+  // Book Content Protection Loop: Block copy/save/print/devtools/Win-key & blur on focus loss
   useEffect(() => {
+    let shieldTimer = null;
+
     const triggerShield = (msg, autoClearMs = 0) => {
+      if (shieldTimer) clearTimeout(shieldTimer);
       setShieldNotice(msg);
       setIsShieldBlurred(true);
       if (autoClearMs > 0) {
-        setTimeout(() => {
+        shieldTimer = setTimeout(() => {
           setIsShieldBlurred(false);
           setShieldNotice('');
         }, autoClearMs);
@@ -344,26 +412,28 @@ export function DailyVandanaSection() {
       const keyLower = (e.key || '').toLowerCase();
       const mod = e.ctrlKey || e.metaKey;
 
-      // PrintScreen / Snipping / Print / Save / Copy Deterrent
       if (
         e.key === 'PrintScreen' ||
         e.keyCode === 44 ||
+        e.key === 'Meta' ||
+        e.key === 'OS' ||
+        e.key === 'F12' ||
         (mod && ['c', 'x', 'p', 's', 'u'].includes(keyLower)) ||
-        (mod && e.shiftKey && ['s', 'i', 'c', 'j'].includes(keyLower))
+        ((e.ctrlKey || e.metaKey || e.shiftKey) && e.shiftKey && ['s', 'i', 'c', 'j'].includes(keyLower))
       ) {
         e.preventDefault();
-        if (navigator.clipboard && e.key === 'PrintScreen') {
+        if (navigator.clipboard && (e.key === 'PrintScreen' || e.keyCode === 44)) {
           try {
             navigator.clipboard.writeText('राष्ट्रीय बौद्ध जन जागरण ट्रस्ट — यह डिजिटल पुस्तक केवल वेबसाइट पर पढ़ने हेतु सुरक्षित है।');
           } catch (_) {}
         }
-        triggerShield('यह पवित्र डिजिटल ग्रन्थ केवल वेबसाइट पर ऑनलाइन पठन हेतु सुरक्षित है — कॉपी, प्रिंट व स्क्रीनशॉट निषिद्ध हैं।', 3000);
+        triggerShield('यह पवित्र डिजिटल ग्रन्थ केवल वेबसाइट पर ऑनलाइन पठन हेतु सुरक्षित है — कॉपी, प्रिंट व स्क्रीनशॉट निषिद्ध हैं।', 3500);
       }
     };
 
     const onKeyUp = (e) => {
-      if (e.key === 'PrintScreen' || e.keyCode === 44) {
-        triggerShield('स्क्रीनशॉट सुरक्षा सक्रिय — यह पुस्तक केवल वेबसाइट पर पढ़ने हेतु है।', 3000);
+      if (e.key === 'PrintScreen' || e.keyCode === 44 || e.key === 'Meta') {
+        triggerShield('स्क्रीनशॉट सुरक्षा सक्रिय — यह पुस्तक केवल वेबसाइट पर पढ़ने हेतु है।', 3500);
       }
     };
 
@@ -387,15 +457,16 @@ export function DailyVandanaSection() {
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('keydown', onKeyDown, true);
+    window.addEventListener('keyup', onKeyUp, true);
     window.addEventListener('blur', onWindowBlur);
     window.addEventListener('focus', onWindowFocus);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
+      if (shieldTimer) clearTimeout(shieldTimer);
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('keyup', onKeyUp, true);
       window.removeEventListener('blur', onWindowBlur);
       window.removeEventListener('focus', onWindowFocus);
       document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -409,21 +480,22 @@ export function DailyVandanaSection() {
 
   const renderPageWatermark = () => (
     <div className="a4-page-watermark-layer" aria-hidden="true">
-      <span>{PARITRANA_BOOK_META.trustName} • केवल वेबसाइट पर ऑनलाइन पठन हेतु</span>
-      <span>{PARITRANA_BOOK_META.title} • {PARITRANA_BOOK_META.trustBadge}</span>
-      <span>{PARITRANA_BOOK_META.trustName} • केवल वेबसाइट पर ऑनलाइन पठन हेतु</span>
+      <span>{PARITRANA_BOOK_META.trustName} • केवल वेबसाइट पर पठन हेतु</span>
+      <span>{PARITRANA_BOOK_META.title} • कॉपी व स्क्रीनशॉट निषिद्ध</span>
+      <span>{PARITRANA_BOOK_META.trustName} • {PARITRANA_BOOK_META.trustBadge}</span>
+      <span>{PARITRANA_BOOK_META.title} • केवल वेबसाइट पर पठन हेतु</span>
+      <span>{PARITRANA_BOOK_META.trustName} • कॉपी व स्क्रीनशॉट निषिद्ध</span>
     </div>
   );
 
   const renderChapterPages = (spread, pageNumLeft, pageNumRight) => {
     const { chapter, spreadData, spreadPartIndex, spreadTotalParts } = spread;
-    const art = BOOK_ARTWORK_MAP[chapter.artworkKey] || BOOK_ARTWORK_MAP.stupa;
+    const pair = BOOK_ARTWORK_PAIRS[chapter.artworkKey] || BOOK_ARTWORK_PAIRS.stupa;
     const isFirstPart = spreadPartIndex === 0;
-    const isLastPart = spreadPartIndex === spreadTotalParts - 1;
 
     return (
       <>
-        {/* LEFT A4 BOOK PAGE */}
+        {/* LEFT A4 BOOK PAGE (Filled with Left Illustration in Open Whitespace) */}
         <div className="a4-book-page a4-page-left">
           {renderPageWatermark()}
           <div className="a4-running-header">
@@ -449,16 +521,15 @@ export function DailyVandanaSection() {
             <h3 className="a4-col-label">{spreadData.leftHeading || 'मूल पालि पाठ'}</h3>
             <FormattedBookText text={spreadData.leftText} className="a4-pali-text" isPali={true} />
 
-            {isFirstPart && spreadTotalParts > 1 && (
-              <div className="a4-page-art-slot a4-page-art-bottom">
-                <img
-                  src={art.src}
-                  alt={art.caption}
-                  draggable={false}
-                  className={`a4-inline-art a4-inline-art-sm ${art.isSoft ? 'a4-art-soft-blend' : ''}`}
-                />
-              </div>
-            )}
+            <div className="a4-page-art-slot a4-page-art-bottom">
+              <img
+                src={pair.left.src}
+                alt={pair.left.caption}
+                draggable={false}
+                className={`a4-inline-art a4-inline-art-bal ${pair.left.isSoft ? 'a4-art-soft-blend' : ''}`}
+              />
+              <span className="a4-art-caption">{pair.left.caption}</span>
+            </div>
           </div>
 
           <div className="a4-page-footer">
@@ -469,7 +540,7 @@ export function DailyVandanaSection() {
         {/* CENTER BOOK SPINE */}
         <div className="a4-book-spine" aria-hidden="true"></div>
 
-        {/* RIGHT A4 BOOK PAGE */}
+        {/* RIGHT A4 BOOK PAGE (Filled with Right Illustration in Open Whitespace) */}
         <div className="a4-book-page a4-page-right">
           {renderPageWatermark()}
           <div className="a4-running-header">
@@ -485,17 +556,15 @@ export function DailyVandanaSection() {
           <div className="a4-page-body">
             <FormattedBookText text={spreadData.rightText} className="a4-hindi-text" isPali={false} />
 
-            {isLastPart && (
-              <div className="a4-page-art-slot a4-page-art-bottom">
-                <img
-                  src={art.src}
-                  alt={art.caption}
-                  draggable={false}
-                  className={`a4-inline-art ${art.isSoft ? 'a4-art-soft-blend' : ''}`}
-                />
-                <span className="a4-art-caption">{art.caption}</span>
-              </div>
-            )}
+            <div className="a4-page-art-slot a4-page-art-bottom">
+              <img
+                src={pair.right.src}
+                alt={pair.right.caption}
+                draggable={false}
+                className={`a4-inline-art a4-inline-art-bal ${pair.right.isSoft ? 'a4-art-soft-blend' : ''}`}
+              />
+              <span className="a4-art-caption">{pair.right.caption}</span>
+            </div>
           </div>
 
           <div className="a4-page-footer">
@@ -603,7 +672,7 @@ export function DailyVandanaSection() {
           </div>
         </div>
 
-        {/* Print-blocked message (shown ONLY if user tries to Print / Save PDF) */}
+        {/* Print-blocked message */}
         <div className="vandana-print-blocked-msg" aria-live="polite">
           <h2>{PARITRANA_BOOK_META.trustName}</h2>
           <p>
@@ -914,7 +983,7 @@ export function DailyVandanaSection() {
                             src={bookStupaArt}
                             alt="पावन बौद्ध स्तूप व सूर्य चन्द्र"
                             draggable={false}
-                            className="a4-inline-art"
+                            className="a4-inline-art a4-inline-art-bal"
                           />
                           <span className="a4-art-caption">सब्ब-कल्याण धम्म स्तूप</span>
                         </div>

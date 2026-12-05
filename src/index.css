@@ -8312,18 +8312,18 @@ img {
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: space-evenly;
   align-items: center;
   overflow: hidden;
-  opacity: 0.042;
+  opacity: 0.075;
 }
 
 .a4-page-watermark-layer span {
   font-family: var(--book-font);
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 800;
   color: #5C3A21;
-  transform: rotate(-18deg);
+  transform: rotate(-16deg);
   white-space: nowrap;
 }
 
@@ -8873,6 +8873,10 @@ img {
   width: auto;
   max-width: 84%;
   object-fit: contain;
+}
+
+.a4-inline-art-bal {
+  max-height: 175px;
 }
 
 .a4-inline-art-sm {
