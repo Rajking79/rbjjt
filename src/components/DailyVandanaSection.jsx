@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
 import {
-  Sparkles, Volume2, VolumeX, Copy, Check, BookOpen,
-  Heart, Sun, ChevronLeft, ChevronRight, Search, ChevronDown, ChevronUp
+  Volume2, VolumeX, Copy, Check, ChevronLeft, ChevronRight, Search
 } from 'lucide-react';
 import {
   PARITRANA_BOOK_META,
@@ -44,28 +43,28 @@ function isSectionSubheading(line) {
 }
 
 /**
- * Formats multi-paragraph Pali & Hindi scripture passages cleanly into stanzas,
- * bold section subheadings, and centered closing benedictions.
+ * Renders pure, borderless book passages on the clean background with
+ * crisp section headings, balanced stanza breaks, and understated benedictions.
  */
-function FormattedPassage({ text, className }) {
+function FormattedPassage({ text, className = '' }) {
   if (!text) return null;
   const blocks = text.split(/\n\n+/);
 
   return (
-    <div className={`${className} vandana-formatted-passage`}>
+    <div className={`vandana-formatted-passage ${className}`.trim()}>
       {blocks.map((block, bIdx) => {
         const lines = block.split('\n').map((l) => l.trimEnd());
         if (lines.length === 1 && isBenedictionLine(lines[0])) {
           return (
-            <div key={bIdx} className="vandana-verse-benediction">
+            <p key={bIdx} className="vandana-plain-benediction">
               {lines[0]}
-            </div>
+            </p>
           );
         }
 
         if (lines.length === 1 && isSectionSubheading(lines[0])) {
           return (
-            <h4 key={bIdx} className="vandana-sub-heading">
+            <h4 key={bIdx} className="vandana-plain-subheading">
               {lines[0].replace(/\s*:-\s*$/, '')}
             </h4>
           );
@@ -78,7 +77,7 @@ function FormattedPassage({ text, className }) {
         return (
           <div key={bIdx} className="vandana-stanza-block">
             {firstIsHeading && (
-              <h4 className="vandana-sub-heading">
+              <h4 className="vandana-plain-subheading">
                 {lines[0].replace(/\s*:-\s*$/, '')}
               </h4>
             )}
@@ -88,9 +87,9 @@ function FormattedPassage({ text, className }) {
               </p>
             )}
             {lastIsBenediction && (
-              <div className="vandana-verse-benediction">
+              <p className="vandana-plain-benediction">
                 {lines[lines.length - 1]}
-              </div>
+              </p>
             )}
           </div>
         );
@@ -107,7 +106,7 @@ export function DailyVandanaSection() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isTocExpanded, setIsTocExpanded] = useState(true);
   const [textSize, setTextSize] = useState('md'); // 'sm' | 'md' | 'lg'
-  const readerCardRef = useRef(null);
+  const readerRef = useRef(null);
 
   const categoryCounts = useMemo(() => {
     const counts = { all: PARITRANA_CHAPTERS.length, daily: 0, sutta: 0, blessing: 0 };
@@ -141,8 +140,8 @@ export function DailyVandanaSection() {
 
   const handleSelectChapter = (id, scrollToReader = false) => {
     setActiveVandana(id);
-    if (scrollToReader && readerCardRef.current) {
-      const top = readerCardRef.current.getBoundingClientRect().top + window.pageYOffset - 92;
+    if (scrollToReader && readerRef.current) {
+      const top = readerRef.current.getBoundingClientRect().top + window.pageYOffset - 92;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   };
@@ -204,26 +203,23 @@ export function DailyVandanaSection() {
   };
 
   return (
-    <section id="vandana" className="section daily-vandana-section">
+    <section id="vandana" className="vandana-editorial-page">
       <div className="container">
-        {/* Clean Serene Header */}
-        <div className="section-header vandana-section-header">
-          <div className="badge-tag animate-bounce-subtle">
-            <Sun size={14} />
-            <span>{PARITRANA_BOOK_META.title} • {PARITRANA_BOOK_META.subtitle}</span>
-          </div>
-          <h1 className="section-title">दैनिक बुद्ध वंदना एवं महापरित्राण पाठ</h1>
-          <div className="title-ornament">
-            <span className="dharma-wheel">☸</span>
-          </div>
-          <p className="section-subtitle">
-            प्रातः एवं सायं नित्य पाठ हेतु सरणागमन, पंचशील, त्रिरत्न वंदना, बुद्ध पूजा, संपूर्ण महापरित्राण सुत्त तथा क्षमा-वंदना विधि के २७ पावन अध्याय।
+        {/* Clean Text-Only Editorial Header (Zero Pill Badges or Shapes) */}
+        <header className="vandana-clean-header">
+          <span className="vandana-clean-kicker">
+            {PARITRANA_BOOK_META.title} • {PARITRANA_BOOK_META.subtitle}
+          </span>
+          <h1 className="vandana-clean-title">दैनिक बुद्ध वंदना एवं महापरित्राण पाठ</h1>
+          <span className="vandana-clean-rule" aria-hidden="true"></span>
+          <p className="vandana-clean-subtitle">
+            सरणागमन, पंचशील, त्रिरत्न वंदना, बुद्ध पूजा, संपूर्ण महापरित्राण सुत्त तथा क्षमा-वंदना विधि के २७ अध्याय — साफ़ पालि व हिंदी रूप में।
           </p>
-        </div>
+        </header>
 
-        {/* Category Filter + Quick Search + TOC Toggle */}
-        <div className="vandana-book-controls">
-          <div className="vandana-category-bar" role="tablist" aria-label="वंदना श्रेणी">
+        {/* Borderless Category Underline Tabs + Underline Search */}
+        <div className="vandana-clean-controls">
+          <div className="vandana-cat-underline-bar" role="tablist" aria-label="वंदना श्रेणी">
             {PARITRANA_CATEGORIES.map((cat) => {
               const labelText = cat.id === 'all'
                 ? `संपूर्ण पुस्तक (${categoryCounts.all})`
@@ -235,7 +231,7 @@ export function DailyVandanaSection() {
                   role="tab"
                   aria-selected={activeCategory === cat.id}
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`vandana-cat-pill ${activeCategory === cat.id ? 'active' : ''}`}
+                  className={`vandana-cat-text-tab ${activeCategory === cat.id ? 'active' : ''}`}
                 >
                   {labelText}
                 </button>
@@ -243,9 +239,9 @@ export function DailyVandanaSection() {
             })}
           </div>
 
-          <div className="vandana-tools-right">
-            <div className="vandana-search-wrap">
-              <Search size={15} className="vandana-search-icon" />
+          <div className="vandana-clean-tools">
+            <div className="vandana-underline-search">
+              <Search size={14} className="vandana-underline-search-icon" />
               <input
                 type="text"
                 value={searchQuery}
@@ -253,8 +249,8 @@ export function DailyVandanaSection() {
                   setSearchQuery(e.target.value);
                   setIsTocExpanded(true);
                 }}
-                placeholder="अध्याय या सुत्त खोजें..."
-                className="vandana-search-input"
+                placeholder="अध्याय खोजें..."
+                className="vandana-underline-input"
                 aria-label="वंदना अध्याय खोजें"
               />
             </div>
@@ -262,56 +258,54 @@ export function DailyVandanaSection() {
             <button
               type="button"
               onClick={() => setIsTocExpanded((v) => !v)}
-              className="vandana-toc-toggle-btn"
+              className="vandana-text-action"
               aria-expanded={isTocExpanded}
             >
-              <BookOpen size={15} />
-              <span>{isTocExpanded ? 'सूची समेटें' : 'अध्याय सूची'}</span>
-              {isTocExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              {isTocExpanded ? 'सूची छुपाएं' : 'अध्याय सूची दिखाएं'}
             </button>
           </div>
         </div>
 
-        {/* Neat Uniform Table of Contents Grid */}
+        {/* Clean Borderless Book Index (Pure Text on Background, Zero Card Boxes) */}
         {isTocExpanded && (
-          <div className="vandana-toc-shell">
+          <nav className="vandana-toc-plain-wrap" aria-label="पुस्तक अनुक्रमणिका">
             {filteredChapters.length > 0 ? (
-              <div className="vandana-toc-grid">
+              <div className="vandana-toc-plain-grid">
                 {filteredChapters.map((v) => (
                   <button
                     key={v.id}
                     type="button"
                     onClick={() => handleSelectChapter(v.id, true)}
-                    className={`vandana-toc-tile ${activeVandana === v.id ? 'active' : ''}`}
+                    className={`vandana-toc-plain-link ${activeVandana === v.id ? 'active' : ''}`}
                   >
-                    <span className="vandana-toc-num">{v.chapterNo}</span>
-                    <span className="vandana-toc-name">{v.title}</span>
+                    <span className="vandana-toc-plain-no">{v.chapterNo}.</span>
+                    <span className="vandana-toc-plain-title">{v.title}</span>
                   </button>
                 ))}
               </div>
             ) : (
-              <span className="vandana-toc-empty">इस खोज से कोई अध्याय नहीं मिला — कृपया दूसरा शब्द लिखें।</span>
+              <p className="vandana-toc-empty">इस खोज से कोई अध्याय नहीं मिला — कृपया दूसरा शब्द लिखें।</p>
             )}
-          </div>
+          </nav>
         )}
 
-        {/* Main Reading Card (Preserving Original Serif/Sans Warm Sanctuary Format) */}
-        <div ref={readerCardRef} className={`vandana-display-card vandana-scale-${textSize}`}>
-          <div className="vandana-card-top">
-            <div className="vandana-head-left">
-              <span className="vandana-badge">
+        {/* Open-Book Clean Reading Canvas (Pure Background Color, Zero Card Boxes/Shapes) */}
+        <article ref={readerRef} className={`vandana-reader-flow vandana-scale-${textSize}`}>
+          <div className="vandana-passage-head">
+            <div className="vandana-passage-meta">
+              <span className="vandana-passage-kicker">
                 अध्याय {current.chapterNo} • {current.categoryLabel} • {current.pageRef}
               </span>
-              <h2 className="vandana-display-title">{current.title}</h2>
-              <p className="vandana-display-desc">{current.subtitle}</p>
+              <h2 className="vandana-passage-title">{current.title}</h2>
+              <p className="vandana-passage-subtitle">{current.subtitle}</p>
             </div>
 
-            <div className="vandana-head-actions">
-              <div className="vandana-font-controls" role="group" aria-label="अक्षर आकार">
+            <div className="vandana-plain-actions">
+              <div className="vandana-plain-size-row" role="group" aria-label="अक्षर आकार">
                 <button
                   type="button"
                   onClick={() => setTextSize('sm')}
-                  className={`vandana-size-btn ${textSize === 'sm' ? 'active' : ''}`}
+                  className={`vandana-plain-size-btn ${textSize === 'sm' ? 'active' : ''}`}
                   title="छोटा अक्षर"
                 >
                   अ-
@@ -319,7 +313,7 @@ export function DailyVandanaSection() {
                 <button
                   type="button"
                   onClick={() => setTextSize('md')}
-                  className={`vandana-size-btn ${textSize === 'md' ? 'active' : ''}`}
+                  className={`vandana-plain-size-btn ${textSize === 'md' ? 'active' : ''}`}
                   title="सामान्य अक्षर"
                 >
                   अ
@@ -327,7 +321,7 @@ export function DailyVandanaSection() {
                 <button
                   type="button"
                   onClick={() => setTextSize('lg')}
-                  className={`vandana-size-btn ${textSize === 'lg' ? 'active' : ''}`}
+                  className={`vandana-plain-size-btn ${textSize === 'lg' ? 'active' : ''}`}
                   title="बड़ा अक्षर"
                 >
                   अ+
@@ -337,96 +331,84 @@ export function DailyVandanaSection() {
               <button
                 type="button"
                 onClick={playChime}
-                className={`btn btn-sm ${isPlaying ? 'btn-gold' : 'btn-outline'}`}
+                className={`vandana-text-action ${isPlaying ? 'active' : ''}`}
                 title="ध्यान घंटी ध्वनि बजाएं"
               >
-                {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                <span>{isPlaying ? 'ध्वनि जारी...' : 'पावन घंटी बजाएं'}</span>
+                {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                <span>{isPlaying ? 'ध्वनि जारी...' : 'पावन घंटी'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="btn btn-outline btn-sm"
+                className="vandana-text-action"
                 title="पाठ कॉपी करें"
               >
-                {copied ? <Check size={16} color="#059669" /> : <Copy size={16} />}
-                <span>{copied ? 'कॉपी हो गया!' : 'पाठ कॉपी करें'}</span>
+                {copied ? <Check size={15} color="#059669" /> : <Copy size={15} />}
+                <span>{copied ? 'कॉपी हो गया' : 'पाठ कॉपी करें'}</span>
               </button>
             </div>
           </div>
 
           {current.pali ? (
-            <div className="vandana-content-grid">
-              {/* Pali Stanza */}
-              <div className="vandana-pali-box">
-                <div className="box-sub-label">
-                  <span className="dharma-dot">☸</span>
-                  <span>{current.paliHeading || 'मूल पालि पाठ (Pali Chanting)'}</span>
-                </div>
-                <FormattedPassage text={current.pali} className="pali-verse-text" />
+            <div className="vandana-columns-clean">
+              <div className="vandana-clean-col vandana-clean-col-pali">
+                <h3 className="vandana-col-heading">
+                  {current.paliHeading || 'मूल पालि पाठ (Pali Chanting)'}
+                </h3>
+                <FormattedPassage text={current.pali} className="vandana-pali-verse" />
               </div>
 
-              {/* Hindi Meaning */}
-              <div className="vandana-hindi-box">
-                <div className="box-sub-label">
-                  <Heart size={14} color="var(--color-primary)" />
-                  <span>{current.hindiHeading || 'सरल हिंदी भावार्थ (Hindi Meaning)'}</span>
-                </div>
-                <FormattedPassage text={current.hindi} className="hindi-verse-text" />
+              <div className="vandana-clean-col vandana-clean-col-hindi">
+                <h3 className="vandana-col-heading">
+                  {current.hindiHeading || 'सरल हिंदी भावार्थ (Hindi Meaning)'}
+                </h3>
+                <FormattedPassage text={current.hindi} className="vandana-hindi-verse" />
               </div>
             </div>
           ) : (
-            <div className="vandana-single-wrap">
-              <div className="vandana-hindi-box vandana-single-box">
-                <div className="box-sub-label">
-                  <Heart size={14} color="var(--color-primary)" />
-                  <span>{current.hindiHeading || 'मूल हिंदी साधना पाठ'}</span>
-                </div>
-                <FormattedPassage text={current.hindi} className="hindi-verse-text" />
-              </div>
+            <div className="vandana-single-clean">
+              <h3 className="vandana-col-heading vandana-col-heading-center">
+                {current.hindiHeading || 'मूल हिंदी साधना पाठ'}
+              </h3>
+              <FormattedPassage text={current.hindi} className="vandana-hindi-verse vandana-verse-centered" />
             </div>
           )}
 
-          {/* Bottom Sadhana Instruction */}
-          <div className="vandana-card-bottom">
-            <Sparkles size={16} color="var(--color-gold)" />
-            <span>
-              <strong>साधना निर्देश:</strong> शांत चित्त होकर आसन ग्रहण करें, दोनों हाथ जोड़कर मन में मैत्री और करुणा की भावना के साथ इन पावन सूत्रों का नित्य पाठ करें।
-            </span>
-          </div>
+          {/* Clean Closing Note & Chapter Pagination (Borderless, Hairline Dividers Only) */}
+          <footer className="vandana-clean-footer">
+            <p className="vandana-sadhana-line">
+              <strong>साधना निर्देश:</strong> शांत चित्त होकर आसन ग्रहण करें, मन में मैत्री और करुणा की भावना के साथ नित्य पाठ करें।
+            </p>
+            <p className="vandana-closing-line">
+              {PARITRANA_BOOK_META.closingQuotePali} — {PARITRANA_BOOK_META.closingQuoteHindi}
+            </p>
 
-          {/* Closing Dharmapada Motto from Book Page 43 */}
-          <div className="vandana-closing-motto">
-            <span className="vandana-closing-pali">{PARITRANA_BOOK_META.closingQuotePali}</span>
-            <span className="vandana-closing-hindi">{PARITRANA_BOOK_META.closingQuoteHindi}</span>
-          </div>
+            <div className="vandana-chapter-nav">
+              <button
+                type="button"
+                onClick={handlePrevChapter}
+                className="vandana-nav-link"
+              >
+                <ChevronLeft size={16} />
+                <span>पिछला अध्याय</span>
+              </button>
 
-          {/* Sequential Book Chapter Navigation */}
-          <div className="vandana-chapter-nav">
-            <button
-              type="button"
-              onClick={handlePrevChapter}
-              className="btn btn-outline btn-sm"
-            >
-              <ChevronLeft size={16} />
-              <span>पिछला अध्याय</span>
-            </button>
+              <span className="vandana-chapter-counter">
+                अध्याय {currentIndex + 1} / {PARITRANA_CHAPTERS.length} • {current.pageRef}
+              </span>
 
-            <span className="vandana-chapter-counter">
-              अध्याय {currentIndex + 1} / {PARITRANA_CHAPTERS.length} • {current.pageRef}
-            </span>
-
-            <button
-              type="button"
-              onClick={handleNextChapter}
-              className="btn btn-outline btn-sm"
-            >
-              <span>अगला अध्याय</span>
-              <ChevronRight size={16} />
-            </button>
-          </div>
-        </div>
+              <button
+                type="button"
+                onClick={handleNextChapter}
+                className="vandana-nav-link"
+              >
+                <span>अगला अध्याय</span>
+                <ChevronRight size={16} />
+              </button>
+            </div>
+          </footer>
+        </article>
       </div>
     </section>
   );
