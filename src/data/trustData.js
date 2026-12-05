@@ -1,18 +1,15 @@
 // Central Data Store for RBJJT (राष्ट्रीय बौद्ध जन जागरण ट्रस्ट)
-import balPathshalaArt from '../assets/gallery/bal-pathshala.jpg';
-import idealVivahArt from '../assets/gallery/ideal-vivah.jpg';
-import dhammaDikshaArt from '../assets/gallery/dhamma-diksha.jpg';
-import vipassanaCampArt from '../assets/gallery/vipassana-camp.jpg';
-import yuvaSamvadArt from '../assets/gallery/yuva-samvad.jpg';
-import sarnathSevaArt from '../assets/gallery/sarnath-seva.jpg';
 import sarnathDhamekhImg from '../assets/sarnath-dhamekh-stupa.jpg';
 import sarnathMulagandhaImg from '../assets/sarnath-mulagandha.webp';
-import sarnathPlaceArt from '../assets/places/sarnath.png';
+import shikshaPhotoImg from '../assets/pillars/1-shiksha.png';
+import dikshaPhotoImg from '../assets/pillars/2-diksha.png';
+import swasthyaPhotoImg from '../assets/pillars/3-swasthya.png';
+import sanskarPhotoImg from '../assets/pillars/4-sanskar.jpg';
+import surakshaPhotoImg from '../assets/pillars/5-suraksha.png';
+import kushinagarImg from '../assets/pilgrimage/kushinagar-parinirvana.jpg';
+import vaishaliImg from '../assets/pilgrimage/vaishali-kolhua.jpg';
+import shravastiImg from '../assets/pilgrimage/shravasti-jetavana.jpg';
 import bodhgayaPlaceArt from '../assets/places/bodhgaya.png';
-import lumbiniPlaceArt from '../assets/places/lumbini.png';
-import kushinagarPlaceArt from '../assets/places/kushinagar.png';
-import rajgirPlaceArt from '../assets/places/rajgir.png';
-import buddhaMettaArt from '../assets/buddha-lotus-metta.jpg';
 import buddhaMeditationImg from '../assets/buddha-bodhi-meditation.jpg';
 import rbjjtLogoImg from '../assets/rbjjt-logo-hd.jpg';
 
@@ -340,129 +337,75 @@ export const DHAMMACHARYA_ROLES = [
 export const GALLERY_ITEMS = [
   {
     id: 1,
-    chapterTitle: "अध्याय १ — शिक्षा व आदर्श संस्कार",
-    title: "निःशुल्क बाल शिक्षा एवं संस्कार पाठशाला",
-    category: "सेवा प्रकल्प",
-    image: balPathshalaArt,
-    fallbackImage: balPathshalaArt,
-    desc: "ग्राम व जनपद स्तर पर धम्माचार्य उपासकों द्वारा बच्चों को पुस्तक-कॉपी वितरण, नैतिक शिक्षा एवं तार्किक अध्ययन मार्गदर्शन।"
+    title: "धम्म सभा, बुद्ध वंदना एवं संस्कार आयोजन",
+    category: "कार्यक्रम",
+    image: sanskarPhotoImg,
+    fallbackImage: sanskarPhotoImg,
+    desc: "पूज्य भिक्खु बुद्ध ज्योति जी के सान्निध्य में आयोजित सामूहिक बुद्ध वंदना व सामाजिक समरसता सम्मेलन।"
   },
   {
     id: 2,
-    chapterTitle: "अध्याय १ — शिक्षा व आदर्श संस्कार",
-    title: "दहेज-मुक्त आदर्श आवाह-विवाह संस्कार",
-    category: "सेवा प्रकल्प",
-    image: idealVivahArt,
-    fallbackImage: idealVivahArt,
-    desc: "आडंबर व दहेज प्रथा को समाप्त कर सादगीपूर्ण बौद्ध रीति से सामूहिक आवाह-विवाह एवं पारिवारिक आशीर्वाद समारोह।"
+    title: "धमेख स्तूप (ऋषिपत्तन, सारनाथ)",
+    category: "सारनाथ",
+    image: sarnathDhamekhImg,
+    fallbackImage: sarnathDhamekhImg,
+    desc: "तथागत बुद्ध द्वारा प्रथम धर्मचक्र प्रवर्तन की ऐतिहासिक स्थली, सारनाथ (वाराणसी)।"
   },
   {
     id: 3,
-    chapterTitle: "अध्याय २ — दीक्षा व विपश्यना साधना",
-    title: "त्रिशरण, पंचशील एवं 22 प्रतिज्ञा दीक्षा",
-    category: "सेवा प्रकल्प",
-    image: dhammaDikshaArt,
-    fallbackImage: dhammaDikshaArt,
-    desc: "अंधविश्वास व रूढ़ियों से मुक्त कर समता, करुणा और सदाचार के पथ से जोड़ने वाला पावन सामूहिक दीक्षा समारोह।"
+    title: "मूलगंध कुटी विहार परिसर, सारनाथ",
+    category: "सारनाथ",
+    image: sarnathMulagandhaImg,
+    fallbackImage: sarnathDhamekhImg,
+    desc: "पवित्र ऋषिपत्तन सारनाथ में ध्यान साधना, पावन अवशेष दर्शन एवं धम्म चर्चा।"
   },
   {
     id: 4,
-    chapterTitle: "अध्याय २ — दीक्षा व विपश्यना साधना",
-    title: "आनापानसति, विपश्यना ध्यान व स्वास्थ्य शिविर",
-    category: "सेवा प्रकल्प",
-    image: vipassanaCampArt,
-    fallbackImage: vipassanaCampArt,
-    desc: "प्रातःकालीन पावन वातावरण में मानसिक शांति, नशामुक्ति व आरोग्य के लिए सामूहिक ध्यान व योग साधना सत्र।"
+    title: "निःशुल्क बाल शिक्षा एवं पुस्तक सहयोग",
+    category: "शिक्षा",
+    image: shikshaPhotoImg,
+    fallbackImage: shikshaPhotoImg,
+    desc: "ग्रामीण एवं जरूरतमंद विद्यार्थियों को पाठ्य सामग्री वितरण तथा नियमित अध्ययन प्रोत्साहन।"
   },
   {
     id: 5,
-    chapterTitle: "अध्याय ३ — युवा जागृति व सारनाथ सेवा",
-    title: "नारी सम्मान, युवा आत्मरक्षा व अधिकार संवाद",
-    category: "सेवा प्रकल्प",
-    image: yuvaSamvadArt,
-    fallbackImage: yuvaSamvadArt,
-    desc: "युवाओं व बहनों के लिए आत्मविश्वास, संवैधानिक जागरूकता, शिक्षा व स्वावलंबन कार्यशाला।"
+    title: "त्रिशरण, पंचशील व श्रामणेर दीक्षा प्रशिक्षण",
+    category: "दीक्षा",
+    image: dikshaPhotoImg,
+    fallbackImage: dikshaPhotoImg,
+    desc: "युवाओं व उपासकों को पंचशील, सदाचार और धम्म अनुशासन की पावन दीक्षा।"
   },
   {
     id: 6,
-    chapterTitle: "अध्याय ३ — युवा जागृति व सारनाथ सेवा",
-    title: "ऋषिपत्तन सारनाथ तीर्थ सेवा व ग्रंथ भेंट",
-    category: "सेवा प्रकल्प",
-    image: sarnathSevaArt,
-    fallbackImage: sarnathSevaArt,
-    desc: "सारनाथ मुख्य मार्ग पर देश-विदेश के श्रद्धालुओं का सत्कार, शीतल जल एवं 'परित्राण पाठ' व धम्म साहित्य भेंट।"
+    title: "आयुर्वेद, प्राकृतिक आरोग्य व स्वास्थ्य शिविर",
+    category: "स्वास्थ्य",
+    image: swasthyaPhotoImg,
+    fallbackImage: swasthyaPhotoImg,
+    desc: "नशामुक्ति जागरूकता, योग-विपश्यना और स्वास्थ्य परीक्षण सेवा शिविर।"
   },
   {
     id: 7,
-    chapterTitle: "अध्याय ४ — पावन ऋषिपत्तन सारनाथ",
-    title: "धमेख स्तूप — प्रथम धर्मचक्र प्रवर्तन स्थली",
-    category: "सारनाथ तीर्थ",
-    image: sarnathDhamekhImg,
-    fallbackImage: sarnathPlaceArt,
-    desc: "तथागत बुद्ध द्वारा पंचवर्गीय भिक्षुओं को प्रथम धम्म उपदेश देने का ऐतिहासिक 143 फीट ऊँचा पावन स्तूप, सारनाथ।"
+    title: "युवा एवं नारी आत्मरक्षा व सशक्तिकरण शिविर",
+    category: "सुरक्षा",
+    image: surakshaPhotoImg,
+    fallbackImage: surakshaPhotoImg,
+    desc: "छात्राओं, बहनों व युवाओं के लिए आत्मविश्वास, आत्मरक्षा व संवैधानिक जागरूकता।"
   },
   {
     id: 8,
-    chapterTitle: "अध्याय ४ — पावन ऋषिपत्तन सारनाथ",
-    title: "सारनाथ मूलगंध कुटी विहार तीर्थ",
-    category: "सारनाथ तीर्थ",
-    image: sarnathMulagandhaImg,
+    title: "कुशीनगर महापरिनिर्वाण तीर्थ यात्रा",
+    category: "तीर्थ यात्रा",
+    image: kushinagarImg,
     fallbackImage: sarnathDhamekhImg,
-    desc: "पवित्र ऋषिपत्तन सारनाथ में भित्तिचित्र दर्शन, ध्यान साधना एवं प्रातः-सायं सामूहिक बुद्ध वंदना।"
+    desc: "कुशीनगर महापरिनिर्वाण विहार में उपासकों व भिक्खु संघ की सद्भावना यात्रा।"
   },
   {
     id: 9,
-    chapterTitle: "अध्याय ५ — बोधि व संबोधि महातीर्थ",
-    title: "सारनाथ मृगदाव एवं धर्मचक्र प्रवर्तन झांकी",
-    category: "सारनाथ तीर्थ",
-    image: sarnathPlaceArt,
-    fallbackImage: sarnathPlaceArt,
-    desc: "ऋषिपत्तन मृगदाव की पावन तपोभूमि पर शील, समाधि व प्रज्ञा के कल्याणकारी धम्म का जीवंत चित्रण।"
-  },
-  {
-    id: 10,
-    chapterTitle: "अध्याय ५ — बोधि व संबोधि महातीर्थ",
-    title: "बोधगया — सम्यक संबोधि महाबोधि तीर्थ",
-    category: "बौद्ध महातीर्थ",
-    image: bodhgayaPlaceArt,
-    fallbackImage: bodhgayaPlaceArt,
-    desc: "बोधि वृक्ष के नीचे तथागत बुद्ध को परम ज्ञान (संबोधि) की प्राप्ति का विश्वप्रसिद्ध पावन महातीर्थ।"
-  },
-  {
-    id: 11,
-    chapterTitle: "अध्याय ६ — जन्म व महापरिनिर्वाण तीर्थ",
-    title: "लुम्बिनी — तथागत जन्मस्थली व मैत्री संदेश",
-    category: "बौद्ध महातीर्थ",
-    image: lumbiniPlaceArt,
-    fallbackImage: lumbiniPlaceArt,
-    desc: "बुद्ध जन्मस्थली लुम्बिनी उद्यान से विश्व भर में करुणा, अहिंसा व मानव बंधुत्व का सद्भावना संदेश।"
-  },
-  {
-    id: 12,
-    chapterTitle: "अध्याय ६ — जन्म व महापरिनिर्वाण तीर्थ",
-    title: "कुशीनगर — महापरिनिर्वाण तपोस्थली",
-    category: "बौद्ध महातीर्थ",
-    image: kushinagarPlaceArt,
-    fallbackImage: kushinagarPlaceArt,
-    desc: "शाल उपवन में तथागत बुद्ध के अंतिम मंगल उपदेश 'अप्प दीपो भव' की पावन स्मृति स्थली।"
-  },
-  {
-    id: 13,
-    chapterTitle: "अध्याय ७ — विश्व शांति व मैत्री साधना",
-    title: "राजगीर विश्व शांति स्तूप व गृद्धकूट",
-    category: "बौद्ध महातीर्थ",
-    image: rajgirPlaceArt,
-    fallbackImage: rajgirPlaceArt,
-    desc: "राजगृह की रत्नगिरि पहाड़ियों पर धम्म यात्रा, संघ वंदना व विश्व शांति स्तूप कार्यक्रम।"
-  },
-  {
-    id: 14,
-    chapterTitle: "अध्याय ७ — विश्व शांति व मैत्री साधना",
-    title: "दैनिक बुद्ध वंदना व मैत्री उपवन साधना",
-    category: "साधना व साहित्य",
-    image: buddhaMettaArt,
-    fallbackImage: buddhaMettaArt,
-    desc: "समस्त प्राणियों के सुख, अभय और कल्याण के लिए नित्य मैत्री भावना तथा परित्राण पाठ साधना।"
+    title: "वैशाली एवं श्रावस्ती धम्म प्रचार शिविर",
+    category: "तीर्थ यात्रा",
+    image: vaishaliImg,
+    fallbackImage: shravastiImg,
+    desc: "बौद्ध महातीर्थों पर क्षेत्रीय पदाधिकारियों एवं उपासकों का सम्मेलन व मार्गदर्शन।"
   }
 ];
 
@@ -1067,80 +1010,68 @@ export const DAILY_VANDANA_TEXTS = [
 export const TRUST_ACTIVITIES = [
   {
     id: "bal-shiksha",
-    stepNo: "प्रकल्प ०१",
     category: "शिक्षा प्रकल्प",
     schedule: "प्रत्येक रविवार • प्रातः 09:00",
     location: "ग्राम व जनपद पाठशाला केंद्र",
-    image: balPathshalaArt,
+    image: shikshaPhotoImg,
     title: "निःशुल्क बाल शिक्षा व संस्कार पाठशाला",
-    tagline: "पुस्तक, कॉपी-स्टेशनरी व नैतिक शिक्षा द्वारा प्रबुद्ध पीढ़ी का निर्माण",
-    desc: "आर्थिक रूप से कमजोर व वंचित परिवारों के बच्चों को नियमित अध्ययन से जोड़ने, उन्हें पुस्तक-कॉपी सहयोग देने और तथागत बुद्ध के तार्किक व करुणामय जीवन मूल्यों से संस्कारित करने का निरंतर अभियान।",
-    ctaLabel: "शिक्षा प्रकल्प में सहयोग करें",
+    desc: "आर्थिक रूप से कमजोर परिवारों के बच्चों को पुस्तक-कॉपी सहयोग व नैतिक-तार्किक अध्ययन मार्गदर्शन।",
+    ctaLabel: "शिक्षा में सहयोग करें",
     ctaHref: "#donate"
   },
   {
     id: "vivah-sanskar",
-    stepNo: "प्रकल्प ०२",
     category: "संस्कार प्रकल्प",
     schedule: "वर्षभर पंजीकरण उपलब्ध",
     location: "सारनाथ एवं प्रांतीय इकाइयाँ",
-    image: idealVivahArt,
-    title: "दहेज-मुक्त आदर्श आवाह-विवाह एवं संस्कार",
-    tagline: "आडंबर व दहेज से मुक्त सादगीपूर्ण बौद्ध वैवाहिक परंपरा",
-    desc: "खर्चीली कुरीतियों व दहेज प्रथा को समाप्त कर बुद्ध वंदना, मंगल गाथा और पारिवारिक आशीर्वाद के साथ सादगीपूर्ण सामूहिक आवाह-विवाह, नामकरण और शांति संस्कार का अधिकृत संचालन।",
-    ctaLabel: "विवाह बायोडाटा / पंजीकरण",
+    image: sanskarPhotoImg,
+    title: "दहेज-मुक्त आवाह-विवाह एवं बौद्ध संस्कार",
+    desc: "दहेज व आडंबर के बिना सादगीपूर्ण सामूहिक बौद्ध विवाह, नामकरण व शांति संस्कार का संचालन।",
+    ctaLabel: "विवाह पंजीकरण फॉर्म",
     ctaHref: "#forms"
   },
   {
     id: "dhamma-diksha",
-    stepNo: "प्रकल्प ०३",
     category: "दीक्षा प्रकल्प",
     schedule: "पूर्णिमा व विशेष अवसर",
     location: "सारनाथ व क्षेत्रीय केंद्र",
-    image: dhammaDikshaArt,
-    title: "त्रिशरण, पंचशील व 22 प्रतिज्ञा दीक्षा अभियान",
-    tagline: "समता, स्वतंत्रता व बंधुत्व आधारित प्रबुद्ध जीवन की शपथ",
-    desc: "अंधविश्वास और सामाजिक भेदभाव से मुक्त होकर शील, सदाचार एवं मैत्रीपूर्ण जीवन मार्ग अपनाने वाले परिवारों के लिए सामूहिक पंचशील दीक्षा, सत्त-वंदना एवं प्रमाण-पत्र सेवा।",
-    ctaLabel: "दीक्षा आवेदन फॉर्म भरें",
+    image: dikshaPhotoImg,
+    title: "त्रिशरण, पंचशील व 22 प्रतिज्ञा दीक्षा",
+    desc: "समता, मैत्री एवं सदाचार आधारित जीवन मार्ग अपनाने वाले परिवारों के लिए सामूहिक दीक्षा व प्रमाण-पत्र।",
+    ctaLabel: "दीक्षा आवेदन फॉर्म",
     ctaHref: "#forms"
   },
   {
     id: "vipassana-swasthya",
-    stepNo: "प्रकल्प ०४",
     category: "स्वास्थ्य प्रकल्प",
     schedule: "पूर्णिमा व अमावस्या (मासिक)",
     location: "RBJJT साधना केंद्र, सारनाथ",
-    image: vipassanaCampArt,
-    title: "आनापानसति, विपश्यना ध्यान व स्वास्थ्य शिविर",
-    tagline: "शांत चित्त, नशामुक्ति और स्वस्थ समाज का व्यावहारिक अभ्यास",
-    desc: "मानसिक तनाव से मुक्ति, नशामुक्त जीवनशैली व शारीरिक आरोग्य के लिए पावन सारनाथ वातावरण में नियमित आनापानसति-विपश्यना ध्यान सत्र व स्वास्थ्य जागरूकता शिविर।",
-    ctaLabel: "साधना में सहभागिता",
+    image: swasthyaPhotoImg,
+    title: "आनापानसति ध्यान एवं स्वास्थ्य जागरूकता",
+    desc: "तनावमुक्ति, नशामुक्ति और स्वस्थ जीवन हेतु नियमित ध्यान, योग व प्राथमिक स्वास्थ्य परामर्श शिविर।",
+    ctaLabel: "साधना पंजीकरण",
     ctaHref: "#forms"
   },
   {
     id: "suraksha-samvad",
-    stepNo: "प्रकल्प ०५",
     category: "सुरक्षा प्रकल्प",
     schedule: "पाक्षिक जन-संवाद",
     location: "ब्लॉक व शिक्षण परिसर",
-    image: yuvaSamvadArt,
-    title: "नारी सम्मान, युवा आत्मरक्षा व अधिकार संवाद",
-    tagline: "स्वावलंबन, संवैधानिक बोध और निर्भीक युवा समाज की स्थापना",
-    desc: "छात्राओं, बहनों एवं युवाओं में आत्मविश्वास, कानूनी अधिकारों की समझ, सामाजिक सुरक्षा और नेतृत्व कौशल विकसित करने हेतु प्रांतीय व ब्लॉक-स्तरीय संवाद संगोष्ठियाँ।",
-    ctaLabel: "धम्माचार्य से जुड़ें",
+    image: surakshaPhotoImg,
+    title: "नारी सम्मान एवं युवा आत्मरक्षा शिविर",
+    desc: "युवाओं व बहनों में आत्मविश्वास, आत्मरक्षा प्रशिक्षण तथा संवैधानिक अधिकार जागरूकता कार्यशाला।",
+    ctaLabel: "कार्यशाला से जुड़ें",
     ctaHref: "#forms"
   },
   {
     id: "sarnath-seva",
-    stepNo: "प्रकल्प ०६",
     category: "तीर्थ व साहित्य सेवा",
     schedule: "प्रतिदिन 06:00 AM – 08:00 PM",
     location: "ऋषिपत्तन मार्ग, सारनाथ",
-    image: sarnathSevaArt,
-    title: "तीर्थयात्री सेवा व निःशुल्क ग्रंथ वितरण",
-    tagline: "सारनाथ में श्रद्धालुओं का आतिथ्य व त्रिपिटक साहित्य प्रसार",
-    desc: "प्रथम धर्मचक्र प्रवर्तन स्थली सारनाथ पधारने वाले तीर्थयात्रियों का मार्गदर्शन, पेयजल व अल्प-विश्राम व्यवस्था तथा 'परित्राण पाठ' व 'बुद्ध कौन हैं?' पुस्तकों का वितरण।",
-    ctaLabel: "दैनिक बुद्ध वंदना ग्रंथ पढ़ें",
+    image: sarnathDhamekhImg,
+    title: "सारनाथ तीर्थयात्री सेवा व ग्रंथ वितरण",
+    desc: "श्रद्धालुओं का मार्गदर्शन, पेयजल सहायता तथा 'परित्राण पाठ' व 'बुद्ध कौन हैं?' पुस्तक सेवा।",
+    ctaLabel: "डिजिटल ग्रंथ पढ़ें",
     ctaHref: "#vandana"
   }
 ];

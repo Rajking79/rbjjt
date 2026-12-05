@@ -4,7 +4,7 @@ import { TRUST_INFO } from '../data/trustData';
 import { FooterMeadowScenery } from './FooterMeadowScenery';
 import logoHD from '../assets/rbjjt-logo-hd.jpg';
 
-export function Footer({ onNavigate, onOpenDonateModal }) {
+export function Footer({ onNavigate, onOpenDonateModal, onOpenAdminPanel }) {
   const scrollToSection = (e, href) => {
     if (href.startsWith('#')) {
       e.preventDefault();
@@ -73,6 +73,17 @@ export function Footer({ onNavigate, onOpenDonateModal }) {
                   <span>ऑनलाइन दान एवं रसीद</span>
                 </button>
               </li>
+              {onOpenAdminPanel && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenAdminPanel}
+                    className="footer-admin-link"
+                  >
+                    <span>प्रशासन अपलोड पैनल</span>
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
 
