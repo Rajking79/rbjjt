@@ -8221,6 +8221,120 @@ img {
   color: var(--color-text-muted);
 }
 
+/* =========================================================
+   READ-ONLY PROTECTED BOOK STAGE & SCREENSHOT DETERRENT
+   ========================================================= */
+.a4-book-stage {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  font-family: var(--book-font);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.vandana-protected-zone,
+.vandana-protected-zone * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.vandana-protected-zone input,
+.vandana-search-input {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+.vandana-protected-zone img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.a4-book-shield-active .a4-hardcover-sheet,
+.a4-book-shield-active .a4-book-binding {
+  filter: blur(22px) brightness(0.92);
+  transition: filter 0.15s ease;
+}
+
+.a4-privacy-shield-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(34, 24, 16, 0.88);
+  backdrop-filter: blur(16px);
+  color: #FFFDF8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 0.85rem;
+  cursor: pointer;
+}
+
+.a4-privacy-shield-overlay h3 {
+  font-family: var(--book-font);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-gold-light);
+  margin: 0;
+}
+
+.a4-privacy-shield-overlay p {
+  font-family: var(--book-font);
+  font-size: 1rem;
+  max-width: 520px;
+  line-height: 1.75;
+  margin: 0;
+  color: #F7EFE3;
+}
+
+.a4-shield-resume-pill {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: #FFFFFF;
+  font-family: var(--book-font);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.a4-page-watermark-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0.042;
+}
+
+.a4-page-watermark-layer span {
+  font-family: var(--book-font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5C3A21;
+  transform: rotate(-18deg);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .a4-page-watermark-layer span {
+  color: #F7EFE3;
+}
+
+.vandana-print-blocked-msg {
+  display: none;
+}
+
 .a4-closed-cover-wrap {
   display: flex;
   justify-content: center;
@@ -8677,12 +8791,35 @@ img {
   color: var(--color-gold-light);
 }
 
+.a4-book-page > *:not(.a4-page-watermark-layer) {
+  position: relative;
+  z-index: 2;
+}
+
+.book-stanza-lines-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  margin: 0;
+}
+
+.book-centered-line {
+  display: block;
+  font-family: var(--book-font);
+  font-size: var(--book-body-size);
+  line-height: 1.9;
+  text-align: center;
+  max-width: 100%;
+}
+
 .book-stanza-lines {
   font-family: var(--book-font);
   font-size: var(--book-body-size);
   white-space: pre-line;
   margin: 0;
-  line-height: 1.88;
+  line-height: 1.94;
   text-align: center;
   width: 100%;
 }
@@ -9028,47 +9165,36 @@ img {
   }
 }
 
-/* Clean True A4 Paper Print Styling */
+/* Block Book Printing / PDF Export — Read-Only on Website */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
-  }
-
-  .no-print,
-  header.navbar-sticky,
-  footer.site-footer,
-  .subpage-breadcrumb-bar,
-  .scroll-to-top-btn,
-  .floating-actions-dock {
+  .a4-book-stage,
+  .vandana-reader-toolbar,
+  .vandana-book-top-head {
     display: none !important;
   }
 
-  .vandana-book-section {
-    padding: 0 !important;
-    background: #FFFFFF !important;
+  .vandana-print-blocked-msg {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 60vh;
+    padding: 3rem;
+    border: 2px solid #9B6B3B;
+    border-radius: 12px;
+    font-family: var(--book-font);
   }
 
-  .a4-book-binding {
-    background: transparent !important;
-    box-shadow: none !important;
-    padding: 0 !important;
+  .vandana-print-blocked-msg h2 {
+    color: #5C3A21;
+    margin-bottom: 0.85rem;
   }
 
-  .a4-pages-spread {
-    grid-template-columns: 1fr !important;
-    min-height: auto !important;
-    background: #FFFFFF !important;
-  }
-
-  .a4-book-spine {
-    display: none !important;
-  }
-
-  .a4-book-page {
-    background: #FFFFFF !important;
-    page-break-after: always;
-    break-after: page;
+  .vandana-print-blocked-msg p {
+    color: #333333;
+    font-size: 1.05rem;
+    line-height: 1.75;
   }
 }
 
