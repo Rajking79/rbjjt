@@ -6,13 +6,12 @@ import {
   Clock,
   ArrowRight,
   CheckCircle2,
-  Upload
+  Activity
 } from 'lucide-react';
-import { useLivePortalData } from '../utils/livePortalStore';
+import { TRUST_ACTIVITIES, UPCOMING_EVENTS } from '../data/trustData';
 import sarnathStupaImg from '../assets/sarnath-dhamekh-stupa.jpg';
 
-export function EventsCalendarSection({ onNavigate, onOpenAdminPanel }) {
-  const { activities, events } = useLivePortalData();
+export function EventsCalendarSection({ onNavigate }) {
   const [viewFilter, setViewFilter] = useState('all'); // 'all' | 'activities' | 'events'
 
   const handleHashNav = (e, href) => {
@@ -24,57 +23,50 @@ export function EventsCalendarSection({ onNavigate, onOpenAdminPanel }) {
 
   return (
     <div id="activities" className="dhamma-programs-wrapper">
-      {/* Regular Activities & Real-Time Uploads Grid */}
       <section className="section fixed-activities-section">
         <div className="container">
-          <div className="fixed-section-bar">
-            <div>
-              <h2 className="fixed-section-heading">ट्रस्ट की गतिविधियाँ एवं आगामी कार्यक्रम</h2>
-              <p className="fixed-section-sub">
-                सारनाथ व विभिन्न जनपदों में संचालित सेवा प्रकल्प, कार्यक्रम और वार्षिक धम्म महामहोत्सव
-              </p>
+          <div className="section-header">
+            <div className="badge-tag">
+              <Activity size={14} />
+              <span>निरंतर संचालित सेवा प्रकल्प एवं कार्यक्रम</span>
             </div>
-
-            <div className="fixed-bar-right">
-              <div className="fixed-filter-pills">
-                <button
-                  type="button"
-                  onClick={() => setViewFilter('all')}
-                  className={`filter-btn ${viewFilter === 'all' ? 'active' : ''}`}
-                >
-                  सभी ({activities.length + events.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewFilter('activities')}
-                  className={`filter-btn ${viewFilter === 'activities' ? 'active' : ''}`}
-                >
-                  गतिविधियाँ ({activities.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewFilter('events')}
-                  className={`filter-btn ${viewFilter === 'events' ? 'active' : ''}`}
-                >
-                  आगामी कार्यक्रम ({events.length})
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onOpenAdminPanel && onOpenAdminPanel('activities')}
-                className="btn btn-outline btn-sm"
-              >
-                <Upload size={14} />
-                <span>गतिविधि अपलोड करें</span>
-              </button>
+            <h2 className="section-title">ट्रस्ट की गतिविधियाँ एवं आगामी कार्यक्रम</h2>
+            <div className="title-ornament">
+              <span className="dharma-wheel">☸</span>
             </div>
+            <p className="section-subtitle">
+              शिक्षा, दीक्षा, दहेज-मुक्त संस्कार, ध्यान-स्वास्थ्य शिविर और वार्षिक धम्म महामहोत्सव का व्यवस्थित विवरण
+            </p>
           </div>
 
-          {/* Activities Fixed Uniform Grid */}
+          <div className="fixed-filter-center">
+            <button
+              type="button"
+              onClick={() => setViewFilter('all')}
+              className={`filter-btn ${viewFilter === 'all' ? 'active' : ''}`}
+            >
+              सभी ({TRUST_ACTIVITIES.length + UPCOMING_EVENTS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewFilter('activities')}
+              className={`filter-btn ${viewFilter === 'activities' ? 'active' : ''}`}
+            >
+              नियमित गतिविधियाँ ({TRUST_ACTIVITIES.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewFilter('events')}
+              className={`filter-btn ${viewFilter === 'events' ? 'active' : ''}`}
+            >
+              आगामी कार्यक्रम ({UPCOMING_EVENTS.length})
+            </button>
+          </div>
+
+          {/* Uniform 3-Column Fixed Activities Grid */}
           {(viewFilter === 'all' || viewFilter === 'activities') && (
             <div className="fixed-activities-grid">
-              {activities.map((act) => (
+              {TRUST_ACTIVITIES.map((act) => (
                 <article key={act.id} className="fixed-activity-card">
                   <div className="fixed-activity-media">
                     <img
@@ -87,7 +79,6 @@ export function EventsCalendarSection({ onNavigate, onOpenAdminPanel }) {
                       }}
                     />
                     <span className="fixed-activity-cat">{act.category}</span>
-                    {act.isCustom && <span className="fixed-live-corner">लाइव नया</span>}
                   </div>
 
                   <div className="fixed-activity-body">
@@ -121,7 +112,7 @@ export function EventsCalendarSection({ onNavigate, onOpenAdminPanel }) {
             </div>
           )}
 
-          {/* Upcoming Events & Annual Mahotsav Fixed List */}
+          {/* Upcoming Events & Annual Mahotsav Schedule */}
           {(viewFilter === 'all' || viewFilter === 'events') && (
             <div id="events" className="fixed-events-block">
               <h3 className="fixed-subsection-title">
@@ -130,7 +121,7 @@ export function EventsCalendarSection({ onNavigate, onOpenAdminPanel }) {
               </h3>
 
               <div className="events-almanac-ledger">
-                {events.map((event) => (
+                {UPCOMING_EVENTS.map((event) => (
                   <article key={event.id} className="events-ledger-row">
                     <div className="events-ledger-date">
                       <span className="event-badge-tag">{event.badge}</span>

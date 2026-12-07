@@ -15,7 +15,6 @@ import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DonationModal } from './components/DonationModal';
-import { AdminRecordsModal } from './components/AdminRecordsModal';
 import { AudioChantPlayer } from './components/AudioChantPlayer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { INITIAL_RECORDS } from './data/trustData';
@@ -48,12 +47,7 @@ export function App() {
   const [theme, setTheme] = useState('light');
   const [route, setRoute] = useState(() => resolveRoute(window.location.hash));
   const [isDonateModalOpen, setIsDonateModalOpen] = useState(false);
-  const [adminPanelState, setAdminPanelState] = useState({ open: false, tab: 'leaders' });
   const [, setRecordCount] = useState(INITIAL_RECORDS.length);
-
-  const openAdminPanel = useCallback((tab = 'leaders') => {
-    setAdminPanelState({ open: true, tab });
-  }, []);
 
   // Sync route with browser hash & scroll appropriately
   useEffect(() => {
@@ -172,9 +166,9 @@ export function App() {
         {/* PAGE 5: DHAMMACHARYA, ACTIVITIES, EVENTS & GALLERY */}
         {route.page === 'dhammadhikari' && (
           <>
-            <DhammadhikariSection onNavigate={navigateTo} onOpenAdminPanel={openAdminPanel} />
-            <EventsCalendarSection onNavigate={navigateTo} onOpenAdminPanel={openAdminPanel} />
-            <GallerySection onNavigate={navigateTo} onOpenAdminPanel={openAdminPanel} />
+            <DhammadhikariSection onNavigate={navigateTo} />
+            <EventsCalendarSection onNavigate={navigateTo} />
+            <GallerySection onNavigate={navigateTo} />
           </>
         )}
 
@@ -204,19 +198,12 @@ export function App() {
       <Footer 
         onNavigate={navigateTo}
         onOpenDonateModal={() => navigateTo('#donate')}
-        onOpenAdminPanel={() => openAdminPanel('leaders')}
       />
 
       {/* Pop-up Modals */}
       <DonationModal 
         isOpen={isDonateModalOpen}
         onClose={() => setIsDonateModalOpen(false)}
-      />
-
-      <AdminRecordsModal
-        isOpen={adminPanelState.open}
-        initialTab={adminPanelState.tab}
-        onClose={() => setAdminPanelState((prev) => ({ ...prev, open: false }))}
       />
 
       {/* Floating Scroll to Top Button */}

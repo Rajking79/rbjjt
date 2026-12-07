@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Sparkles,
   Phone,
   MessageCircle,
   MapPin,
@@ -8,18 +9,14 @@ import {
   Images,
   Video,
   Activity,
-  Upload,
   UserPlus,
   ShieldCheck,
-  Radio
+  ArrowRight
 } from 'lucide-react';
-import { TRUST_INFO } from '../data/trustData';
+import { LEADERS, DHAMMACHARYA_ROLES, TRUST_INFO } from '../data/trustData';
 import rbjjtLogoImg from '../assets/rbjjt-logo-hd.jpg';
-import { useLivePortalData } from '../utils/livePortalStore';
 
-export function DhammadhikariSection({ onNavigate, onOpenAdminPanel }) {
-  const { leaders, activities, events, photos, videos } = useLivePortalData();
-
+export function DhammadhikariSection({ onNavigate }) {
   const scrollToBand = (elementId) => {
     const target = document.getElementById(elementId);
     if (!target) return;
@@ -37,51 +34,32 @@ export function DhammadhikariSection({ onNavigate, onOpenAdminPanel }) {
   };
 
   return (
-    <section id="dhammadhikari" className="dhamma-live-page-top">
-      {/* Compact Fixed Control Header Bar */}
-      <div className="dhamma-fixed-header-band">
+    <section id="dhammadhikari" className="dhamma-public-section">
+      {/* Clean Top Quick-Jump Strip */}
+      <div className="dhamma-top-nav-band">
         <div className="container">
-          <div className="dhamma-fixed-header-inner">
-            <div className="dhamma-header-copy">
-              <div className="dhamma-live-pill">
-                <Radio size={13} />
-                <span>रियल-टाइम लाइव अपडेट पैनल जुड़ा हुआ</span>
-              </div>
-              <h1 className="dhamma-fixed-title">धम्माचार्य, गतिविधियाँ एवं मीडिया गैलरी</h1>
-              <p className="dhamma-fixed-subtitle">
-                पैनल से अपलोड किए गए ट्रस्ट के धम्माचार्य पदाधिकारी, सेवा गतिविधियाँ, कार्यक्रम व फ़ोटो-वीडियो यहाँ तुरंत लाइव प्रदर्शित होते हैं।
-              </p>
+          <div className="section-header" style={{ marginBottom: '1.25rem' }}>
+            <div className="badge-tag">
+              <Sparkles size={14} />
+              <span>{TRUST_INFO.nameHi} • संगठन एवं कार्यक्रम</span>
             </div>
-
-            <div className="dhamma-header-actions">
-              <button
-                type="button"
-                onClick={() => onOpenAdminPanel && onOpenAdminPanel('leaders')}
-                className="btn btn-gold btn-sm"
-              >
-                <Upload size={15} />
-                <span>पैनल से अपलोड करें (Admin)</span>
-              </button>
-              <a
-                href="#forms"
-                onClick={(e) => handleHashLink(e, '#forms')}
-                className="btn btn-outline btn-sm"
-              >
-                <UserPlus size={15} />
-                <span>धम्माचार्य आवेदन</span>
-              </a>
+            <h1 className="section-title">प्रमुख धम्माचार्य, गतिविधियाँ एवं गैलरी</h1>
+            <div className="title-ornament">
+              <span className="dharma-wheel">☸</span>
             </div>
+            <p className="section-subtitle">
+              जनपद व ब्लॉक स्तर पर सेवारत ट्रस्ट के प्रमुख धम्माचार्य पदाधिकारी, नियमित जन-कल्याणकारी गतिविधियाँ, वार्षिक महोत्सव एवं फोटो-वीडियो संकलन
+            </p>
           </div>
 
-          {/* Fixed Quick Navigation Bar */}
-          <nav className="dhamma-fixed-nav-strip" aria-label="पृष्ठ अनुभाग">
+          <nav className="dhamma-fixed-nav-strip dhamma-centered-nav" aria-label="पृष्ठ अनुभाग नेविगेशन">
             <button
               type="button"
               onClick={() => scrollToBand('dhammadhikari-team')}
               className="dhamma-nav-chip"
             >
               <Users size={15} />
-              <span>धम्माचार्य ({leaders.length})</span>
+              <span>धम्माचार्य पदाधिकारी</span>
             </button>
             <button
               type="button"
@@ -89,7 +67,15 @@ export function DhammadhikariSection({ onNavigate, onOpenAdminPanel }) {
               className="dhamma-nav-chip"
             >
               <Activity size={15} />
-              <span>गतिविधियाँ व कार्यक्रम ({activities.length + events.length})</span>
+              <span>ट्रस्ट की गतिविधियाँ</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToBand('events')}
+              className="dhamma-nav-chip"
+            >
+              <Calendar size={15} />
+              <span>आगामी कार्यक्रम</span>
             </button>
             <button
               type="button"
@@ -97,46 +83,37 @@ export function DhammadhikariSection({ onNavigate, onOpenAdminPanel }) {
               className="dhamma-nav-chip"
             >
               <Images size={15} />
-              <span>फ़ोटो गैलरी ({photos.length})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToBand('gallery')}
-              className="dhamma-nav-chip"
-            >
-              <Video size={15} />
-              <span>वीडियो गैलरी ({videos.length})</span>
+              <span>फोटो व वीडियो गैलरी</span>
             </button>
           </nav>
         </div>
       </div>
 
-      {/* Section 1: Fixed Real-Time Dhammacharya Grid */}
+      {/* Section 1: Fixed Dhammacharya & Leaders Grid */}
       <div id="dhammadhikari-team" className="section section-alt">
         <div className="container">
           <div className="fixed-section-bar">
             <div>
               <h2 className="fixed-section-heading">प्रमुख धम्माचार्य एवं उपासक गण</h2>
               <p className="fixed-section-sub">
-                विभिन्न जनपदों व क्षेत्रों में ट्रस्ट की नीतियों, संस्कारों व जन-जागरण सेवा का संचालन कर रहे पदाधिकारी
+                विभिन्न जनपदों व ब्लॉकों में ट्रस्ट के धम्म प्रचार, संस्कार और समाज सेवा का संचालन कर रहे प्रमुख पदाधिकारी
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenAdminPanel && onOpenAdminPanel('leaders')}
-              className="btn btn-outline btn-sm"
+            <a
+              href="#forms"
+              onClick={(e) => handleHashLink(e, '#forms')}
+              className="btn btn-gold btn-sm"
             >
-              <Upload size={14} />
-              <span>नए धम्माचार्य जोड़ें</span>
-            </button>
+              <UserPlus size={14} />
+              <span>धम्माचार्य आवेदन करें</span>
+            </a>
           </div>
 
           <div className="leaders-fixed-grid">
-            {leaders.map((leader) => (
-              <article key={leader.id || leader.name} className="leader-fixed-card">
+            {LEADERS.map((leader, index) => (
+              <article key={leader.id || index} className="leader-fixed-card">
                 <div className="leader-fixed-top">
                   <span className="leader-level-chip">{leader.level || 'जनपद इकाई'}</span>
-                  {leader.isCustom && <span className="live-new-tag">लाइव अपलोड</span>}
                 </div>
 
                 <div className="leader-fixed-avatar-wrap">
@@ -190,6 +167,39 @@ export function DhammadhikariSection({ onNavigate, onOpenAdminPanel }) {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* 4-Column Charter Duties + Join Invite */}
+          <div className="dhamma-duties-strip-wrap">
+            <div className="hero-four-events-head">
+              <span className="events-kicker">धम्माचार्य एवं क्षेत्रीय उपासक के ४ प्रमुख सेवा दायित्व</span>
+            </div>
+
+            <div className="hero-four-events-grid">
+              {DHAMMACHARYA_ROLES.map((item) => (
+                <div key={item.id} className="hero-event-card hero-objective-cell">
+                  <span className="hero-objective-num">{item.code}</span>
+                  <h4 className="hero-objective-title">{item.title}</h4>
+                  <p className="hero-objective-detail">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="dhamma-apply-ribbon">
+              <div className="dhamma-apply-copy">
+                <strong>अपने ग्राम, ब्लॉक या जनपद में धम्म सेवा प्रारंभ करें</strong>
+                <span>बाल संस्कार पाठशाला व बौद्ध संस्कार सेवा से जुड़ने हेतु ऑनलाइन आवेदन पत्र उपलब्ध है।</span>
+              </div>
+              <a
+                href="#forms"
+                onClick={(e) => handleHashLink(e, '#forms')}
+                className="btn btn-gold btn-sm"
+              >
+                <UserPlus size={15} />
+                <span>धम्माचार्य आवेदन फॉर्म भरें</span>
+                <ArrowRight size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

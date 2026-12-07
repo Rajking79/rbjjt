@@ -10,92 +10,32 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  ArrowRight,
-  Upload
+  ArrowRight
 } from 'lucide-react';
 import {
+  GALLERY_ITEMS,
+  DHAMMA_VIDEOS,
   DHAMMA_DISCOURSES,
   BUDDHA_LITERATURE,
   UPOSATH_DAYS
 } from '../data/trustData';
 import sarnathStupaImg from '../assets/sarnath-dhamekh-stupa.jpg';
-import {
-  useLivePortalData,
-  getMediaBlobUrl,
-  parseVideoSource
-} from '../utils/livePortalStore';
 
-function LiveVideoPlayer({ video }) {
-  const [blobSrc, setBlobSrc] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    let objectUrl = null;
-    if (video.mediaKey) {
-      getMediaBlobUrl(video.mediaKey).then((url) => {
-        if (active && url) {
-          objectUrl = url;
-          setBlobSrc(url);
-        }
-      });
-    }
-    return () => {
-      active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [video.mediaKey]);
-
-  const parsed = parseVideoSource(video.videoUrl);
-  if (parsed.kind === 'youtube' && !video.mediaKey) {
-    return (
-      <iframe
-        src={parsed.src}
-        title={video.title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="fixed-video-iframe"
-      />
-    );
-  }
-
-  const finalSrc = blobSrc || parsed.src;
-  return (
-    <video
-      src={finalSrc}
-      controls
-      poster={video.poster || sarnathStupaImg}
-      preload="metadata"
-      className="fixed-video-el"
-    >
-      आपका ब्राउज़र वीडियो सपोर्ट नहीं करता।
-    </video>
-  );
-}
-
-export function GallerySection({ onNavigate, onOpenAdminPanel }) {
-  const { photos, videos } = useLivePortalData();
+export function GallerySection({ onNavigate }) {
   const [activeMainTab, setActiveMainTab] = useState('photos'); // 'photos' | 'videos' | 'knowledge'
   const [selectedCategory, setSelectedCategory] = useState('सभी');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const categories = useMemo(() => {
-    const uniq = Array.from(new Set(photos.map((item) => item.category).filter(Boolean)));
+    const uniq = Array.from(new Set(GALLERY_ITEMS.map((item) => item.category).filter(Boolean)));
     return ['सभी', ...uniq];
-  }, [photos]);
+  }, []);
 
   const filteredPhotos = useMemo(() => {
-    if (selectedCategory === 'सभी') return photos;
-    return photos.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory, photos]);
+    if (selectedCategory === 'सभी') return GALLERY_ITEMS;
+    return GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+  }, [selectedCategory]);
 
-  // Reset selected category gracefully if custom photos change
-  useEffect(() => {
-    if (selectedCategory !== 'सभी' && !categories.includes(selectedCategory)) {
-      setSelectedCategory('सभी');
-    }
-  }, [categories, selectedCategory]);
-
-  // Keyboard support for Photo Lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
     const handleKey = (e) => {
@@ -126,25 +66,21 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
   return (
     <section id="gallery" className="section section-alt fixed-gallery-section">
       <div className="container">
-        <div className="fixed-section-bar">
-          <div>
-            <h2 className="fixed-section-heading">ट्रस्ट फ़ोटो व वीडियो गैलरी</h2>
-            <p className="fixed-section-sub">
-              सारनाथ व प्रांतीय कार्यक्रमों की लाइव अपलोड की गई तस्वीरें, वीडियो एवं धम्म संदेश
-            </p>
+        <div className="section-header">
+          <div className="badge-tag">
+            <Images size={14} />
+            <span>फोटो, वीडियो, उपोसथ एवं धम्मदेशना</span>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenAdminPanel && onOpenAdminPanel('media')}
-            className="btn btn-gold btn-sm"
-          >
-            <Upload size={14} />
-            <span>फ़ोटो / वीडियो अपलोड करें</span>
-          </button>
+          <h2 className="section-title">ट्रस्ट की फोटो एवं वीडियो गैलरी</h2>
+          <div className="title-ornament">
+            <span className="dharma-wheel">☸</span>
+          </div>
+          <p className="section-subtitle">
+            सारनाथ व प्रांतीय कार्यक्रमों की पावन झलकियाँ, ध्यान-परिचय वीडियो, उपोसथ कैलेंडर व त्रिपिटक धम्मदेशना
+          </p>
         </div>
 
-        {/* Fixed 3 Clean Tabs */}
+        {/* Fixed 3 Clean Non-Overlapping Tabs */}
         <div className="gallery-main-tabs" role="tablist" aria-label="गैलरी अनुभाग">
           <button
             type="button"
@@ -154,7 +90,7 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
             className={`btn ${activeMainTab === 'photos' ? 'btn-gold' : 'btn-outline'} gallery-tab-btn`}
           >
             <Images size={17} />
-            <span>फ़ोटो गैलरी ({photos.length})</span>
+            <span>फोटो गैलरी ({GALLERY_ITEMS.length})</span>
           </button>
 
           <button
@@ -165,7 +101,7 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
             className={`btn ${activeMainTab === 'videos' ? 'btn-gold' : 'btn-outline'} gallery-tab-btn`}
           >
             <Video size={17} />
-            <span>वीडियो गैलरी ({videos.length})</span>
+            <span>वीडियो गैलरी ({DHAMMA_VIDEOS.length})</span>
           </button>
 
           <button
@@ -180,15 +116,15 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
           </button>
         </div>
 
-        {/* TAB 1: Fixed Real-Time Photo Grid */}
+        {/* TAB 1: Uniform Fixed Photo Grid */}
         {activeMainTab === 'photos' && (
           <div>
             <div className="gallery-filters" role="group" aria-label="गैलरी श्रेणी फ़िल्टर">
               {categories.map((cat) => {
                 const count =
                   cat === 'सभी'
-                    ? photos.length
-                    : photos.filter((item) => item.category === cat).length;
+                    ? GALLERY_ITEMS.length
+                    : GALLERY_ITEMS.filter((item) => item.category === cat).length;
                 return (
                   <button
                     key={cat}
@@ -223,7 +159,6 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
                         e.target.src = item.fallbackImage || sarnathStupaImg;
                       }}
                     />
-                    {item.isCustom && <span className="fixed-live-corner">लाइव नया</span>}
                     <span className="gallery-zoom-badge" aria-hidden="true">
                       <ZoomIn size={15} />
                     </span>
@@ -240,14 +175,21 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
           </div>
         )}
 
-        {/* TAB 2: Fixed Real-Time Video Grid */}
+        {/* TAB 2: Video Grid */}
         {activeMainTab === 'videos' && (
           <div className="gallery-videos-grid">
-            {videos.map((vid) => (
+            {DHAMMA_VIDEOS.map((vid) => (
               <article key={vid.id} className="video-showcase-card gallery-video-card">
                 <div className="gallery-video-player-wrap">
-                  <LiveVideoPlayer video={vid} />
-                  {vid.isCustom && <span className="fixed-live-corner">लाइव नया</span>}
+                  <video
+                    src={vid.videoUrl}
+                    controls
+                    poster={vid.poster || sarnathStupaImg}
+                    preload="metadata"
+                    className="fixed-video-el"
+                  >
+                    आपका ब्राउज़र वीडियो सपोर्ट नहीं करता।
+                  </video>
                 </div>
 
                 <div className="gallery-video-body">
@@ -346,7 +288,7 @@ export function GallerySection({ onNavigate, onOpenAdminPanel }) {
         )}
       </div>
 
-      {/* High-Res Lightbox Preview */}
+      {/* High-Res Photo Lightbox */}
       {activeLightboxItem && (
         <div
           className="gallery-lightbox-backdrop"
