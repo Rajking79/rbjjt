@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { Video, Images } from 'lucide-react';
 import { GALLERY_ITEMS, DHAMMA_VIDEOS } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
@@ -14,37 +14,26 @@ const BodhiLeafMark = () => (
 
 export function GallerySection() {
   const [activeMainTab, setActiveMainTab] = useState('photos'); // 'photos' | 'videos'
-  const [selectedCategory, setSelectedCategory] = useState('सभी');
-
-  const categories = useMemo(() => {
-    const uniq = Array.from(new Set(GALLERY_ITEMS.map((item) => item.category).filter(Boolean)));
-    return ['सभी', ...uniq];
-  }, []);
-
-  const filteredPhotos = useMemo(() => {
-    if (selectedCategory === 'सभी') return GALLERY_ITEMS;
-    return GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
-  }, [selectedCategory]);
 
   return (
-    <section id="gallery" className="founder-sanctuary-band sanctuary-gallery-band">
+    <section id="gallery" className="founder-sanctuary-band sanctuary-gallery-top-band">
       <BodhiBranchCanopy />
       <CornerLotusOrnament position="bottom-left" />
       <CornerLotusOrnament position="bottom-right" />
 
       <div className="founder-wide-container">
         {/* Clean Centered Sanctuary Header */}
-        <div className="pillars-sanctuary-header">
+        <header className="pillars-sanctuary-header">
           <span className="pillars-sanctuary-kicker">
             सारनाथ व प्रांतीय कार्यक्रमों की पावन झलकियाँ • राष्ट्रीय बौद्ध जन जागरण ट्रस्ट
           </span>
-          <h2 className="pillars-sanctuary-title">
+          <h1 className="pillars-sanctuary-title">
             ट्रस्ट की फोटो एवं वीडियो गैलरी
-          </h2>
+          </h1>
           <p className="pillars-roadmap-subtitle">
-            बौद्ध महातीर्थों एवं ट्रस्ट द्वारा आयोजित सामाजिक व सांस्कृतिक कार्यक्रमों के चुनिंदा दृश्य तथा वीडियो प्रस्तुतियाँ
+            ट्रस्ट द्वारा विभिन्न स्थानों पर आयोजित धम्म सम्मेलनों, वंदना सभाओं एवं सामाजिक कार्यक्रमों की झलकियाँ व वीडियो प्रस्तुतियाँ
           </p>
-        </div>
+        </header>
 
         {/* Clean 2-Tab Selector: Photos & Videos Only */}
         <div className="pillars-selector-strip" role="tablist" aria-label="गैलरी अनुभाग">
@@ -71,55 +60,34 @@ export function GallerySection() {
           </button>
         </div>
 
-        {/* TAB 1: Peaceful Static Matted Photo Exhibition Wall (No Lightbox Popup) */}
+        {/* TAB 1: Program Photos Wall (No Category Sub-Pills, No Popup) */}
         {activeMainTab === 'photos' && (
-          <div className="animate-fade-in">
-            <div className="pillars-selector-strip sanctuary-subfilters" role="group" aria-label="गैलरी श्रेणी फ़िल्टर">
-              {categories.map((cat) => {
-                const count =
-                  cat === 'सभी'
-                    ? GALLERY_ITEMS.length
-                    : GALLERY_ITEMS.filter((item) => item.category === cat).length;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`pillar-tab-chip sanctuary-sub-chip ${selectedCategory === cat ? 'active' : ''}`}
-                  >
-                    {cat} ({count})
-                  </button>
-                );
-              })}
-            </div>
+          <div className="animate-fade-in sanctuary-gallery-grid">
+            {GALLERY_ITEMS.map((item) => (
+              <article key={item.id} className="sanctuary-photo-card sanctuary-photo-static">
+                <div className="sanctuary-card-photo-mat sanctuary-photo-mat-43">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = item.fallbackImage || sarnathStupaImg;
+                    }}
+                  />
+                </div>
 
-            <div className="sanctuary-gallery-grid">
-              {filteredPhotos.map((item) => (
-                <article key={item.id} className="sanctuary-photo-card sanctuary-photo-static">
-                  <div className="sanctuary-card-photo-mat sanctuary-photo-mat-43">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = item.fallbackImage || sarnathStupaImg;
-                      }}
-                    />
+                <div className="sanctuary-photo-body">
+                  <div className="sanctuary-card-kicker-row">
+                    <BodhiLeafMark />
+                    <span className="sanctuary-card-kicker">ट्रस्ट कार्यक्रम</span>
                   </div>
-
-                  <div className="sanctuary-photo-body">
-                    <div className="sanctuary-card-kicker-row">
-                      <BodhiLeafMark />
-                      <span className="sanctuary-card-kicker">{item.category}</span>
-                    </div>
-                    <h3 className="sanctuary-photo-title">{item.title}</h3>
-                    <span className="hero-center-rule sanctuary-card-rule" aria-hidden="true"></span>
-                    <p className="sanctuary-photo-desc">{item.desc}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  <h2 className="sanctuary-photo-title">{item.title}</h2>
+                  <span className="hero-center-rule sanctuary-card-rule" aria-hidden="true"></span>
+                  <p className="sanctuary-photo-desc">{item.desc}</p>
+                </div>
+              </article>
+            ))}
           </div>
         )}
 
@@ -144,7 +112,7 @@ export function GallerySection() {
                     <BodhiLeafMark />
                     <span className="sanctuary-card-kicker">{vid.speaker} • {vid.duration}</span>
                   </div>
-                  <h3 className="sanctuary-video-title">{vid.title}</h3>
+                  <h2 className="sanctuary-video-title">{vid.title}</h2>
                   <span className="hero-center-rule sanctuary-card-rule" aria-hidden="true"></span>
                   <p className="sanctuary-video-desc">{vid.desc}</p>
                 </div>

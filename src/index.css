@@ -10402,12 +10402,12 @@ img {
 }
 
 /* =========================================================
-   BOTANICAL SANCTUARY PAGE 4: DHAMMACHARYA, ACTIVITIES & GALLERY
+   BOTANICAL SANCTUARY PAGE 4: GALLERY, EVENTS & DHAMMACHARYA
    Matches Pages 1-3 (Hero, Founder & 5 Pillars)
    ========================================================= */
-.dhamma-sanctuary-top-band {
+.sanctuary-gallery-top-band {
   padding-top: 4.25rem;
-  padding-bottom: 2.75rem;
+  padding-bottom: 3.35rem;
 }
 
 .dhamma-sanctuary-intro {
@@ -10419,16 +10419,12 @@ img {
   margin-bottom: 1.15rem;
 }
 
-.dhamma-sanctuary-tabs {
-  margin-bottom: 0.5rem;
-}
-
 /* Medallion Portrait Grid (Matching FounderSection Halo) */
 .sanctuary-leaders-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.45rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .sanctuary-leader-card {
@@ -10536,7 +10532,7 @@ img {
   width: 100%;
 }
 
-/* Band 2: Sanctuary Activities & Upcoming Events (Hero-Matched Serene Canvas) */
+/* Band 2: Sanctuary Upcoming Events Almanac (Hero-Matched Serene Canvas) */
 .sanctuary-activities-band {
   padding: 0;
 }
@@ -10545,32 +10541,6 @@ img {
   position: relative;
   padding: 3rem 0 3.25rem;
   overflow: hidden;
-}
-
-.sanctuary-activities-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.35rem;
-}
-
-.sanctuary-activity-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-[data-theme="dark"] .sanctuary-activity-card {
-  background: var(--color-surface);
-}
-
-.sanctuary-activity-card:hover {
-  border-color: var(--color-gold);
-  box-shadow: var(--shadow-md);
 }
 
 .sanctuary-card-photo-mat {
@@ -10595,87 +10565,15 @@ img {
   transition: transform var(--transition-slow);
 }
 
-.sanctuary-activity-card:hover .sanctuary-card-photo-mat img,
 .sanctuary-photo-card:hover .sanctuary-card-photo-mat img {
   transform: scale(1.04);
-}
-
-.sanctuary-activity-body {
-  padding: 0.9rem 0.4rem 0.25rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex-grow: 1;
-}
-
-.sanctuary-activity-title {
-  font-family: var(--font-heading);
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  margin: 0 0 0.4rem;
-  line-height: 1.35;
-}
-
-[data-theme="dark"] .sanctuary-activity-title {
-  color: #F7EFE3;
-}
-
-.sanctuary-activity-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.77rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0.55rem;
-}
-
-.sanctuary-activity-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-}
-
-.sanctuary-activity-meta svg {
-  color: var(--color-gold);
 }
 
 .sanctuary-card-rule {
   margin: 0.45rem auto 0.6rem;
 }
 
-.sanctuary-activity-desc {
-  font-size: 0.89rem;
-  color: var(--color-text-main);
-  line-height: 1.62;
-  margin: 0;
-}
-
 /* Redesigned 3-Column Sanctuary Upcoming Events Grid */
-.sanctuary-almanac-section {
-  margin-top: 2.85rem;
-  padding-top: 2.25rem;
-  border-top: 1px solid var(--color-border-light);
-}
-
-.sanctuary-sub-header {
-  margin-bottom: 1.5rem;
-}
-
-.sanctuary-sub-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  margin: 0.15rem 0 0;
-}
-
-[data-theme="dark"] .sanctuary-sub-title {
-  color: #F7EFE3;
-}
-
 .sanctuary-events-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -10782,14 +10680,10 @@ img {
   margin: 0;
 }
 
-/* Band 3: Museum-Mat Sanctuary Photo & Video Gallery */
-.sanctuary-gallery-band {
+/* Band 3: Dhammacharya & Upasak Team Band */
+.dhamma-sanctuary-bottom-band {
   padding-top: 4.1rem;
   padding-bottom: 3.5rem;
-}
-
-.sanctuary-subfilters {
-  margin-bottom: 1.4rem;
 }
 
 .sanctuary-gallery-grid {
@@ -10812,11 +10706,6 @@ img {
 
 .sanctuary-photo-static {
   cursor: default;
-}
-
-.sanctuary-sub-chip {
-  font-size: 0.84rem;
-  padding: 0.36rem 0.9rem;
 }
 
 [data-theme="dark"] .sanctuary-photo-card {
@@ -10908,7 +10797,6 @@ img {
 
 @media (max-width: 980px) {
   .sanctuary-leaders-grid,
-  .sanctuary-activities-grid,
   .sanctuary-events-grid,
   .sanctuary-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -10916,13 +10804,12 @@ img {
 }
 
 @media (max-width: 640px) {
-  .dhamma-sanctuary-top-band,
-  .sanctuary-gallery-band {
+  .sanctuary-gallery-top-band,
+  .dhamma-sanctuary-bottom-band {
     padding-top: 3.1rem;
   }
 
   .sanctuary-leaders-grid,
-  .sanctuary-activities-grid,
   .sanctuary-events-grid,
   .sanctuary-gallery-grid {
     grid-template-columns: 1fr;

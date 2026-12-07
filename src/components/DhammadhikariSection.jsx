@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  Phone,
-  MessageCircle,
-  MapPin,
-  Users,
-  Calendar,
-  Images,
-  Activity
-} from 'lucide-react';
+import { Phone, MessageCircle, MapPin } from 'lucide-react';
 import { LEADERS, TRUST_INFO } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
 import { BodhiBranchCanopy } from './BodhiBranchCanopy';
@@ -21,70 +13,25 @@ const BodhiLeafMark = () => (
 );
 
 export function DhammadhikariSection() {
-  const scrollToBand = (elementId) => {
-    const target = document.getElementById(elementId);
-    if (!target) return;
-    const top = target.getBoundingClientRect().top + window.pageYOffset - 85;
-    window.scrollTo({ top, behavior: 'smooth' });
-  };
-
   return (
-    <section id="dhammadhikari" className="founder-sanctuary-band dhamma-sanctuary-top-band">
-      {/* Top Botanical Bodhi Canopy & Lower Corner Lotuses */}
+    <section id="dhammadhikari" className="founder-sanctuary-band dhamma-sanctuary-bottom-band">
       <BodhiBranchCanopy />
       <CornerLotusOrnament position="bottom-left" />
       <CornerLotusOrnament position="bottom-right" />
 
       <div id="dhammadhikari-team" className="founder-wide-container">
-        {/* Clean Centered Sanctuary Header */}
-        <header className="pillars-sanctuary-header dhamma-sanctuary-intro">
+        <div className="pillars-sanctuary-header dhamma-sanctuary-intro">
           <span className="pillars-sanctuary-kicker">
-            संगठन, धम्माचार्य एवं सेवा कार्यक्रम • {TRUST_INFO.nameHi}
+            संगठन व क्षेत्रीय समन्वय • {TRUST_INFO.nameHi}
           </span>
-          <h1 className="pillars-sanctuary-title">
-            प्रमुख धम्माचार्य, गतिविधियाँ एवं ट्रस्ट गैलरी
-          </h1>
+          <h2 className="pillars-sanctuary-title">
+            प्रमुख धम्माचार्य एवं उपासक गण
+          </h2>
           <p className="pillars-roadmap-subtitle dhamma-sanctuary-sub">
-            जनपद व ब्लॉक इकाइयों में धम्म प्रचार, बाल शिक्षा, दहेज-मुक्त संस्कार व समाज सेवा में समर्पित हमारे प्रमुख पदाधिकारी एवं कार्यक्रम विवरण
+            विभिन्न जनपदों व ब्लॉक इकाइयों में ट्रस्ट के कार्यक्रमों, संस्कारों एवं जन-जागरण का संचालन कर रहे हमारे प्रमुख पदाधिकारी
           </p>
+        </div>
 
-          <nav className="pillars-selector-strip dhamma-sanctuary-tabs" aria-label="पृष्ठ अनुभाग">
-            <button
-              type="button"
-              onClick={() => scrollToBand('dhammadhikari-team')}
-              className="pillar-tab-chip active"
-            >
-              <Users size={16} />
-              <span>धम्माचार्य पदाधिकारी</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToBand('activities')}
-              className="pillar-tab-chip"
-            >
-              <Activity size={16} />
-              <span>सेवा गतिविधियाँ</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToBand('events')}
-              className="pillar-tab-chip"
-            >
-              <Calendar size={16} />
-              <span>आगामी कार्यक्रम</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToBand('gallery')}
-              className="pillar-tab-chip"
-            >
-              <Images size={16} />
-              <span>फ़ोटो व वीडियो गैलरी</span>
-            </button>
-          </nav>
-        </header>
-
-        {/* Serene Medallion Portrait Grid */}
         <div className="sanctuary-leaders-grid">
           {LEADERS.map((leader, index) => (
             <article key={leader.id || index} className="sanctuary-leader-card">
@@ -107,7 +54,7 @@ export function DhammadhikariSection() {
                 </span>
               </div>
 
-              <h2 className="sanctuary-leader-name">{leader.name}</h2>
+              <h3 className="sanctuary-leader-name">{leader.name}</h3>
 
               <div className="sanctuary-leader-place">
                 <MapPin size={14} />

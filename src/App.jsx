@@ -163,12 +163,12 @@ export function App() {
           <DailyVandanaSection />
         )}
 
-        {/* PAGE 5: DHAMMACHARYA, ACTIVITIES, EVENTS & GALLERY */}
+        {/* PAGE 5: GALLERY (TOP), UPCOMING PROGRAMMES (MIDDLE) & DHAMMACHARYAS (LAST) */}
         {route.page === 'dhammadhikari' && (
           <>
-            <DhammadhikariSection onNavigate={navigateTo} />
-            <EventsCalendarSection onNavigate={navigateTo} />
-            <GallerySection onNavigate={navigateTo} />
+            <GallerySection />
+            <EventsCalendarSection />
+            <DhammadhikariSection />
           </>
         )}
 
