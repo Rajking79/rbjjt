@@ -10440,13 +10440,13 @@ img {
 }
 
 .sanctuary-leader-halo {
-  width: 152px;
-  height: 152px;
-  border-radius: 0;
+  width: 156px;
+  height: 156px;
+  border-radius: 14px;
+  border: 2px solid var(--color-gold);
   padding: 0;
   margin-bottom: 0.95rem;
   background: transparent;
-  border: none;
   box-shadow: none;
   display: flex;
   align-items: center;
@@ -10456,12 +10456,8 @@ img {
 }
 
 .sanctuary-leader-img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  border-radius: 14px;
-  border: 2px solid var(--color-gold);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center center;
   display: block;
@@ -10536,28 +10532,25 @@ img {
 .sanctuary-card-photo-mat {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  border: 2px solid var(--color-gold);
   overflow: hidden;
   background: transparent;
-  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .sanctuary-photo-mat-43 {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
 }
 
 .sanctuary-card-photo-mat img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center center;
-  border-radius: 10px;
   display: block;
 }
 
@@ -10727,8 +10720,9 @@ img {
 
 .sanctuary-video-mat {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  border: 2px solid var(--color-gold);
   overflow: hidden;
   background: transparent;
   display: flex;
@@ -10741,8 +10735,7 @@ img {
   height: 100%;
   object-fit: contain;
   object-position: center center;
-  border-radius: 10px;
-  background: #1A120D;
+  background: transparent;
   display: block;
 }
 

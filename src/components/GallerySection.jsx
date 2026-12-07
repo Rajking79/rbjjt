@@ -3,7 +3,7 @@ import { Video, Images } from 'lucide-react';
 import { GALLERY_ITEMS, DHAMMA_VIDEOS } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
 import { BodhiBranchCanopy } from './BodhiBranchCanopy';
-import sarnathStupaImg from '../assets/sarnath-dhamekh-stupa.jpg';
+import sarnathStupaImg from '../assets/programmes/02-sarnath-stupa-seva.jpg';
 
 const BodhiLeafMark = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">

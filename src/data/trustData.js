@@ -12,6 +12,18 @@ import shravastiImg from '../assets/pilgrimage/shravasti-jetavana.jpg';
 import bodhgayaPlaceArt from '../assets/places/bodhgaya.png';
 import buddhaMeditationImg from '../assets/buddha-bodhi-meditation.jpg';
 import rbjjtLogoImg from '../assets/rbjjt-logo-hd.jpg';
+import progDhammaSabha from '../assets/programmes/01-dhamma-sabha.jpg';
+import progSarnathSeva from '../assets/programmes/02-sarnath-stupa-seva.jpg';
+import progSarnathVipassana from '../assets/programmes/03-sarnath-vipassana.jpg';
+import progBalShiksha from '../assets/programmes/04-bal-shiksha.jpg';
+import progPanchsheelDiksha from '../assets/programmes/05-panchsheel-diksha.jpg';
+import progSwasthyaCamp from '../assets/programmes/06-swasthya-camp.jpg';
+import progYuvaNariSamvad from '../assets/programmes/07-yuva-nari-samvad.jpg';
+import progKushinagarYatra from '../assets/programmes/08-kushinagar-yatra.jpg';
+import progVaishaliShravasti from '../assets/programmes/09-vaishali-shravasti.jpg';
+import upasakPradeepImg from '../assets/programmes/upasak-pradeep.jpg';
+import upasakSanjayImg from '../assets/programmes/upasak-sanjay.jpg';
+import upasakSanjayMauryaImg from '../assets/programmes/upasak-sanjay-maurya.jpg';
 
 export const TRUST_INFO = {
   nameHi: "राष्ट्रीय बौद्ध जन जागरण ट्रस्ट",
@@ -277,7 +289,7 @@ export const LEADERS = [
     area: "भदोही (Bhadohi, UP)",
     focus: "दहेज-मुक्त विवाह संस्कार व जन-समरसता",
     phone: "+91 7800573040",
-    photo: "https://rbjjt.com/wp-content/uploads/2026/03/WhatsApp-Image-2025-02-19-at-3.00.48-AM-650x650.jpeg",
+    photo: upasakPradeepImg,
     fallbackPhoto: rbjjtLogoImg,
     bio: "भदोही जनपद में धम्म प्रचार, आदर्श बौद्ध विवाह संस्कार और सामाजिक समरसता कार्यक्रमों के मुख्य समन्वयक।"
   },
@@ -289,7 +301,7 @@ export const LEADERS = [
     area: "ब्लॉक इकाई (Block Unit)",
     focus: "युवा संगठन व विपश्यना ध्यान",
     phone: "+91 7398244210",
-    photo: "https://rbjjt.com/wp-content/uploads/2026/07/6-Copy-650x650.png",
+    photo: upasakSanjayImg,
     fallbackPhoto: rbjjtLogoImg,
     bio: "युवा संगठन, विपश्यना ध्यान शिविर और ग्राम-स्तरीय जन-जागरण अभियानों के कुशल मार्गदर्शक।"
   },
@@ -301,7 +313,7 @@ export const LEADERS = [
     area: "सोनभद्र (Sonebhadra, UP)",
     focus: "धम्म केंद्र स्थापना व बाल शिक्षा",
     phone: "+91 7398244210",
-    photo: "https://rbjjt.com/wp-content/uploads/2025/06/pexels-photo-1222271-1222271-scaled-150x150.jpg",
+    photo: upasakSanjayMauryaImg,
     fallbackPhoto: rbjjtLogoImg,
     bio: "सोनभद्र क्षेत्र में धम्म केंद्रों की स्थापना व निःशुल्क बाल शिक्षा पाठशाला प्रकल्प के प्रमुख।"
   }
@@ -339,72 +351,72 @@ export const GALLERY_ITEMS = [
     id: 1,
     title: "धम्म सभा, बुद्ध वंदना एवं संस्कार आयोजन",
     category: "कार्यक्रम",
-    image: sanskarPhotoImg,
-    fallbackImage: sanskarPhotoImg,
+    image: progDhammaSabha,
+    fallbackImage: progDhammaSabha,
     desc: "पूज्य भिक्खु बुद्ध ज्योति जी के सान्निध्य में आयोजित सामूहिक बुद्ध वंदना व सामाजिक समरसता सम्मेलन।"
   },
   {
     id: 2,
-    title: "धमेख स्तूप (ऋषिपत्तन, सारनाथ)",
+    title: "धमेख स्तूप एवं तीर्थयात्री सेवा, सारनाथ",
     category: "सारनाथ",
-    image: sarnathDhamekhImg,
-    fallbackImage: sarnathDhamekhImg,
-    desc: "तथागत बुद्ध द्वारा प्रथम धर्मचक्र प्रवर्तन की ऐतिहासिक स्थली, सारनाथ (वाराणसी)।"
+    image: progSarnathSeva,
+    fallbackImage: progSarnathSeva,
+    desc: "तथागत बुद्ध द्वारा प्रथम धर्मचक्र प्रवर्तन की ऐतिहासिक स्थली सारनाथ में श्रद्धालु सेवा एवं मार्गदर्शन।"
   },
   {
     id: 3,
-    title: "मूलगंध कुटी विहार परिसर, सारनाथ",
+    title: "सारनाथ ध्यान साधना एवं विपश्यना शिविर",
     category: "सारनाथ",
-    image: sarnathMulagandhaImg,
-    fallbackImage: sarnathDhamekhImg,
-    desc: "पवित्र ऋषिपत्तन सारनाथ में ध्यान साधना, पावन अवशेष दर्शन एवं धम्म चर्चा।"
+    image: progSarnathVipassana,
+    fallbackImage: progSarnathSeva,
+    desc: "पवित्र ऋषिपत्तन सारनाथ में शांतिपूर्ण विपश्यना ध्यान साधना एवं धम्म चर्चा।"
   },
   {
     id: 4,
     title: "निःशुल्क बाल शिक्षा एवं पुस्तक सहयोग",
     category: "शिक्षा",
-    image: shikshaPhotoImg,
-    fallbackImage: shikshaPhotoImg,
+    image: progBalShiksha,
+    fallbackImage: progBalShiksha,
     desc: "ग्रामीण एवं जरूरतमंद विद्यार्थियों को पाठ्य सामग्री वितरण तथा नियमित अध्ययन प्रोत्साहन।"
   },
   {
     id: 5,
     title: "त्रिशरण, पंचशील व श्रामणेर दीक्षा प्रशिक्षण",
     category: "दीक्षा",
-    image: dikshaPhotoImg,
-    fallbackImage: dikshaPhotoImg,
+    image: progPanchsheelDiksha,
+    fallbackImage: progPanchsheelDiksha,
     desc: "युवाओं व उपासकों को पंचशील, सदाचार और धम्म अनुशासन की पावन दीक्षा।"
   },
   {
     id: 6,
     title: "आयुर्वेद, प्राकृतिक आरोग्य व स्वास्थ्य शिविर",
     category: "स्वास्थ्य",
-    image: swasthyaPhotoImg,
-    fallbackImage: swasthyaPhotoImg,
+    image: progSwasthyaCamp,
+    fallbackImage: progSwasthyaCamp,
     desc: "नशामुक्ति जागरूकता, योग-विपश्यना और स्वास्थ्य परीक्षण सेवा शिविर।"
   },
   {
     id: 7,
-    title: "युवा एवं नारी आत्मरक्षा व सशक्तिकरण शिविर",
+    title: "युवा एवं नारी आत्मसम्मान व सशक्तिकरण संवाद",
     category: "सुरक्षा",
-    image: surakshaPhotoImg,
-    fallbackImage: surakshaPhotoImg,
-    desc: "छात्राओं, बहनों व युवाओं के लिए आत्मविश्वास, आत्मरक्षा व संवैधानिक जागरूकता।"
+    image: progYuvaNariSamvad,
+    fallbackImage: progYuvaNariSamvad,
+    desc: "छात्राओं, बहनों व युवाओं के लिए आत्मविश्वास, शिक्षा व संवैधानिक जागरूकता संवाद।"
   },
   {
     id: 8,
     title: "कुशीनगर महापरिनिर्वाण तीर्थ यात्रा",
     category: "तीर्थ यात्रा",
-    image: kushinagarImg,
-    fallbackImage: sarnathDhamekhImg,
+    image: progKushinagarYatra,
+    fallbackImage: progSarnathSeva,
     desc: "कुशीनगर महापरिनिर्वाण विहार में उपासकों व भिक्खु संघ की सद्भावना यात्रा।"
   },
   {
     id: 9,
     title: "वैशाली एवं श्रावस्ती धम्म प्रचार शिविर",
     category: "तीर्थ यात्रा",
-    image: vaishaliImg,
-    fallbackImage: shravastiImg,
+    image: progVaishaliShravasti,
+    fallbackImage: progVaishaliShravasti,
     desc: "बौद्ध महातीर्थों पर क्षेत्रीय पदाधिकारियों एवं उपासकों का सम्मेलन व मार्गदर्शन।"
   }
 ];
@@ -1248,7 +1260,7 @@ export const DHAMMA_VIDEOS = [
     speaker: "राष्ट्रीय बौद्ध जन जागरण ट्रस्ट",
     duration: "पावन वृत्तचित्र (Film)",
     videoUrl: "https://rbjjt.com/wp-content/uploads/2025/12/Buddha-About-Us-Video-RBJJt.mp4",
-    poster: bodhgayaPlaceArt,
+    poster: progSarnathSeva,
     desc: "ऋषिपत्तन सारनाथ से संचालित धम्म प्रचार, निःशुल्क बाल शिक्षा, दहेज-मुक्त संस्कार विवाह और सामाजिक समरसता की आधिकारिक वृत्तचित्र प्रस्तुति।"
   },
   {
@@ -1257,7 +1269,7 @@ export const DHAMMA_VIDEOS = [
     speaker: "RBJJT साधना केंद्र, सारनाथ",
     duration: "विपश्यना ध्यान साधना",
     videoUrl: "https://buddharashmi.in/wp-content/uploads/2024/05/webste-video-medium-bit.mp4",
-    poster: buddhaMeditationImg,
+    poster: progSarnathVipassana,
     desc: "मन को एकाग्र और शांत करने हेतु तथागत बुद्ध द्वारा उपदिष्ट आनापानसति एवं विपश्यना ध्यान की पावन प्रेरणा (RBJJT सारनाथ प्रस्तुति)।"
   }
 ];
