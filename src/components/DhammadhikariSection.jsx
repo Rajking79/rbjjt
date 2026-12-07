@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageCircle, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { LEADERS, TRUST_INFO } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
 import { BodhiBranchCanopy } from './BodhiBranchCanopy';
@@ -64,27 +64,6 @@ export function DhammadhikariSection() {
               <span className="hero-center-rule sanctuary-leader-rule" aria-hidden="true"></span>
 
               <p className="sanctuary-leader-bio">{leader.bio}</p>
-
-              <div className="sanctuary-leader-actions">
-                <a
-                  href={`tel:${leader.phone}`}
-                  className="btn btn-outline btn-sm"
-                  style={{ flex: 1 }}
-                >
-                  <Phone size={15} />
-                  <span>कॉल करें</span>
-                </a>
-                <a
-                  href={`https://wa.me/${String(leader.phone || TRUST_INFO.phone).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`नमो बुद्धाय ${leader.name} जी, मैं राष्ट्रीय बौद्ध जन जागरण ट्रस्ट (RBJJT) के कार्य व कार्यक्रम के विषय में संपर्क करना चाहता हूँ।`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-gold btn-sm"
-                  style={{ flex: 1 }}
-                >
-                  <MessageCircle size={15} />
-                  <span>व्हाट्सएप</span>
-                </a>
-              </div>
             </article>
           ))}
         </div>

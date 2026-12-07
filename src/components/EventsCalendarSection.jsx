@@ -40,7 +40,7 @@ export function EventsCalendarSection() {
                     <BodhiLeafMark />
                     <span>{event.badge}</span>
                   </span>
-                  <span className="sanctuary-event-type">{event.type}</span>
+                  <span className="sanctuary-event-type">• {event.type}</span>
                 </div>
 
                 <h3 className="sanctuary-event-title">{event.title}</h3>
