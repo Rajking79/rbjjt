@@ -6,11 +6,9 @@ import {
   Users,
   Calendar,
   Images,
-  Activity,
-  UserPlus,
-  ArrowRight
+  Activity
 } from 'lucide-react';
-import { LEADERS, DHAMMACHARYA_ROLES, TRUST_INFO } from '../data/trustData';
+import { LEADERS, TRUST_INFO } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
 import { BodhiBranchCanopy } from './BodhiBranchCanopy';
 import rbjjtLogoImg from '../assets/rbjjt-logo-hd.jpg';
@@ -22,7 +20,7 @@ const BodhiLeafMark = () => (
   </svg>
 );
 
-export function DhammadhikariSection({ onNavigate }) {
+export function DhammadhikariSection() {
   const scrollToBand = (elementId) => {
     const target = document.getElementById(elementId);
     if (!target) return;
@@ -30,18 +28,9 @@ export function DhammadhikariSection({ onNavigate }) {
     window.scrollTo({ top, behavior: 'smooth' });
   };
 
-  const handleHashLink = (e, href) => {
-    e.preventDefault();
-    if (onNavigate) {
-      onNavigate(href);
-    } else {
-      window.location.hash = href;
-    }
-  };
-
   return (
     <section id="dhammadhikari" className="founder-sanctuary-band dhamma-sanctuary-top-band">
-      {/* Top Botanical Bodhi Canopy & Lower Corner Lotuses (Matching Home & Pillars) */}
+      {/* Top Botanical Bodhi Canopy & Lower Corner Lotuses */}
       <BodhiBranchCanopy />
       <CornerLotusOrnament position="bottom-left" />
       <CornerLotusOrnament position="bottom-right" />
@@ -56,7 +45,7 @@ export function DhammadhikariSection({ onNavigate }) {
             प्रमुख धम्माचार्य, गतिविधियाँ एवं ट्रस्ट गैलरी
           </h1>
           <p className="pillars-roadmap-subtitle dhamma-sanctuary-sub">
-            जनपद व ब्लॉक इकाइयों में धम्म प्रचार, बाल शिक्षा, दहेज-मुक्त संस्कार व समाज सेवा में समर्पित हमारे प्रमुख पदाधिकारी एवं ट्रस्ट का सचित्र संकलन
+            जनपद व ब्लॉक इकाइयों में धम्म प्रचार, बाल शिक्षा, दहेज-मुक्त संस्कार व समाज सेवा में समर्पित हमारे प्रमुख पदाधिकारी एवं कार्यक्रम विवरण
           </p>
 
           <nav className="pillars-selector-strip dhamma-sanctuary-tabs" aria-label="पृष्ठ अनुभाग">
@@ -82,7 +71,7 @@ export function DhammadhikariSection({ onNavigate }) {
               className="pillar-tab-chip"
             >
               <Calendar size={16} />
-              <span>वार्षिक कार्यक्रम</span>
+              <span>आगामी कार्यक्रम</span>
             </button>
             <button
               type="button"
@@ -95,7 +84,7 @@ export function DhammadhikariSection({ onNavigate }) {
           </nav>
         </header>
 
-        {/* Serene Medallion Portrait Grid (Matching FounderSection Halo Frame) */}
+        {/* Serene Medallion Portrait Grid */}
         <div className="sanctuary-leaders-grid">
           {LEADERS.map((leader, index) => (
             <article key={leader.id || index} className="sanctuary-leader-card">
@@ -151,39 +140,6 @@ export function DhammadhikariSection({ onNavigate }) {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Hairline 4-Role Charter Strip (Matching Home Page Objectives Band) */}
-        <div className="sanctuary-charter-wrap">
-          <div className="hero-four-events-head">
-            <h3 className="hero-objectives-heading">धम्माचार्य एवं क्षेत्रीय उपासक के ४ प्रमुख सेवा दायित्व</h3>
-          </div>
-
-          <div className="hero-four-events-grid">
-            {DHAMMACHARYA_ROLES.map((item) => (
-              <div key={item.id} className="hero-event-card hero-objective-cell">
-                <span className="hero-objective-num">{item.code}</span>
-                <h4 className="hero-objective-title">{item.title}</h4>
-                <p className="hero-objective-detail">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="sanctuary-invite-row">
-            <div className="sanctuary-invite-text">
-              <strong>अपने ग्राम, ब्लॉक या जनपद में धम्माचार्य के रूप में जुड़ें</strong>
-              <span>नियमित बाल संस्कार पाठशाला व बौद्ध संस्कार सेवा आरंभ करने हेतु ऑनलाइन आवेदन करें।</span>
-            </div>
-            <a
-              href="#forms"
-              onClick={(e) => handleHashLink(e, '#forms')}
-              className="btn btn-gold btn-sm"
-            >
-              <UserPlus size={15} />
-              <span>धम्माचार्य आवेदन फॉर्म</span>
-              <ArrowRight size={15} />
-            </a>
-          </div>
         </div>
       </div>
     </section>

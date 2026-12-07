@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Calendar,
-  MapPin,
-  Sparkles,
-  Clock,
-  ArrowRight,
-  CheckCircle2
-} from 'lucide-react';
+import { Calendar, MapPin, Clock } from 'lucide-react';
 import { TRUST_ACTIVITIES, UPCOMING_EVENTS } from '../data/trustData';
 import { CornerLotusOrnament } from './CornerLotusOrnament';
 import sarnathStupaImg from '../assets/sarnath-dhamekh-stupa.jpg';
@@ -18,15 +11,8 @@ const BodhiLeafMark = () => (
   </svg>
 );
 
-export function EventsCalendarSection({ onNavigate }) {
+export function EventsCalendarSection() {
   const [viewFilter, setViewFilter] = useState('all'); // 'all' | 'activities' | 'events'
-
-  const handleHashNav = (e, href) => {
-    if (href && href.startsWith('#') && onNavigate) {
-      e.preventDefault();
-      onNavigate(href);
-    }
-  };
 
   return (
     <section id="activities" className="hero-section hero-section-serene sanctuary-activities-band">
@@ -39,13 +25,13 @@ export function EventsCalendarSection({ onNavigate }) {
         <div className="founder-wide-container">
           <div className="pillars-sanctuary-header">
             <span className="pillars-sanctuary-kicker">
-              निरंतर संचालित सेवा प्रकल्प एवं वार्षिक उत्सव • सारनाथ व प्रांतीय इकाइयाँ
+              विभिन्न स्थानों पर संचालित सेवा कार्य एवं कार्यक्रम • सारनाथ व प्रांतीय इकाइयाँ
             </span>
             <h2 className="pillars-sanctuary-title">
               ट्रस्ट की गतिविधियाँ एवं आगामी कार्यक्रम
             </h2>
             <p className="pillars-roadmap-subtitle">
-              शिक्षा, दीक्षा, दहेज-मुक्त संस्कार, ध्यान-स्वास्थ्य शिविर एवं वर्षभर आयोजित होने वाले मुख्य धम्म महामहोत्सव
+              शिक्षा, दीक्षा, दहेज-मुक्त संस्कार, ध्यान-स्वास्थ्य शिविर तथा देश के विभिन्न स्थानों पर होने वाले प्रमुख धम्म कार्यक्रम
             </p>
           </div>
 
@@ -75,11 +61,11 @@ export function EventsCalendarSection({ onNavigate }) {
               onClick={() => setViewFilter('events')}
               className={`pillar-tab-chip ${viewFilter === 'events' ? 'active' : ''}`}
             >
-              वार्षिक महामहोत्सव ({UPCOMING_EVENTS.length})
+              आगामी कार्यक्रम ({UPCOMING_EVENTS.length})
             </button>
           </div>
 
-          {/* 3-Column Sanctuary Matted Photo Cards */}
+          {/* Clean 3-Column Matted Photo Cards for Activities (No Form/Registration Buttons) */}
           {(viewFilter === 'all' || viewFilter === 'activities') && (
             <div className="sanctuary-activities-grid">
               {TRUST_ACTIVITIES.map((act) => (
@@ -115,68 +101,54 @@ export function EventsCalendarSection({ onNavigate }) {
                       </span>
                     </div>
 
-                    <p className="sanctuary-activity-desc">{act.desc}</p>
+                    <span className="hero-center-rule sanctuary-card-rule" aria-hidden="true"></span>
 
-                    <div className="sanctuary-activity-foot">
-                      <a
-                        href={act.ctaHref || '#forms'}
-                        onClick={(e) => handleHashNav(e, act.ctaHref || '#forms')}
-                        className="sanctuary-text-link"
-                      >
-                        <span>{act.ctaLabel || 'सहभागिता / पंजीकरण'}</span>
-                        <ArrowRight size={14} />
-                      </a>
-                    </div>
+                    <p className="sanctuary-activity-desc">{act.desc}</p>
                   </div>
                 </article>
               ))}
             </div>
           )}
 
-          {/* Upcoming Annual Mahotsavs Almanac */}
+          {/* Redesigned Regional & Annual Mahotsav Sanctuary Cards (No RSVP/Registration) */}
           {(viewFilter === 'all' || viewFilter === 'events') && (
             <div id="events" className="sanctuary-almanac-section">
-              <div className="hero-four-events-head">
-                <h3 className="hero-objectives-heading">आगामी धम्म कार्यक्रम एवं वार्षिक महामहोत्सव पंचांग</h3>
+              <div className="pillars-sanctuary-header sanctuary-sub-header">
+                <span className="pillars-sanctuary-kicker">
+                  जगह-जगह आयोजित होने वाले धम्म कार्यक्रम व महामहोत्सव
+                </span>
+                <h3 className="sanctuary-sub-title">
+                  आगामी धम्म कार्यक्रम एवं वार्षिक पंचांग
+                </h3>
               </div>
 
-              <div className="sanctuary-almanac-ledger">
+              <div className="sanctuary-events-grid">
                 {UPCOMING_EVENTS.map((event) => (
-                  <article key={event.id} className="sanctuary-almanac-row">
-                    <div className="sanctuary-almanac-badge-col">
-                      <span className="hero-objective-num">{event.badge}</span>
-                      <span className="sanctuary-almanac-type">{event.type}</span>
-                    </div>
-
-                    <div className="sanctuary-almanac-info">
-                      <div className="sanctuary-almanac-meta">
-                        <span>
-                          <Calendar size={13} />
-                          <strong>{event.date}</strong>
-                        </span>
-                        <span>
-                          <MapPin size={13} />
-                          {event.location}
-                        </span>
-                      </div>
-                      <h4>{event.title}</h4>
-                      <p>{event.desc}</p>
-                    </div>
-
-                    <div className="sanctuary-almanac-cta">
-                      <a
-                        href="#forms"
-                        onClick={(e) => handleHashNav(e, '#forms')}
-                        className="btn btn-outline btn-sm"
-                      >
-                        <Sparkles size={14} />
-                        <span>पंजीकरण (RSVP)</span>
-                      </a>
-                      <span className="sanctuary-free-label">
-                        <CheckCircle2 size={13} color="var(--color-success)" />
-                        <span>निःशुल्क प्रवेश</span>
+                  <article key={event.id} className="sanctuary-event-card">
+                    <div className="sanctuary-event-top">
+                      <span className="sanctuary-event-badge">
+                        <BodhiLeafMark />
+                        <span>{event.badge}</span>
                       </span>
+                      <span className="sanctuary-event-type">{event.type}</span>
                     </div>
+
+                    <h4 className="sanctuary-event-title">{event.title}</h4>
+
+                    <div className="sanctuary-event-details">
+                      <div className="sanctuary-event-detail-line">
+                        <Calendar size={14} />
+                        <strong>{event.date}</strong>
+                      </div>
+                      <div className="sanctuary-event-detail-line">
+                        <MapPin size={14} />
+                        <span>{event.location}</span>
+                      </div>
+                    </div>
+
+                    <span className="hero-center-rule sanctuary-card-rule" aria-hidden="true"></span>
+
+                    <p className="sanctuary-event-desc">{event.desc}</p>
                   </article>
                 ))}
               </div>

@@ -10536,50 +10536,7 @@ img {
   width: 100%;
 }
 
-/* Charter Strip + Clean Join Row */
-.sanctuary-charter-wrap {
-  margin-top: 0.5rem;
-}
-
-.sanctuary-invite-row {
-  margin-top: 1.15rem;
-  padding: 1rem 1.35rem;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-[data-theme="dark"] .sanctuary-invite-row {
-  background: var(--color-surface);
-}
-
-.sanctuary-invite-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.sanctuary-invite-text strong {
-  font-family: var(--font-heading);
-  font-size: 1.04rem;
-  color: var(--color-primary-dark);
-}
-
-[data-theme="dark"] .sanctuary-invite-text strong {
-  color: #F7EFE3;
-}
-
-.sanctuary-invite-text span {
-  font-size: 0.86rem;
-  color: var(--color-text-muted);
-}
-
-/* Band 2: Sanctuary Activities & Almanac (Hero-Matched Serene Canvas) */
+/* Band 2: Sanctuary Activities & Upcoming Events (Hero-Matched Serene Canvas) */
 .sanctuary-activities-band {
   padding: 0;
 }
@@ -10685,138 +10642,144 @@ img {
   color: var(--color-gold);
 }
 
+.sanctuary-card-rule {
+  margin: 0.45rem auto 0.6rem;
+}
+
 .sanctuary-activity-desc {
   font-size: 0.89rem;
   color: var(--color-text-main);
-  line-height: 1.6;
-  margin: 0 0 0.85rem;
-  flex-grow: 1;
+  line-height: 1.62;
+  margin: 0;
 }
 
-.sanctuary-activity-foot {
-  width: 100%;
-  padding-top: 0.65rem;
+/* Redesigned 3-Column Sanctuary Upcoming Events Grid */
+.sanctuary-almanac-section {
+  margin-top: 2.85rem;
+  padding-top: 2.25rem;
   border-top: 1px solid var(--color-border-light);
 }
 
-.sanctuary-text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--color-gold-dark);
+.sanctuary-sub-header {
+  margin-bottom: 1.5rem;
 }
 
-[data-theme="dark"] .sanctuary-text-link {
-  color: var(--color-gold-light);
+.sanctuary-sub-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  margin: 0.15rem 0 0;
 }
 
-/* Almanac Schedule Ledger */
-.sanctuary-almanac-section {
-  margin-top: 2.5rem;
+[data-theme="dark"] .sanctuary-sub-title {
+  color: #F7EFE3;
 }
 
-.sanctuary-almanac-ledger {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.sanctuary-almanac-row {
+.sanctuary-events-grid {
   display: grid;
-  grid-template-columns: 165px 1fr auto;
-  gap: 1.25rem;
-  align-items: center;
-  padding: 1.15rem 1.35rem;
-  border-bottom: 1px solid var(--color-border-light);
-  transition: background var(--transition-fast);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
 }
 
-.sanctuary-almanac-row:last-child {
-  border-bottom: none;
-}
-
-.sanctuary-almanac-row:hover {
-  background: var(--color-primary-subtle);
-}
-
-.sanctuary-almanac-badge-col {
+.sanctuary-event-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.25rem;
-  padding-right: 1rem;
-  border-right: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.sanctuary-almanac-type {
-  font-size: 0.74rem;
+[data-theme="dark"] .sanctuary-event-card {
+  background: var(--color-surface);
+}
+
+.sanctuary-event-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.sanctuary-event-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.sanctuary-event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--color-gold-dark);
+  background: var(--color-gold-soft);
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+[data-theme="dark"] .sanctuary-event-badge {
+  color: var(--color-gold-light);
+  background: rgba(212, 117, 26, 0.18);
+}
+
+.sanctuary-event-type {
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--color-text-muted);
 }
 
-.sanctuary-almanac-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-}
-
-.sanctuary-almanac-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1rem;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-}
-
-.sanctuary-almanac-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.sanctuary-almanac-meta svg {
-  color: var(--color-gold);
-}
-
-.sanctuary-almanac-info h4 {
+.sanctuary-event-title {
   font-family: var(--font-heading);
   font-size: 1.12rem;
   font-weight: 800;
   color: var(--color-primary-dark);
-  margin: 0;
+  margin: 0 0 0.6rem;
+  line-height: 1.36;
 }
 
-[data-theme="dark"] .sanctuary-almanac-info h4 {
+[data-theme="dark"] .sanctuary-event-title {
   color: #F7EFE3;
 }
 
-.sanctuary-almanac-info p {
-  font-size: 0.9rem;
-  color: var(--color-text-main);
-  line-height: 1.58;
-  margin: 0;
-}
-
-.sanctuary-almanac-cta {
+.sanctuary-event-details {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 0.38rem;
-  white-space: nowrap;
+  align-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.25rem;
 }
 
-.sanctuary-free-label {
+.sanctuary-event-detail-line {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--color-success);
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--color-text-main);
+}
+
+.sanctuary-event-detail-line svg {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.sanctuary-event-desc {
+  font-size: 0.89rem;
+  color: var(--color-text-muted);
+  line-height: 1.62;
+  margin: 0;
 }
 
 /* Band 3: Museum-Mat Sanctuary Photo & Video Gallery */
@@ -10841,11 +10804,19 @@ img {
   border-radius: var(--radius-lg);
   padding: 0.85rem;
   text-align: center;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sanctuary-photo-static {
+  cursor: default;
+}
+
+.sanctuary-sub-chip {
+  font-size: 0.84rem;
+  padding: 0.36rem 0.9rem;
 }
 
 [data-theme="dark"] .sanctuary-photo-card {
@@ -10853,29 +10824,8 @@ img {
 }
 
 .sanctuary-photo-card:hover {
-  transform: translateY(-3px);
   border-color: var(--color-gold);
   box-shadow: var(--shadow-md);
-}
-
-.sanctuary-photo-hover-zoom {
-  position: absolute;
-  right: 0.6rem;
-  bottom: 0.6rem;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-full);
-  background: rgba(63, 36, 19, 0.82);
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
-}
-
-.sanctuary-photo-card:hover .sanctuary-photo-hover-zoom {
-  opacity: 1;
 }
 
 .sanctuary-photo-body {
@@ -10959,28 +10909,9 @@ img {
 @media (max-width: 980px) {
   .sanctuary-leaders-grid,
   .sanctuary-activities-grid,
+  .sanctuary-events-grid,
   .sanctuary-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .sanctuary-almanac-row {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-  }
-
-  .sanctuary-almanac-badge-col {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border-light);
-    padding-right: 0;
-    padding-bottom: 0.65rem;
-    flex-direction: row;
-    justify-content: space-between;
-  }
-
-  .sanctuary-almanac-cta {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
   }
 }
 
@@ -10992,6 +10923,7 @@ img {
 
   .sanctuary-leaders-grid,
   .sanctuary-activities-grid,
+  .sanctuary-events-grid,
   .sanctuary-gallery-grid {
     grid-template-columns: 1fr;
   }
